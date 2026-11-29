@@ -5,7 +5,7 @@
       "version": "0.4.97",
       "platform": "darwin",
       "arch": "arm64",
-      "rolloutPct": 10,
+      "rolloutPct": 50,
       "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.97/MoPilot-0.4.97-arm64.zip",
       "notes": "- Agent uploads reach the page when Chrome refuses file access\n- Other fixes and improvements.",
       "pub_date": "2026-11-29T06:52:17.617Z",
@@ -16,7 +16,7 @@
       "version": "0.4.97",
       "platform": "darwin",
       "arch": "x64",
-      "rolloutPct": 10,
+      "rolloutPct": 50,
       "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.97/MoPilot-0.4.97-x64.zip",
       "notes": "- Agent uploads reach the page when Chrome refuses file access\n- Other fixes and improvements.",
       "pub_date": "2026-11-29T06:52:17.617Z",
@@ -27,7 +27,7 @@
       "version": "0.4.97",
       "platform": "win32",
       "arch": "x64",
-      "rolloutPct": 10,
+      "rolloutPct": 50,
       "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.97/MoPilot-Setup-0.4.97-x64.exe",
       "notes": "- Agent uploads reach the page when Chrome refuses file access\n- Other fixes and improvements.",
       "pub_date": "2026-11-29T06:52:17.617Z",
@@ -2165,7 +2165,7 @@
       "version": "0.4.97",
       "platform": "linux",
       "arch": "arm64",
-      "rolloutPct": 10,
+      "rolloutPct": 50,
       "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.97/MoPilot-0.4.97-arm64.deb",
       "notes": "- Agent uploads reach the page when Chrome refuses file access\n- Other fixes and improvements.",
       "pub_date": "2026-11-29T06:52:17.617Z",
@@ -2176,7 +2176,7 @@
       "version": "0.4.97",
       "platform": "linux",
       "arch": "x64",
-      "rolloutPct": 10,
+      "rolloutPct": 50,
       "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.97/MoPilot-0.4.97-x64.deb",
       "notes": "- Agent uploads reach the page when Chrome refuses file access\n- Other fixes and improvements.",
       "pub_date": "2026-11-29T06:52:17.617Z",
@@ -2514,5 +2514,5 @@
       "size": 151257320
     }
   ],
-  "revision": "750ddfff-b597-4d4a-befa-3c3605758caa"
+  "revision": "4bcf687c-489a-4433-9c26-27e13e0ce862"
 }

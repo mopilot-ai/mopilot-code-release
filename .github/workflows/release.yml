@@ -581,6 +581,19 @@ jobs:
           retention-days: 1
           if-no-files-found: error
           path: build/vendor/win32-x64/core
+      # The Windows computer-use helper (native/windows-helper, scripts/windows-helper-package.mjs): framework-dependent, so it
+      # runs on the .NET 8 Desktop Runtime (main says so where that is missing), about 1 MB rather than a 66 MB self-contained
+      # build. The packaging job signs it with the app; it ships switched off (shared.computerUse.windowsHelper).
+      - uses: actions/setup-dotnet@v4
+        with: { dotnet-version: '8.0.x' }
+      - run: dotnet publish native/windows-helper/src/Helper -c Release -r win-x64 --self-contained false -p:DebugType=none -o build/vendor/win32-x64/computer-use
+        env: { DOTNET_CLI_TELEMETRY_OPTOUT: '1', DOTNET_NOLOGO: '1' }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: computer-use-win32-x64
+          retention-days: 1
+          if-no-files-found: error
+          path: build/vendor/win32-x64/computer-use
 
   # On macOS, as from a developer's Mac: electron-builder reads the NSIS uninstaller out of the installer
   # itself there, where on Linux it would need Wine.
@@ -623,6 +636,8 @@ jobs:
       - uses: actions/download-artifact@v4
         with: { name: core-win32-x64, path: build/vendor/win32-x64/core }
       - uses: actions/download-artifact@v4
+        with: { name: computer-use-win32-x64, path: build/vendor/win32-x64/computer-use }
+      - uses: actions/download-artifact@v4
         with: { pattern: core-host-*, path: build/vendor/host-core, merge-multiple: true }
       # OIDC, so no stored secret; right before signing, since GitHub's ID token is short-lived.
       # scripts/sign-win.sh asks this login for a code-signing token per file.
@@ -641,7 +656,7 @@ jobs:
           mv "$f.dll" "$f.node"
           scripts/sign-win.sh build/vendor/win32-x64/core/sage-mcp.exe
       - run: npm run package:win:dir
-      # signs MoPilot.exe, builds the NSIS installer, signs the installer
+      # signs MoPilot.exe and the computer-use helper's exe and libraries, builds the NSIS installer, signs the installer
       - run: node scripts/package-win.mjs --arch x64
         env: { MOPILOT_WIN_SIGN: scripts/sign-win.sh }
       - uses: actions/upload-artifact@v4
@@ -685,6 +700,14 @@ jobs:
           # wherever the installer put it for this user (under %LOCALAPPDATA%\Programs)
           $exe = Get-ChildItem -Recurse -File "$env:LOCALAPPDATA\Programs" -Filter 'MoPilot.exe' | Select-Object -First 1
           if (-not $exe) { throw 'the installer left no MoPilot.exe under LOCALAPPDATA\Programs' }
+          # the computer-use helper ships installed beside it, signed as the app is
+          $helper = Get-ChildItem -Recurse -File (Join-Path $exe.DirectoryName 'resources\computer-use') -Include *.exe,*.dll
+          if ($helper.Count -lt 2) { throw "the installed app carries no computer-use helper ($($helper.Count) files)" }
+          foreach ($f in $helper) {
+            $s = Get-AuthenticodeSignature $f.FullName
+            "$($f.Name): $($s.Status) $($s.SignerCertificate.Subject)"
+            if ($s.Status -ne 'Valid' -or $s.SignerCertificate.Subject -notmatch 'O=MoPilot LLC' -or -not $s.TimeStamperCertificate) { throw "$($f.Name): not signed as the app is ($($s.Status))" }
+          }
           node scripts/smoke-launch.mjs $exe.DirectoryName
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 

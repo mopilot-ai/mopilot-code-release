@@ -127,6 +127,8 @@ jobs:
           RELEASE_TRAIN: ${{ vars.RELEASE_TRAIN }}
           RELEASE_TRAIN_HOURS: ${{ vars.RELEASE_TRAIN_HOURS }}
           RELEASE_UPDATE_CHECK: ${{ vars.RELEASE_UPDATE_CHECK }}
+          # `on` holds each build to the release's Windows lane (docs/release-train.md#the-windows-lane); unset, advisory
+          RELEASE_WINDOWS_GATE: ${{ vars.RELEASE_WINDOWS_GATE }}
           RELEASE_PUBLISH_TOKEN: ${{ secrets.RELEASE_PUBLISH_TOKEN }}
           MOPILOT_API: ${{ vars.MOPILOT_API }}
         run: |

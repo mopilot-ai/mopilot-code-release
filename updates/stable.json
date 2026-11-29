@@ -2,6 +2,39 @@
   "schema": 1,
   "releases": [
     {
+      "version": "0.4.97",
+      "platform": "darwin",
+      "arch": "arm64",
+      "rolloutPct": 10,
+      "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.97/MoPilot-0.4.97-arm64.zip",
+      "notes": "- Agent uploads reach the page when Chrome refuses file access\n- Other fixes and improvements.",
+      "pub_date": "2026-11-29T06:52:17.617Z",
+      "sha256": "39154808bdc198b38e9c2d0b0a7cd0ec84bba5ab252daa8d3825ed1d9c1d8177",
+      "size": 242857954
+    },
+    {
+      "version": "0.4.97",
+      "platform": "darwin",
+      "arch": "x64",
+      "rolloutPct": 10,
+      "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.97/MoPilot-0.4.97-x64.zip",
+      "notes": "- Agent uploads reach the page when Chrome refuses file access\n- Other fixes and improvements.",
+      "pub_date": "2026-11-29T06:52:17.617Z",
+      "sha256": "434952732d5341012c539596168c10713e5d53aa3f6c2a54581c1918f586dbe5",
+      "size": 249000675
+    },
+    {
+      "version": "0.4.97",
+      "platform": "win32",
+      "arch": "x64",
+      "rolloutPct": 10,
+      "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.97/MoPilot-Setup-0.4.97-x64.exe",
+      "notes": "- Agent uploads reach the page when Chrome refuses file access\n- Other fixes and improvements.",
+      "pub_date": "2026-11-29T06:52:17.617Z",
+      "sha256": "598eb40e8116adacebe8d9c9e299859fe798dcf6d60b0ad1079293cd398d5276",
+      "size": 198357416
+    },
+    {
       "version": "0.4.96",
       "platform": "darwin",
       "arch": "arm64",
@@ -2129,6 +2162,28 @@
   ],
   "linuxReleases": [
     {
+      "version": "0.4.97",
+      "platform": "linux",
+      "arch": "arm64",
+      "rolloutPct": 10,
+      "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.97/MoPilot-0.4.97-arm64.deb",
+      "notes": "- Agent uploads reach the page when Chrome refuses file access\n- Other fixes and improvements.",
+      "pub_date": "2026-11-29T06:52:17.617Z",
+      "sha256": "a5b7316c7dfa00802be893a0f91daf23f481e391071504795f3a6055bfff3e18",
+      "size": 204532324
+    },
+    {
+      "version": "0.4.97",
+      "platform": "linux",
+      "arch": "x64",
+      "rolloutPct": 10,
+      "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.97/MoPilot-0.4.97-x64.deb",
+      "notes": "- Agent uploads reach the page when Chrome refuses file access\n- Other fixes and improvements.",
+      "pub_date": "2026-11-29T06:52:17.617Z",
+      "sha256": "1fb3efed16637351259bd52684e32c64af6b08ee12013837331e09ecf1947c51",
+      "size": 211256680
+    },
+    {
       "version": "0.4.96",
       "platform": "linux",
       "arch": "arm64",
@@ -2459,5 +2514,5 @@
       "size": 151257320
     }
   ],
-  "revision": "db43991e-5cc6-417c-b32f-29b99079557d"
+  "revision": "750ddfff-b597-4d4a-befa-3c3605758caa"
 }

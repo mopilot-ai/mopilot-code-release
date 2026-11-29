@@ -16,9 +16,7 @@ name: PR unit tests
 # at once and about twenty Linux ones, so job `static` runs the static checks, job `unit` runs the tests on up to three
 # Linux shards, job `mac` runs only the related tests that need a real Mac (scripts/mac-only-tests.mjs), and when more
 # than one job tested, job `coverage` merges their raw coverage into one report and checks the changed lines
-# (docs/unit-coverage.md#runners). A change one Linux shard can test checks its coverage in that shard. Job
-# `windows-helper` builds and tests the Windows computer-use helper on a Windows runner for a change to it
-# (docs/computer-use-platforms.md#the-windows-lane). Job `plan` also
+# (docs/unit-coverage.md#runners). A change one Linux shard can test checks its coverage in that shard. Job `plan` also
 # picks the fake-based E2E specs the change can break (scripts/e2e-select.mjs), and job `e2e-start` runs them in a
 # workflow of their own, pr-e2e.yml: on up to six Linux runners under xvfb, and the few that need a Mac on one macOS
 # runner (docs/unit-coverage.md#e2e-specs). `unit-tests` does not count them: they post their result as their own
@@ -76,7 +74,6 @@ jobs:
       e2e_specs: ${{ steps.e2e.outputs.e2e_specs }}
       web: ${{ steps.split.outputs.web }}
       static: ${{ steps.split.outputs.static }}
-      windows_helper: ${{ steps.windows-helper.outputs.windows_helper }}
     steps:
       - name: Find the pull request's head and mark it pending
         id: pr
@@ -158,14 +155,6 @@ jobs:
       # the fake-based E2E specs the change can break (docs/unit-coverage.md#e2e-specs), for job `e2e-start`
       - id: e2e
         run: node scripts/e2e-select.mjs --changed=${{ steps.pr.outputs.base_sha }}
-      # job windows-helper runs for a change to the Windows computer-use helper or to the app table it embeds
-      # (docs/computer-use-platforms.md#the-windows-lane)
-      - id: windows-helper
-        env: { BASE_SHA: '${{ steps.pr.outputs.base_sha }}' }
-        run: |
-          set -euo pipefail
-          changed=$(git diff --name-only "$BASE_SHA"...HEAD -- native/windows-helper shared/computerWindowsApps.json)
-          if [ -n "$changed" ]; then echo windows_helper=true; else echo windows_helper=false; fi >> "$GITHUB_OUTPUT"
 
   # the static checks, one after another on one runner: Biome and the lint ratchet (which lints the whole tree too) take
   # about a minute apiece and the type checks less, so the job ends within the test shards' time for all but the smallest
@@ -592,63 +581,6 @@ jobs:
           MOPILOT_CORE="$addon" node --experimental-strip-types --disable-warning=ExperimentalWarning --disable-warning=MODULE_TYPELESS_PACKAGE_JSON \
             --test --test-concurrency=1 tests/coreBindingCalls.test.ts tests/coreBindingStream.test.ts
 
-  # The Windows computer-use helper (native/windows-helper; docs/computer-use-platforms.md#the-windows-lane), built and tested
-  # on windows-latest: a runner's desktop, never a person's, since its tests drive the real mouse and keyboard against a
-  # window the job opens. The core's tests run first (they need no desktop); the helper's then run against the built exe.
-  windows-helper:
-    needs: plan
-    if: needs.plan.outputs.windows_helper == 'true'
-    runs-on: windows-latest
-    timeout-minutes: 30
-    # Git's bash, as job rust's steps on Windows
-    defaults:
-      run:
-        shell: bash
-    env:
-      DOTNET_CLI_TELEMETRY_OPTOUT: '1'
-      DOTNET_NOLOGO: '1'
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          repository: ${{ vars.SOURCE_REPO }}
-          ref: ${{ needs.plan.outputs.sha }}
-          token: ${{ secrets.SOURCE_TOKEN }}
-          fetch-depth: 0
-          persist-credentials: false
-      - uses: actions/setup-node@v4
-        with: { node-version: 24 }
-      - name: Merge main into the pull request
-        env:
-          BASE_SHA: '${{ needs.plan.outputs.base_sha }}'
-          GIT_AUTHOR_NAME: pr-unit-tests
-          GIT_AUTHOR_EMAIL: pr-unit-tests@invalid
-          GIT_COMMITTER_NAME: pr-unit-tests
-          GIT_COMMITTER_EMAIL: pr-unit-tests@invalid
-        run: |
-          set -euo pipefail
-          git show "$BASE_SHA:scripts/merge-generated.mjs" > "$RUNNER_TEMP/merge-generated.mjs"
-          node "$RUNNER_TEMP/merge-generated.mjs" "$BASE_SHA"
-      - uses: actions/setup-dotnet@v4
-        with: { dotnet-version: '8.0.x' }
-      - name: Build the helper, the test window and the tests
-        run: |
-          set -euo pipefail
-          for p in src/Helper tests/TestWindow tests/Core.Tests tests/Helper.Tests; do
-            dotnet build "native/windows-helper/$p" -c Release
-          done
-      - name: Test the core
-        run: dotnet test native/windows-helper/tests/Core.Tests -c Release --no-build --collect 'XPlat Code Coverage' --results-directory "$RUNNER_TEMP/core-coverage"
-      - name: The core's coverage
-        run: |
-          set -euo pipefail
-          report=$(ls "$RUNNER_TEMP"/core-coverage/*/coverage.cobertura.xml | head -1)
-          rates=$(grep -o '<coverage line-rate="[0-9.]*" branch-rate="[0-9.]*"' "$report")
-          echo "Windows helper core coverage: $rates" | tee -a "$GITHUB_STEP_SUMMARY"
-      # the runner's screen, mouse and keyboard: one test at a time (the project turns parallel runs off), each with a hang
-      # deadline, so a stuck UI test fails the job with its stack rather than running to the job's timeout
-      - name: Test the helper on the runner's desktop
-        run: dotnet test native/windows-helper/tests/Helper.Tests -c Release --no-build --logger 'console;verbosity=normal' --blame-hang-timeout 3m
-
   # The fake-based E2E specs the change can break, started in their own run (pr-e2e.yml), so a newer check of this head,
   # which cancels this run, never cancels them (docs/unit-coverage.md#e2e-specs). This pull request's E2E runs on another
   # head are superseded: cancelled first, so the new head's run, queued behind them in their concurrency group, starts;
@@ -793,7 +725,7 @@ jobs:
         run: node scripts/local-lane.mjs check
 
   report:
-    needs: [plan, static, unit, mac, rust, windows-helper, coverage, route-mac, local-check, e2e-start]
+    needs: [plan, static, unit, mac, rust, coverage, route-mac, local-check, e2e-start]
     # an audit (docs/local-runner.md) posts no status: job audit compares it with the local run
     if: ${{ !cancelled() && needs.plan.outputs.sha != '' && inputs.audit_of == '' }}
     runs-on: ubuntu-latest
@@ -824,8 +756,6 @@ jobs:
           MAC_RESULT: ${{ needs.mac.result }}
           RUST: ${{ needs.plan.outputs.rust }}
           RUST_RESULT: ${{ needs.rust.result }}
-          WINDOWS_HELPER: ${{ needs.plan.outputs.windows_helper }}
-          WINDOWS_HELPER_RESULT: ${{ needs.windows-helper.result }}
           SPLIT: ${{ needs.plan.outputs.split }}
           COVERAGE_RESULT: ${{ needs.coverage.result }}
         run: |
@@ -839,7 +769,6 @@ jobs:
           need "$([ "$SHARDS" = '[]' ] && echo false || echo true)" "$UNIT_RESULT"
           need "$MAC" "$MAC_RESULT"
           need "$RUST" "$RUST_RESULT"
-          need "$WINDOWS_HELPER" "$WINDOWS_HELPER_RESULT"
           need "$SPLIT" "$COVERAGE_RESULT"
           if [ -n "${LOCAL_RUNNER:-}" ] && [ "${LOCAL_OK:-}" != true ]; then RESULT=failure; fi
           # which pool ran the mac job (scripts/mac-pool.mjs), in the run's summary

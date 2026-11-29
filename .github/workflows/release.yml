@@ -15,6 +15,8 @@ name: Release
 # (mac-x64-verify), Windows after a per-user install (windows-verify). A suite that main-unit-tests.yml or
 # main-e2e.yml already passed on that commit is not run again (scripts/releasePlan.mjs): the account runs five
 # macOS jobs at a time, so the three builds then start at once instead of waiting for a test shard's runner.
+# Beside them the Windows lane (job e2e-windows) runs the core journeys on Windows and posts commit status e2e-windows,
+# which only the release train reads; nothing here waits for it.
 # Only once every suite has passed is anything uploaded and registered as a draft; once all three are, the commit
 # is tagged v<version> and, when publish_pct is given, the release is published.
 # Each build is uploaded to mopilot.ai (which keeps every file, and each build's SHA-256 and size) and then also to
@@ -219,6 +221,81 @@ jobs:
             [ -f "$f" ] || continue
             echo "::group::$f"; cat "$f"; echo "::endgroup::"
           done
+
+  # The Windows lane (docs/unit-coverage.md#the-windows-lane): the core journeys a Windows user takes and the multi-terminal
+  # performance guard (the specs that say `// e2e-lane: windows`, scripts/e2e-own-runner.mjs windows-lane) on windows-latest,
+  # from the source tree like the other E2E jobs. Advisory: no job waits for it and a failing spec does not fail this run;
+  # its result is commit status `e2e-windows` on the commit built (scripts/windows-lane.mjs), which the release train reads
+  # and holds a build to once the variable RELEASE_WINDOWS_GATE is `on` (docs/release-train.md#the-windows-lane).
+  e2e-windows:
+    needs: plan
+    runs-on: windows-latest
+    # nor does a failed install here: the status says error, and the run's result stays the builds'
+    continue-on-error: true
+    # the Rust core is built before the first spec; the run lasts until this job ends, and its builds take
+    # about 22 minutes, so the lane step has a deadline of its own and the status post still runs after it
+    timeout-minutes: 45
+    # Git's bash, which the steps below are written for, as win-e2e.yml's are
+    defaults:
+      run:
+        shell: bash
+    env:
+      # npm runs package scripts with cmd.exe on Windows, and this repository's are written for a POSIX shell (`|| true`)
+      NPM_CONFIG_SCRIPT_SHELL: 'C:\Program Files\Git\bin\bash.exe'
+      SOURCE_REPO: ${{ vars.SOURCE_REPO || github.repository }}
+      SHA: ${{ inputs.sha }}
+      TARGET_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { repository: '${{ vars.SOURCE_REPO || github.repository }}', ref: '${{ inputs.sha }}', token: '${{ secrets.SOURCE_TOKEN || github.token }}', persist-credentials: false }
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      # the CI App's token: a result counts only when the App posts it (scripts/windows-lane.mjs readLane). Without the App,
+      # or if this fails, SOURCE_TOKEN posts it, and the train then reads the lane as missing
+      - id: ci-app
+        if: vars.CI_APP_ID != ''
+        continue-on-error: true
+        uses: actions/create-github-app-token@v2
+        with: { app-id: '${{ vars.CI_APP_ID }}', private-key: '${{ secrets.CI_APP_PRIVATE_KEY }}', owner: '${{ github.repository_owner }}', permission-statuses: write }
+      - name: Mark the Windows lane pending on the commit
+        continue-on-error: true
+        env: { GH_TOKEN: '${{ steps.ci-app.outputs.token || secrets.SOURCE_TOKEN }}' }
+        run: node scripts/windows-lane.mjs post pending
+      # Electron's download, where @electron/get keeps it on Windows; a release builds only main's commits, so it may save
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/AppData/Local/electron/Cache
+          key: electron-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+      # no cache of the Rust core: a release restores nothing other runs write (tests/e2eCoreAddon.invariant.test.ts), so
+      # tests/e2e/global-setup.ts builds the core's addon and sage-mcp.exe from this commit before the first spec
+      - run: npm ci
+      - run: node scripts/ensure-electron.cjs || { sleep 10; node scripts/ensure-electron.cjs; } || { sleep 30; node scripts/ensure-electron.cjs; }
+      # the lane's specs by name (E2E_RUNNER=windows keeps the ones that run on Windows too); none is an error, so the lane
+      # cannot pass by running nothing
+      - name: Run the Windows lane
+        id: lane
+        continue-on-error: true
+        timeout-minutes: 25
+        run: |
+          set -euo pipefail
+          export E2E_RUNNER=windows
+          specs=$(node scripts/e2e-own-runner.mjs windows-lane)
+          # word splitting is the point: one argument per spec path, each a tests/e2e/*.spec.ts the script listed
+          npx playwright test -c tests/e2e $specs
+      # what the page held when a test failed, so a failure only the runner shows can be read from the log
+      - if: steps.lane.outcome == 'failure'
+        run: |
+          for f in test-results/e2e/*/error-context.md; do
+            [ -f "$f" ] || continue
+            echo "::group::$f"; cat "$f"; echo "::endgroup::"
+          done
+      # skipped (an install step failed) or cancelled posts error: a lane that did not finish has not passed, and no
+      # pending is left behind for an enforced train to wait on
+      - name: Post the Windows lane's result on the commit
+        if: always()
+        env: { GH_TOKEN: '${{ steps.ci-app.outputs.token || secrets.SOURCE_TOKEN }}', OUTCOME: '${{ steps.lane.outcome }}' }
+        run: node scripts/windows-lane.mjs post "$OUTCOME"
 
   mac:
     needs: [plan, core-host]

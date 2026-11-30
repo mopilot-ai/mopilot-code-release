@@ -5,7 +5,7 @@
       "version": "0.4.100",
       "platform": "darwin",
       "arch": "arm64",
-      "rolloutPct": 50,
+      "rolloutPct": 100,
       "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.100/MoPilot-0.4.100-arm64.zip",
       "notes": "- Azure DevOps as a full provider with the user's own token per organization\n- Gitea, Forgejo and Codeberg as a full provider with the user's own token per host\n- Show a new Claude chat's context before its first send\n- Bitbucket Cloud as a full provider with the user's own encrypted token\n- Run the Host on Windows and in WSL distributions\n- Split panes, and bottom-panel tabs that come back after a restart\n- Resting on Auto or Manage harnesses closes the open models flyout\n- Tell sessions how to write Bash commands without a parser stop\n- Other fixes and improvements.",
       "pub_date": "2026-11-29T17:24:19.917Z",
@@ -16,7 +16,7 @@
       "version": "0.4.100",
       "platform": "darwin",
       "arch": "x64",
-      "rolloutPct": 50,
+      "rolloutPct": 100,
       "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.100/MoPilot-0.4.100-x64.zip",
       "notes": "- Azure DevOps as a full provider with the user's own token per organization\n- Gitea, Forgejo and Codeberg as a full provider with the user's own token per host\n- Show a new Claude chat's context before its first send\n- Bitbucket Cloud as a full provider with the user's own encrypted token\n- Run the Host on Windows and in WSL distributions\n- Split panes, and bottom-panel tabs that come back after a restart\n- Resting on Auto or Manage harnesses closes the open models flyout\n- Tell sessions how to write Bash commands without a parser stop\n- Other fixes and improvements.",
       "pub_date": "2026-11-29T17:24:19.917Z",
@@ -27,7 +27,7 @@
       "version": "0.4.100",
       "platform": "win32",
       "arch": "x64",
-      "rolloutPct": 50,
+      "rolloutPct": 100,
       "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.100/MoPilot-Setup-0.4.100-x64.exe",
       "notes": "- Azure DevOps as a full provider with the user's own token per organization\n- Gitea, Forgejo and Codeberg as a full provider with the user's own token per host\n- Show a new Claude chat's context before its first send\n- Bitbucket Cloud as a full provider with the user's own encrypted token\n- Run the Host on Windows and in WSL distributions\n- Split panes, and bottom-panel tabs that come back after a restart\n- Resting on Auto or Manage harnesses closes the open models flyout\n- Tell sessions how to write Bash commands without a parser stop\n- Other fixes and improvements.",
       "pub_date": "2026-11-29T17:24:19.917Z",
@@ -2198,7 +2198,7 @@
       "version": "0.4.100",
       "platform": "linux",
       "arch": "arm64",
-      "rolloutPct": 50,
+      "rolloutPct": 100,
       "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.100/MoPilot-0.4.100-arm64.deb",
       "notes": "- Azure DevOps as a full provider with the user's own token per organization\n- Gitea, Forgejo and Codeberg as a full provider with the user's own token per host\n- Show a new Claude chat's context before its first send\n- Bitbucket Cloud as a full provider with the user's own encrypted token\n- Run the Host on Windows and in WSL distributions\n- Split panes, and bottom-panel tabs that come back after a restart\n- Resting on Auto or Manage harnesses closes the open models flyout\n- Tell sessions how to write Bash commands without a parser stop\n- Other fixes and improvements.",
       "pub_date": "2026-11-29T17:24:19.917Z",
@@ -2209,7 +2209,7 @@
       "version": "0.4.100",
       "platform": "linux",
       "arch": "x64",
-      "rolloutPct": 50,
+      "rolloutPct": 100,
       "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.100/MoPilot-0.4.100-x64.deb",
       "notes": "- Azure DevOps as a full provider with the user's own token per organization\n- Gitea, Forgejo and Codeberg as a full provider with the user's own token per host\n- Show a new Claude chat's context before its first send\n- Bitbucket Cloud as a full provider with the user's own encrypted token\n- Run the Host on Windows and in WSL distributions\n- Split panes, and bottom-panel tabs that come back after a restart\n- Resting on Auto or Manage harnesses closes the open models flyout\n- Tell sessions how to write Bash commands without a parser stop\n- Other fixes and improvements.",
       "pub_date": "2026-11-29T17:24:19.917Z",
@@ -2569,5 +2569,5 @@
       "size": 151257320
     }
   ],
-  "revision": "3e155945-da64-43d9-a254-5063ffac29fb"
+  "revision": "0209ad18-449b-4b6e-be06-e28d01ea4f30"
 }

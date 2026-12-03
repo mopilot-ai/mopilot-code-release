@@ -2,6 +2,39 @@
   "schema": 1,
   "releases": [
     {
+      "version": "0.4.117",
+      "platform": "darwin",
+      "arch": "arm64",
+      "rolloutPct": 10,
+      "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.117/MoPilot-0.4.117-arm64.zip",
+      "notes": "- Hosts no longer stop a chat while a silent tool call is still running.\n- Questions from opencode now appear as the regular question card, one at a time, and the card goes away once you answer.\n- The running line's clock now counts the current thinking stretch, so a long turn no longer reads as hours of thinking.\n- A chat on a remote machine now shows the agent's permission menu after the machine moves it to another agent, instead of a locked chip.\n- Goal now works on basic harnesses such as OpenCode, with pause, resume, more rounds and clear.\n- New chats remember the model, effort, options and mode you last used on a basic harness.\n- A goal keeps running while it waits on a background task instead of showing as stopped.\n- MoPilot polls GitHub less for pull requests that have already merged, leaving more of your GitHub API allowance for the rest.\n- Other fixes and improvements.",
+      "pub_date": "2026-12-03T19:12:51.472Z",
+      "sha256": "14134990a7975ba52856bf164e1b3ff8b53b53a5a6306ce7f4032a092b78fde2",
+      "size": 243451725
+    },
+    {
+      "version": "0.4.117",
+      "platform": "darwin",
+      "arch": "x64",
+      "rolloutPct": 10,
+      "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.117/MoPilot-0.4.117-x64.zip",
+      "notes": "- Hosts no longer stop a chat while a silent tool call is still running.\n- Questions from opencode now appear as the regular question card, one at a time, and the card goes away once you answer.\n- The running line's clock now counts the current thinking stretch, so a long turn no longer reads as hours of thinking.\n- A chat on a remote machine now shows the agent's permission menu after the machine moves it to another agent, instead of a locked chip.\n- Goal now works on basic harnesses such as OpenCode, with pause, resume, more rounds and clear.\n- New chats remember the model, effort, options and mode you last used on a basic harness.\n- A goal keeps running while it waits on a background task instead of showing as stopped.\n- MoPilot polls GitHub less for pull requests that have already merged, leaving more of your GitHub API allowance for the rest.\n- Other fixes and improvements.",
+      "pub_date": "2026-12-03T19:12:51.472Z",
+      "sha256": "63aad0d6b9341c008cfd01317d8aadaa4bb79f0dc0b2848442b2243be0ba077c",
+      "size": 249595519
+    },
+    {
+      "version": "0.4.117",
+      "platform": "win32",
+      "arch": "x64",
+      "rolloutPct": 10,
+      "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.117/MoPilot-Setup-0.4.117-x64.exe",
+      "notes": "- Hosts no longer stop a chat while a silent tool call is still running.\n- Questions from opencode now appear as the regular question card, one at a time, and the card goes away once you answer.\n- The running line's clock now counts the current thinking stretch, so a long turn no longer reads as hours of thinking.\n- A chat on a remote machine now shows the agent's permission menu after the machine moves it to another agent, instead of a locked chip.\n- Goal now works on basic harnesses such as OpenCode, with pause, resume, more rounds and clear.\n- New chats remember the model, effort, options and mode you last used on a basic harness.\n- A goal keeps running while it waits on a background task instead of showing as stopped.\n- MoPilot polls GitHub less for pull requests that have already merged, leaving more of your GitHub API allowance for the rest.\n- Other fixes and improvements.",
+      "pub_date": "2026-12-03T19:12:51.472Z",
+      "sha256": "342934df9ede224f3256957e3b20f027b9d92192a806b262b9585fbae74bf375",
+      "size": 257491432
+    },
+    {
       "version": "0.4.114",
       "platform": "darwin",
       "arch": "arm64",
@@ -2393,6 +2426,28 @@
   ],
   "linuxReleases": [
     {
+      "version": "0.4.117",
+      "platform": "linux",
+      "arch": "arm64",
+      "rolloutPct": 10,
+      "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.117/MoPilot-0.4.117-arm64.deb",
+      "notes": "- Hosts no longer stop a chat while a silent tool call is still running.\n- Questions from opencode now appear as the regular question card, one at a time, and the card goes away once you answer.\n- The running line's clock now counts the current thinking stretch, so a long turn no longer reads as hours of thinking.\n- A chat on a remote machine now shows the agent's permission menu after the machine moves it to another agent, instead of a locked chip.\n- Goal now works on basic harnesses such as OpenCode, with pause, resume, more rounds and clear.\n- New chats remember the model, effort, options and mode you last used on a basic harness.\n- A goal keeps running while it waits on a background task instead of showing as stopped.\n- MoPilot polls GitHub less for pull requests that have already merged, leaving more of your GitHub API allowance for the rest.\n- Other fixes and improvements.",
+      "pub_date": "2026-12-03T19:12:51.472Z",
+      "sha256": "05b9cc216175cc98b485e59d5f46c57b40d8f545c22abaaafe437f833cdab265",
+      "size": 205029488
+    },
+    {
+      "version": "0.4.117",
+      "platform": "linux",
+      "arch": "x64",
+      "rolloutPct": 10,
+      "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.117/MoPilot-0.4.117-x64.deb",
+      "notes": "- Hosts no longer stop a chat while a silent tool call is still running.\n- Questions from opencode now appear as the regular question card, one at a time, and the card goes away once you answer.\n- The running line's clock now counts the current thinking stretch, so a long turn no longer reads as hours of thinking.\n- A chat on a remote machine now shows the agent's permission menu after the machine moves it to another agent, instead of a locked chip.\n- Goal now works on basic harnesses such as OpenCode, with pause, resume, more rounds and clear.\n- New chats remember the model, effort, options and mode you last used on a basic harness.\n- A goal keeps running while it waits on a background task instead of showing as stopped.\n- MoPilot polls GitHub less for pull requests that have already merged, leaving more of your GitHub API allowance for the rest.\n- Other fixes and improvements.",
+      "pub_date": "2026-12-03T19:12:51.472Z",
+      "sha256": "e43b5b2964d512a38d729a7b085f9499c67379c4b2b66491c6aa7bebd6fa7bb9",
+      "size": 211857332
+    },
+    {
       "version": "0.4.114",
       "platform": "linux",
       "arch": "arm64",
@@ -2899,5 +2954,5 @@
       "size": 151257320
     }
   ],
-  "revision": "0f3a26f6-3c4d-4e70-a312-2e69ddbdcffa"
+  "revision": "f4ca1aa2-5d47-489c-b766-83f77b61e838"
 }

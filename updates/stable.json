@@ -5,7 +5,7 @@
       "version": "0.4.114",
       "platform": "darwin",
       "arch": "arm64",
-      "rolloutPct": 50,
+      "rolloutPct": 100,
       "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.114/MoPilot-0.4.114-arm64.zip",
       "notes": "- Opencode 2: editing an earlier message now rewinds the chat and, in a git folder, restores your files.\n- Opencode 2: \"Fork chat from here\" branches the real conversation, and its to-do list shows as the plan.\n- The thinking-effort bar names the level in effect on its thumb; opencode's Default and Codex Ultra sit apart from the levels, and Claude Code starts at its own default until you pick a level.\n- Other fixes and improvements.",
       "pub_date": "2026-12-03T08:59:54.891Z",
@@ -16,7 +16,7 @@
       "version": "0.4.114",
       "platform": "darwin",
       "arch": "x64",
-      "rolloutPct": 50,
+      "rolloutPct": 100,
       "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.114/MoPilot-0.4.114-x64.zip",
       "notes": "- Opencode 2: editing an earlier message now rewinds the chat and, in a git folder, restores your files.\n- Opencode 2: \"Fork chat from here\" branches the real conversation, and its to-do list shows as the plan.\n- The thinking-effort bar names the level in effect on its thumb; opencode's Default and Codex Ultra sit apart from the levels, and Claude Code starts at its own default until you pick a level.\n- Other fixes and improvements.",
       "pub_date": "2026-12-03T08:59:54.891Z",
@@ -27,7 +27,7 @@
       "version": "0.4.114",
       "platform": "win32",
       "arch": "x64",
-      "rolloutPct": 50,
+      "rolloutPct": 100,
       "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.114/MoPilot-Setup-0.4.114-x64.exe",
       "notes": "- Opencode 2: editing an earlier message now rewinds the chat and, in a git folder, restores your files.\n- Opencode 2: \"Fork chat from here\" branches the real conversation, and its to-do list shows as the plan.\n- The thinking-effort bar names the level in effect on its thumb; opencode's Default and Codex Ultra sit apart from the levels, and Claude Code starts at its own default until you pick a level.\n- Other fixes and improvements.",
       "pub_date": "2026-12-03T08:59:54.891Z",
@@ -2396,7 +2396,7 @@
       "version": "0.4.114",
       "platform": "linux",
       "arch": "arm64",
-      "rolloutPct": 50,
+      "rolloutPct": 100,
       "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.114/MoPilot-0.4.114-arm64.deb",
       "notes": "- Opencode 2: editing an earlier message now rewinds the chat and, in a git folder, restores your files.\n- Opencode 2: \"Fork chat from here\" branches the real conversation, and its to-do list shows as the plan.\n- The thinking-effort bar names the level in effect on its thumb; opencode's Default and Codex Ultra sit apart from the levels, and Claude Code starts at its own default until you pick a level.\n- Other fixes and improvements.",
       "pub_date": "2026-12-03T08:59:54.891Z",
@@ -2407,7 +2407,7 @@
       "version": "0.4.114",
       "platform": "linux",
       "arch": "x64",
-      "rolloutPct": 50,
+      "rolloutPct": 100,
       "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.114/MoPilot-0.4.114-x64.deb",
       "notes": "- Opencode 2: editing an earlier message now rewinds the chat and, in a git folder, restores your files.\n- Opencode 2: \"Fork chat from here\" branches the real conversation, and its to-do list shows as the plan.\n- The thinking-effort bar names the level in effect on its thumb; opencode's Default and Codex Ultra sit apart from the levels, and Claude Code starts at its own default until you pick a level.\n- Other fixes and improvements.",
       "pub_date": "2026-12-03T08:59:54.891Z",
@@ -2899,5 +2899,5 @@
       "size": 151257320
     }
   ],
-  "revision": "6474e78a-d825-4a12-a273-9232f0516e03"
+  "revision": "0f3a26f6-3c4d-4e70-a312-2e69ddbdcffa"
 }

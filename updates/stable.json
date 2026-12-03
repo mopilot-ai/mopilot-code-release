@@ -5,7 +5,7 @@
       "version": "0.4.111",
       "platform": "darwin",
       "arch": "arm64",
-      "rolloutPct": 50,
+      "rolloutPct": 100,
       "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.111/MoPilot-0.4.111-arm64.zip",
       "notes": "- OpenCode 2.x subagent runs now show as agent rows you can open, with their prompt, status, child steps and report.\n- Sidebar chats stay in the order they were created, so running agents no longer reshuffle the list.\n- Choose Chat order → Last updated to follow activity again.\n- MoMo's chat now shows MoMo's reply under your message, and says so when the agent is at its usage limit or signed out.\n- Dragging the side pane's edge while it opens no longer selects the side panel's text.\n- Question cards from ACP agents are easier to scan and answer: clearer headings, tappable choice tiles, and keyboard support.\n- Antigravity plan limits recover after its keychain is unlocked, and a signed-in Antigravity on Linux or Windows is read instead of reported as signed out.\n- The permission menu stays inside a narrow chat beside the browser pane, so opening it no longer blanks the page.\n- Other fixes and improvements.",
       "pub_date": "2026-12-02T22:32:52.875Z",
@@ -16,7 +16,7 @@
       "version": "0.4.111",
       "platform": "darwin",
       "arch": "x64",
-      "rolloutPct": 50,
+      "rolloutPct": 100,
       "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.111/MoPilot-0.4.111-x64.zip",
       "notes": "- OpenCode 2.x subagent runs now show as agent rows you can open, with their prompt, status, child steps and report.\n- Sidebar chats stay in the order they were created, so running agents no longer reshuffle the list.\n- Choose Chat order → Last updated to follow activity again.\n- MoMo's chat now shows MoMo's reply under your message, and says so when the agent is at its usage limit or signed out.\n- Dragging the side pane's edge while it opens no longer selects the side panel's text.\n- Question cards from ACP agents are easier to scan and answer: clearer headings, tappable choice tiles, and keyboard support.\n- Antigravity plan limits recover after its keychain is unlocked, and a signed-in Antigravity on Linux or Windows is read instead of reported as signed out.\n- The permission menu stays inside a narrow chat beside the browser pane, so opening it no longer blanks the page.\n- Other fixes and improvements.",
       "pub_date": "2026-12-02T22:32:52.875Z",
@@ -27,7 +27,7 @@
       "version": "0.4.111",
       "platform": "win32",
       "arch": "x64",
-      "rolloutPct": 50,
+      "rolloutPct": 100,
       "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.111/MoPilot-Setup-0.4.111-x64.exe",
       "notes": "- OpenCode 2.x subagent runs now show as agent rows you can open, with their prompt, status, child steps and report.\n- Sidebar chats stay in the order they were created, so running agents no longer reshuffle the list.\n- Choose Chat order → Last updated to follow activity again.\n- MoMo's chat now shows MoMo's reply under your message, and says so when the agent is at its usage limit or signed out.\n- Dragging the side pane's edge while it opens no longer selects the side panel's text.\n- Question cards from ACP agents are easier to scan and answer: clearer headings, tappable choice tiles, and keyboard support.\n- Antigravity plan limits recover after its keychain is unlocked, and a signed-in Antigravity on Linux or Windows is read instead of reported as signed out.\n- The permission menu stays inside a narrow chat beside the browser pane, so opening it no longer blanks the page.\n- Other fixes and improvements.",
       "pub_date": "2026-12-02T22:32:52.875Z",
@@ -2363,7 +2363,7 @@
       "version": "0.4.111",
       "platform": "linux",
       "arch": "arm64",
-      "rolloutPct": 50,
+      "rolloutPct": 100,
       "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.111/MoPilot-0.4.111-arm64.deb",
       "notes": "- OpenCode 2.x subagent runs now show as agent rows you can open, with their prompt, status, child steps and report.\n- Sidebar chats stay in the order they were created, so running agents no longer reshuffle the list.\n- Choose Chat order → Last updated to follow activity again.\n- MoMo's chat now shows MoMo's reply under your message, and says so when the agent is at its usage limit or signed out.\n- Dragging the side pane's edge while it opens no longer selects the side panel's text.\n- Question cards from ACP agents are easier to scan and answer: clearer headings, tappable choice tiles, and keyboard support.\n- Antigravity plan limits recover after its keychain is unlocked, and a signed-in Antigravity on Linux or Windows is read instead of reported as signed out.\n- The permission menu stays inside a narrow chat beside the browser pane, so opening it no longer blanks the page.\n- Other fixes and improvements.",
       "pub_date": "2026-12-02T22:32:52.875Z",
@@ -2374,7 +2374,7 @@
       "version": "0.4.111",
       "platform": "linux",
       "arch": "x64",
-      "rolloutPct": 50,
+      "rolloutPct": 100,
       "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.111/MoPilot-0.4.111-x64.deb",
       "notes": "- OpenCode 2.x subagent runs now show as agent rows you can open, with their prompt, status, child steps and report.\n- Sidebar chats stay in the order they were created, so running agents no longer reshuffle the list.\n- Choose Chat order → Last updated to follow activity again.\n- MoMo's chat now shows MoMo's reply under your message, and says so when the agent is at its usage limit or signed out.\n- Dragging the side pane's edge while it opens no longer selects the side panel's text.\n- Question cards from ACP agents are easier to scan and answer: clearer headings, tappable choice tiles, and keyboard support.\n- Antigravity plan limits recover after its keychain is unlocked, and a signed-in Antigravity on Linux or Windows is read instead of reported as signed out.\n- The permission menu stays inside a narrow chat beside the browser pane, so opening it no longer blanks the page.\n- Other fixes and improvements.",
       "pub_date": "2026-12-02T22:32:52.875Z",
@@ -2844,5 +2844,5 @@
       "size": 151257320
     }
   ],
-  "revision": "eaa968c2-56af-44ae-8a63-78d22ec8f48c"
+  "revision": "0a03b7eb-8cdd-43f1-b8f2-e146e70c2761"
 }

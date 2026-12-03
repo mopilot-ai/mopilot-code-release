@@ -2,6 +2,39 @@
   "schema": 1,
   "releases": [
     {
+      "version": "0.4.114",
+      "platform": "darwin",
+      "arch": "arm64",
+      "rolloutPct": 10,
+      "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.114/MoPilot-0.4.114-arm64.zip",
+      "notes": "- Opencode 2: editing an earlier message now rewinds the chat and, in a git folder, restores your files.\n- Opencode 2: \"Fork chat from here\" branches the real conversation, and its to-do list shows as the plan.\n- The thinking-effort bar names the level in effect on its thumb; opencode's Default and Codex Ultra sit apart from the levels, and Claude Code starts at its own default until you pick a level.\n- Other fixes and improvements.",
+      "pub_date": "2026-12-03T08:59:54.891Z",
+      "sha256": "2dde8d177fb5b945ab339f55bde09ff9bfa8acbb9eed21356891a98fb08c3e85",
+      "size": 243391090
+    },
+    {
+      "version": "0.4.114",
+      "platform": "darwin",
+      "arch": "x64",
+      "rolloutPct": 10,
+      "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.114/MoPilot-0.4.114-x64.zip",
+      "notes": "- Opencode 2: editing an earlier message now rewinds the chat and, in a git folder, restores your files.\n- Opencode 2: \"Fork chat from here\" branches the real conversation, and its to-do list shows as the plan.\n- The thinking-effort bar names the level in effect on its thumb; opencode's Default and Codex Ultra sit apart from the levels, and Claude Code starts at its own default until you pick a level.\n- Other fixes and improvements.",
+      "pub_date": "2026-12-03T08:59:54.891Z",
+      "sha256": "958a3781b71d145d7986673ad79a624b84acb28972e68e31f2696ff2c046146b",
+      "size": 249536919
+    },
+    {
+      "version": "0.4.114",
+      "platform": "win32",
+      "arch": "x64",
+      "rolloutPct": 10,
+      "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.114/MoPilot-Setup-0.4.114-x64.exe",
+      "notes": "- Opencode 2: editing an earlier message now rewinds the chat and, in a git folder, restores your files.\n- Opencode 2: \"Fork chat from here\" branches the real conversation, and its to-do list shows as the plan.\n- The thinking-effort bar names the level in effect on its thumb; opencode's Default and Codex Ultra sit apart from the levels, and Claude Code starts at its own default until you pick a level.\n- Other fixes and improvements.",
+      "pub_date": "2026-12-03T08:59:54.891Z",
+      "sha256": "fd14a6e1dffcd25966f424fa3efabed7527ddb0f2405ce8fa4d2c40a0c458b21",
+      "size": 257454848
+    },
+    {
       "version": "0.4.111",
       "platform": "darwin",
       "arch": "arm64",
@@ -2360,6 +2393,28 @@
   ],
   "linuxReleases": [
     {
+      "version": "0.4.114",
+      "platform": "linux",
+      "arch": "arm64",
+      "rolloutPct": 10,
+      "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.114/MoPilot-0.4.114-arm64.deb",
+      "notes": "- Opencode 2: editing an earlier message now rewinds the chat and, in a git folder, restores your files.\n- Opencode 2: \"Fork chat from here\" branches the real conversation, and its to-do list shows as the plan.\n- The thinking-effort bar names the level in effect on its thumb; opencode's Default and Codex Ultra sit apart from the levels, and Claude Code starts at its own default until you pick a level.\n- Other fixes and improvements.",
+      "pub_date": "2026-12-03T08:59:54.891Z",
+      "sha256": "af941f206dcbf8da0a3f56e9b7706d5526b04478d47183bc558087cd804b3a3c",
+      "size": 204972820
+    },
+    {
+      "version": "0.4.114",
+      "platform": "linux",
+      "arch": "x64",
+      "rolloutPct": 10,
+      "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.114/MoPilot-0.4.114-x64.deb",
+      "notes": "- Opencode 2: editing an earlier message now rewinds the chat and, in a git folder, restores your files.\n- Opencode 2: \"Fork chat from here\" branches the real conversation, and its to-do list shows as the plan.\n- The thinking-effort bar names the level in effect on its thumb; opencode's Default and Codex Ultra sit apart from the levels, and Claude Code starts at its own default until you pick a level.\n- Other fixes and improvements.",
+      "pub_date": "2026-12-03T08:59:54.891Z",
+      "sha256": "603774d84f90e5a5b2199047ed2a8508d6ce2a6d3a70aacb6fdd70d0ef4d991b",
+      "size": 211800220
+    },
+    {
       "version": "0.4.111",
       "platform": "linux",
       "arch": "arm64",
@@ -2844,5 +2899,5 @@
       "size": 151257320
     }
   ],
-  "revision": "0a03b7eb-8cdd-43f1-b8f2-e146e70c2761"
+  "revision": "c72b8ad8-2515-4532-8f8b-296cc062a4e1"
 }

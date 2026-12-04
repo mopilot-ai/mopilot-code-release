@@ -55,6 +55,8 @@ env:
   MOPILOT_API: ${{ vars.MOPILOT_API }}
   MOPILOT_PRIVATE_ANALYTICS: private
   BUILD_NUMBER: ${{ github.run_number }}
+  # grows with every release run: a Host takes no release older than the one it runs (electron/host/bundle.cjs)
+  RELEASE_SEQ: ${{ github.run_id }}
 jobs:
   plan:
     runs-on: ubuntu-latest
@@ -386,7 +388,7 @@ jobs:
         with: { pattern: core-host-*, path: build/vendor/host-core, merge-multiple: true }
       # package.mjs builds the computer-use helper and sage-mcp (swift) for the arch into Contents/Helpers,
       # signs inside-out and notarizes and staples the app
-      - run: npx vite build && node scripts/package.mjs --arch ${{ matrix.arch }}
+      - run: node scripts/release-seq.mjs && npx vite build && node scripts/package.mjs --arch ${{ matrix.arch }}
       - name: Verify signature
         run: |
           APP="out/MoPilot-darwin-${{ matrix.arch }}/MoPilot.app"
@@ -658,7 +660,7 @@ jobs:
           scripts/sign-win.sh "$f.dll"
           mv "$f.dll" "$f.node"
           scripts/sign-win.sh build/vendor/win32-x64/core/sage-mcp.exe
-      - run: npm run package:win:dir
+      - run: node scripts/release-seq.mjs && npm run package:win:dir
       # signs MoPilot.exe and the computer-use helper's exe, builds the NSIS installer, signs the installer
       - run: node scripts/package-win.mjs --arch x64
         env: { MOPILOT_WIN_SIGN: scripts/sign-win.sh }
@@ -785,7 +787,7 @@ jobs:
         run: rustup toolchain install
       - uses: actions/download-artifact@v4
         with: { pattern: core-host-*, path: build/vendor/host-core, merge-multiple: true }
-      - run: npm run package:linux
+      - run: node scripts/release-seq.mjs && npm run package:linux
       - name: Install and start the Linux desktop with a temporary keyring
         env: { XDG_CURRENT_DESKTOP: GNOME }
         run: |

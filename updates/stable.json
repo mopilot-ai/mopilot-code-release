@@ -5,7 +5,7 @@
       "version": "0.4.117",
       "platform": "darwin",
       "arch": "arm64",
-      "rolloutPct": 50,
+      "rolloutPct": 100,
       "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.117/MoPilot-0.4.117-arm64.zip",
       "notes": "- Hosts no longer stop a chat while a silent tool call is still running.\n- Questions from opencode now appear as the regular question card, one at a time, and the card goes away once you answer.\n- The running line's clock now counts the current thinking stretch, so a long turn no longer reads as hours of thinking.\n- A chat on a remote machine now shows the agent's permission menu after the machine moves it to another agent, instead of a locked chip.\n- Goal now works on basic harnesses such as OpenCode, with pause, resume, more rounds and clear.\n- New chats remember the model, effort, options and mode you last used on a basic harness.\n- A goal keeps running while it waits on a background task instead of showing as stopped.\n- MoPilot polls GitHub less for pull requests that have already merged, leaving more of your GitHub API allowance for the rest.\n- Other fixes and improvements.",
       "pub_date": "2026-12-03T19:12:51.472Z",
@@ -16,7 +16,7 @@
       "version": "0.4.117",
       "platform": "darwin",
       "arch": "x64",
-      "rolloutPct": 50,
+      "rolloutPct": 100,
       "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.117/MoPilot-0.4.117-x64.zip",
       "notes": "- Hosts no longer stop a chat while a silent tool call is still running.\n- Questions from opencode now appear as the regular question card, one at a time, and the card goes away once you answer.\n- The running line's clock now counts the current thinking stretch, so a long turn no longer reads as hours of thinking.\n- A chat on a remote machine now shows the agent's permission menu after the machine moves it to another agent, instead of a locked chip.\n- Goal now works on basic harnesses such as OpenCode, with pause, resume, more rounds and clear.\n- New chats remember the model, effort, options and mode you last used on a basic harness.\n- A goal keeps running while it waits on a background task instead of showing as stopped.\n- MoPilot polls GitHub less for pull requests that have already merged, leaving more of your GitHub API allowance for the rest.\n- Other fixes and improvements.",
       "pub_date": "2026-12-03T19:12:51.472Z",
@@ -27,7 +27,7 @@
       "version": "0.4.117",
       "platform": "win32",
       "arch": "x64",
-      "rolloutPct": 50,
+      "rolloutPct": 100,
       "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.117/MoPilot-Setup-0.4.117-x64.exe",
       "notes": "- Hosts no longer stop a chat while a silent tool call is still running.\n- Questions from opencode now appear as the regular question card, one at a time, and the card goes away once you answer.\n- The running line's clock now counts the current thinking stretch, so a long turn no longer reads as hours of thinking.\n- A chat on a remote machine now shows the agent's permission menu after the machine moves it to another agent, instead of a locked chip.\n- Goal now works on basic harnesses such as OpenCode, with pause, resume, more rounds and clear.\n- New chats remember the model, effort, options and mode you last used on a basic harness.\n- A goal keeps running while it waits on a background task instead of showing as stopped.\n- MoPilot polls GitHub less for pull requests that have already merged, leaving more of your GitHub API allowance for the rest.\n- Other fixes and improvements.",
       "pub_date": "2026-12-03T19:12:51.472Z",
@@ -2429,7 +2429,7 @@
       "version": "0.4.117",
       "platform": "linux",
       "arch": "arm64",
-      "rolloutPct": 50,
+      "rolloutPct": 100,
       "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.117/MoPilot-0.4.117-arm64.deb",
       "notes": "- Hosts no longer stop a chat while a silent tool call is still running.\n- Questions from opencode now appear as the regular question card, one at a time, and the card goes away once you answer.\n- The running line's clock now counts the current thinking stretch, so a long turn no longer reads as hours of thinking.\n- A chat on a remote machine now shows the agent's permission menu after the machine moves it to another agent, instead of a locked chip.\n- Goal now works on basic harnesses such as OpenCode, with pause, resume, more rounds and clear.\n- New chats remember the model, effort, options and mode you last used on a basic harness.\n- A goal keeps running while it waits on a background task instead of showing as stopped.\n- MoPilot polls GitHub less for pull requests that have already merged, leaving more of your GitHub API allowance for the rest.\n- Other fixes and improvements.",
       "pub_date": "2026-12-03T19:12:51.472Z",
@@ -2440,7 +2440,7 @@
       "version": "0.4.117",
       "platform": "linux",
       "arch": "x64",
-      "rolloutPct": 50,
+      "rolloutPct": 100,
       "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.117/MoPilot-0.4.117-x64.deb",
       "notes": "- Hosts no longer stop a chat while a silent tool call is still running.\n- Questions from opencode now appear as the regular question card, one at a time, and the card goes away once you answer.\n- The running line's clock now counts the current thinking stretch, so a long turn no longer reads as hours of thinking.\n- A chat on a remote machine now shows the agent's permission menu after the machine moves it to another agent, instead of a locked chip.\n- Goal now works on basic harnesses such as OpenCode, with pause, resume, more rounds and clear.\n- New chats remember the model, effort, options and mode you last used on a basic harness.\n- A goal keeps running while it waits on a background task instead of showing as stopped.\n- MoPilot polls GitHub less for pull requests that have already merged, leaving more of your GitHub API allowance for the rest.\n- Other fixes and improvements.",
       "pub_date": "2026-12-03T19:12:51.472Z",
@@ -2954,5 +2954,5 @@
       "size": 151257320
     }
   ],
-  "revision": "8c1a2850-8728-4546-9749-1610d47f36e8"
+  "revision": "9711aba9-f673-49df-9b08-098ce8adda05"
 }

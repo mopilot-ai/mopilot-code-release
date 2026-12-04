@@ -45,6 +45,8 @@ on:
       sha: { description: 'Full SHA of the main commit to build', required: true, type: string }
       publish_pct: { description: 'Publish at this rollout % once every build is registered (empty: leave drafts)', required: false, type: string, default: '' }
       notes: { description: "What's new, Markdown (empty: docs/RELEASE-NOTES-DRAFT.md)", required: false, type: string, default: '' }
+      store_override: { description: 'Security fix only: release although the App Store cannot be read (docs/compatibility.md)', required: false, type: boolean, default: false }
+      store_override_reason: { description: 'Why, in one line; required with store_override and shown in the public run log', required: false, type: string, default: '' }
 concurrency: { group: release, cancel-in-progress: false }
 permissions: { contents: read }
 env:
@@ -83,7 +85,7 @@ jobs:
       # also reads main's results on the commit (main-unit-tests, main-e2e) to skip the suites already passed there
       - id: plan
         run: node scripts/releasePlan.mjs
-        env: { RELEASE_NOTES: '${{ inputs.notes }}', SOURCE_REPO: '${{ vars.SOURCE_REPO }}', GH_TOKEN: '${{ secrets.SOURCE_TOKEN }}' }
+        env: { RELEASE_NOTES: '${{ inputs.notes }}', RELEASE_STORE_OVERRIDE: '${{ inputs.store_override }}', RELEASE_STORE_OVERRIDE_REASON: '${{ inputs.store_override_reason }}', SOURCE_REPO: '${{ vars.SOURCE_REPO }}', GH_TOKEN: '${{ secrets.SOURCE_TOKEN }}' }
       - uses: actions/upload-artifact@v4
         with: { name: release-notes, path: docs/release-notes.md, retention-days: 1 }
 

@@ -2,6 +2,39 @@
   "schema": 1,
   "releases": [
     {
+      "version": "0.4.120",
+      "platform": "darwin",
+      "arch": "arm64",
+      "rolloutPct": 10,
+      "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.120/MoPilot-0.4.120-arm64.zip",
+      "notes": "- A bot now opens straight into its chat, with a greeting, a message box and starter prompts before the first message.\n- The bot page's header is one slim bar with its tabs as pills and a New chat button.\n- The sidebar's Bots now have their own tidy section below the app pages, with New bot in the section header.\n- Messages sent while a machine chat is working now stay visible in the queue until the machine starts them.\n- The usage ring, context panel and Usage pane now show plan limits for other agents, such as Antigravity and opencode.\n- When there is no usage to show, it now says \"Usage not available\".\n- The Changes pane no longer flashes its code while the agent is replying.\n- MoMo's replies now show their formatting (bold, lists, code) instead of raw symbols, on the Mac and the phone.\n- Other fixes and improvements.",
+      "pub_date": "2026-12-04T21:10:54.893Z",
+      "sha256": "b31498ff50e6299ea243a8704fed8d4c1a308760ce253d29475b73d2190594b5",
+      "size": 243690898
+    },
+    {
+      "version": "0.4.120",
+      "platform": "darwin",
+      "arch": "x64",
+      "rolloutPct": 10,
+      "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.120/MoPilot-0.4.120-x64.zip",
+      "notes": "- A bot now opens straight into its chat, with a greeting, a message box and starter prompts before the first message.\n- The bot page's header is one slim bar with its tabs as pills and a New chat button.\n- The sidebar's Bots now have their own tidy section below the app pages, with New bot in the section header.\n- Messages sent while a machine chat is working now stay visible in the queue until the machine starts them.\n- The usage ring, context panel and Usage pane now show plan limits for other agents, such as Antigravity and opencode.\n- When there is no usage to show, it now says \"Usage not available\".\n- The Changes pane no longer flashes its code while the agent is replying.\n- MoMo's replies now show their formatting (bold, lists, code) instead of raw symbols, on the Mac and the phone.\n- Other fixes and improvements.",
+      "pub_date": "2026-12-04T21:10:54.893Z",
+      "sha256": "b9b863775a7eda785084e353fb3c02f61638e2a280a6909d704a944b59da8b3d",
+      "size": 249833993
+    },
+    {
+      "version": "0.4.120",
+      "platform": "win32",
+      "arch": "x64",
+      "rolloutPct": 10,
+      "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.120/MoPilot-Setup-0.4.120-x64.exe",
+      "notes": "- A bot now opens straight into its chat, with a greeting, a message box and starter prompts before the first message.\n- The bot page's header is one slim bar with its tabs as pills and a New chat button.\n- The sidebar's Bots now have their own tidy section below the app pages, with New bot in the section header.\n- Messages sent while a machine chat is working now stay visible in the queue until the machine starts them.\n- The usage ring, context panel and Usage pane now show plan limits for other agents, such as Antigravity and opencode.\n- When there is no usage to show, it now says \"Usage not available\".\n- The Changes pane no longer flashes its code while the agent is replying.\n- MoMo's replies now show their formatting (bold, lists, code) instead of raw symbols, on the Mac and the phone.\n- Other fixes and improvements.",
+      "pub_date": "2026-12-04T21:10:54.893Z",
+      "sha256": "2439f650f010485cd7d5df36a250e086cee61e1f6b82fd41d1aeaae13364a650",
+      "size": 257623272
+    },
+    {
       "version": "0.4.119",
       "platform": "darwin",
       "arch": "arm64",
@@ -2459,6 +2492,28 @@
   ],
   "linuxReleases": [
     {
+      "version": "0.4.120",
+      "platform": "linux",
+      "arch": "arm64",
+      "rolloutPct": 10,
+      "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.120/MoPilot-0.4.120-arm64.deb",
+      "notes": "- A bot now opens straight into its chat, with a greeting, a message box and starter prompts before the first message.\n- The bot page's header is one slim bar with its tabs as pills and a New chat button.\n- The sidebar's Bots now have their own tidy section below the app pages, with New bot in the section header.\n- Messages sent while a machine chat is working now stay visible in the queue until the machine starts them.\n- The usage ring, context panel and Usage pane now show plan limits for other agents, such as Antigravity and opencode.\n- When there is no usage to show, it now says \"Usage not available\".\n- The Changes pane no longer flashes its code while the agent is replying.\n- MoMo's replies now show their formatting (bold, lists, code) instead of raw symbols, on the Mac and the phone.\n- Other fixes and improvements.",
+      "pub_date": "2026-12-04T21:10:54.893Z",
+      "sha256": "5e9aa16e6593b4870169969aaa7107388864af20e1b24db1fb80eab914e18a42",
+      "size": 205208560
+    },
+    {
+      "version": "0.4.120",
+      "platform": "linux",
+      "arch": "x64",
+      "rolloutPct": 10,
+      "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.120/MoPilot-0.4.120-x64.deb",
+      "notes": "- A bot now opens straight into its chat, with a greeting, a message box and starter prompts before the first message.\n- The bot page's header is one slim bar with its tabs as pills and a New chat button.\n- The sidebar's Bots now have their own tidy section below the app pages, with New bot in the section header.\n- Messages sent while a machine chat is working now stay visible in the queue until the machine starts them.\n- The usage ring, context panel and Usage pane now show plan limits for other agents, such as Antigravity and opencode.\n- When there is no usage to show, it now says \"Usage not available\".\n- The Changes pane no longer flashes its code while the agent is replying.\n- MoMo's replies now show their formatting (bold, lists, code) instead of raw symbols, on the Mac and the phone.\n- Other fixes and improvements.",
+      "pub_date": "2026-12-04T21:10:54.893Z",
+      "sha256": "816122f3a2d1435f214855b3f2ba0648c6cf6d267050f9679d4e5235b84686c3",
+      "size": 212036776
+    },
+    {
       "version": "0.4.119",
       "platform": "linux",
       "arch": "arm64",
@@ -3009,5 +3064,5 @@
       "size": 151257320
     }
   ],
-  "revision": "5fbd4a47-1934-4ff3-bcf6-56ab72f3fa55"
+  "revision": "5c592b90-bc8e-44f9-8560-50aca3255d47"
 }

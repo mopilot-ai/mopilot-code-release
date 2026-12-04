@@ -2,6 +2,39 @@
   "schema": 1,
   "releases": [
     {
+      "version": "0.4.119",
+      "platform": "darwin",
+      "arch": "arm64",
+      "rolloutPct": 10,
+      "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.119/MoPilot-0.4.119-arm64.zip",
+      "notes": "- Files an agent downloads in your own Chrome are saved to the chat's downloads folder without opening Chrome's Save dialog.\n- A chat on another machine now shows its agent's own modes and Plan, like a local chat.\n- Other fixes and improvements.",
+      "pub_date": "2026-12-04T05:41:16.567Z",
+      "sha256": "6e9ece2fb243fbdace614ea9d96286b8852f52f7b21bc0e9b8faaa0900be5d64",
+      "size": 243479426
+    },
+    {
+      "version": "0.4.119",
+      "platform": "darwin",
+      "arch": "x64",
+      "rolloutPct": 10,
+      "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.119/MoPilot-0.4.119-x64.zip",
+      "notes": "- Files an agent downloads in your own Chrome are saved to the chat's downloads folder without opening Chrome's Save dialog.\n- A chat on another machine now shows its agent's own modes and Plan, like a local chat.\n- Other fixes and improvements.",
+      "pub_date": "2026-12-04T05:41:16.567Z",
+      "sha256": "47334c9db274f12c591d375e87d2e65bae5d49e3233943d47b25d7ba2908e459",
+      "size": 249624119
+    },
+    {
+      "version": "0.4.119",
+      "platform": "win32",
+      "arch": "x64",
+      "rolloutPct": 10,
+      "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.119/MoPilot-Setup-0.4.119-x64.exe",
+      "notes": "- Files an agent downloads in your own Chrome are saved to the chat's downloads folder without opening Chrome's Save dialog.\n- A chat on another machine now shows its agent's own modes and Plan, like a local chat.\n- Other fixes and improvements.",
+      "pub_date": "2026-12-04T05:41:16.567Z",
+      "sha256": "156b653d7c7272767e0eac91d80aac9ef3f281cae29d8a7fbea406cbc520f6fd",
+      "size": 257512488
+    },
+    {
       "version": "0.4.117",
       "platform": "darwin",
       "arch": "arm64",
@@ -2426,6 +2459,28 @@
   ],
   "linuxReleases": [
     {
+      "version": "0.4.119",
+      "platform": "linux",
+      "arch": "arm64",
+      "rolloutPct": 10,
+      "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.119/MoPilot-0.4.119-arm64.deb",
+      "notes": "- Files an agent downloads in your own Chrome are saved to the chat's downloads folder without opening Chrome's Save dialog.\n- A chat on another machine now shows its agent's own modes and Plan, like a local chat.\n- Other fixes and improvements.",
+      "pub_date": "2026-12-04T05:41:16.567Z",
+      "sha256": "60690d275a1f6c01656f2da0579094e0a4d330540a03ba75af035b2335ecd5bb",
+      "size": 205049364
+    },
+    {
+      "version": "0.4.119",
+      "platform": "linux",
+      "arch": "x64",
+      "rolloutPct": 10,
+      "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.119/MoPilot-0.4.119-x64.deb",
+      "notes": "- Files an agent downloads in your own Chrome are saved to the chat's downloads folder without opening Chrome's Save dialog.\n- A chat on another machine now shows its agent's own modes and Plan, like a local chat.\n- Other fixes and improvements.",
+      "pub_date": "2026-12-04T05:41:16.567Z",
+      "sha256": "a76a15ab4885650252d333e69a58dd35ec129316a5a4d55f690eb760c66dfbb5",
+      "size": 211633032
+    },
+    {
       "version": "0.4.117",
       "platform": "linux",
       "arch": "arm64",
@@ -2954,5 +3009,5 @@
       "size": 151257320
     }
   ],
-  "revision": "9711aba9-f673-49df-9b08-098ce8adda05"
+  "revision": "15003386-f44f-429f-85d5-71257f37d3da"
 }

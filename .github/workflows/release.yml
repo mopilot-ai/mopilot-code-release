@@ -884,3 +884,44 @@ jobs:
       - if: inputs.publish_pct != ''
         run: node scripts/release-admin.mjs publish "$RELEASE_VERSION" --pct "$RELEASE_PUBLISH_PCT" --channel "$RELEASE_CHANNEL"
       - run: node scripts/release-admin.mjs list "$RELEASE_VERSION" >> "$GITHUB_STEP_SUMMARY"
+
+  # The Host as published files (#6151, docs/host.md "Install without the app"): one archive per core build, the
+  # manifest signed with the Host release key, install.sh and a formula draft, on the release's GitHub release. Off until
+  # the release repository sets PUBLISH_HOST_ARCHIVES=1 and holds the owner's secret HOST_RELEASE_SIGNING_KEY; no other
+  # job waits for it.
+  host-archives:
+    needs: [plan, core-host, finish]
+    if: >-
+      ${{
+        !cancelled() &&
+        needs.finish.result == 'success' &&
+        vars.SOURCE_REPO != '' &&
+        vars.PUBLISH_HOST_ARCHIVES == '1'
+      }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@v4
+        with: { repository: '${{ vars.SOURCE_REPO || github.repository }}', ref: '${{ inputs.sha }}', token: '${{ secrets.SOURCE_TOKEN || github.token }}' }
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm }
+      - run: npm version "$RELEASE_VERSION" --no-git-tag-version --allow-same-version
+      # the harness catalog is generated (scripts/harness-catalog.mjs); nothing else of an install is part of the archives
+      - run: npm ci --ignore-scripts && node scripts/harness-catalog.mjs
+      - uses: actions/download-artifact@v4
+        with: { pattern: core-host-*, path: build/vendor/host-core, merge-multiple: true }
+      - name: Build and sign the Host release
+        run: node scripts/host-release.mjs --out out/host --base-url "https://github.com/${GITHUB_REPOSITORY}/releases/download/v${RELEASE_VERSION}"
+        env: { HOST_RELEASE_SIGNING_KEY: '${{ secrets.HOST_RELEASE_SIGNING_KEY }}' }
+      # the archives first and what names them last, so a half-done upload offers nothing; a rerun replaces its own files
+      - name: Attach it to the GitHub release
+        run: |
+          set -euo pipefail
+          gh release upload "v${RELEASE_VERSION}" out/host/*.tgz out/host/mopilot-host.rb --clobber --repo "$GITHUB_REPOSITORY"
+          gh release upload "v${RELEASE_VERSION}" out/host/install.sh out/host/install.sh.sha256 out/host/host-release.json out/host/host-release.json.sig --clobber --repo "$GITHUB_REPOSITORY"
+        env: { GH_TOKEN: '${{ github.token }}' }
+      # a second place to compare a downloaded script against: mopilot.ai's download page, and the release notes
+      - name: Publish install.sh's SHA-256 apart from the download
+        run: node scripts/host-installer-record.mjs --dir out/host --repo "$GITHUB_REPOSITORY"
+        env: { GH_TOKEN: '${{ github.token }}', RELEASE_PUBLISH_TOKEN: '${{ secrets.RELEASE_PUBLISH_TOKEN }}' }

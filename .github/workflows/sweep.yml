@@ -88,18 +88,27 @@ jobs:
             ${{ runner.temp }}/sweep-state/culprit.json
           retention-days: 1
           if-no-files-found: ignore
-      # after the merges above, and even when a step of the sweep failed; main as it is now, fetched again by the script
+      # after the merges above, and even when a step of the sweep failed; main as it is now, fetched again by the script.
+      # Exit 75 is GitHub not answering: a warning, and the next sweep copies
       - name: Copy main's workflows here
+        id: sync
         if: ${{ !cancelled() && env.HAS_SYNC_TOKEN == 'true' }}
         env: { GH_TOKEN: '${{ secrets.WORKFLOW_SYNC_TOKEN }}', RELEASE_REPO: '${{ github.repository }}' }
         run: |
           set -o pipefail
-          bash scripts/sync-release-repo.sh origin/main 2>&1 | tee -a "$RUNNER_TEMP/sweep.log"
+          bash scripts/sync-release-repo.sh origin/main 2>&1 | tee -a "$RUNNER_TEMP/sweep.log" || {
+            status=$?
+            [ "$status" = 75 ] || exit "$status"
+            echo "::warning::GitHub did not answer the workflow copy; the next sweep copies main's workflows."
+            echo "unanswered=true" >> "$GITHUB_OUTPUT"
+          }
       - if: ${{ !cancelled() && env.HAS_SYNC_TOKEN != 'true' }}
         run: echo "::warning::Set the secret WORKFLOW_SYNC_TOKEN so the sweep copies main's workflows here; until then run scripts/sync-release-repo.sh after merging a workflow change."
       # After workflow sync archives current and historical recipes; dispatch pins the selected source's version.
       # The sweep's single owner serializes dispatch reservations; Release finishing wakes it to pick up newer main.
+      # not after an unanswered copy: a release dispatches the recipe the copy archives
       - name: Release verified main to dogfood
+        if: steps.sync.outputs.unanswered != 'true'
         env:
           GH_TOKEN: ${{ secrets.SOURCE_TOKEN }}
           CI_APP_ID: ${{ vars.CI_APP_ID }}

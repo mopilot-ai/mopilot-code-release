@@ -5,7 +5,7 @@
       "version": "0.4.127",
       "platform": "darwin",
       "arch": "arm64",
-      "rolloutPct": 10,
+      "rolloutPct": 50,
       "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.127/MoPilot-0.4.127-arm64.zip",
       "notes": "- Each Auto-routed message now shows the harness, model and effort it ran on, or why Auto used the chat's own selection.\n- Auto chats on Codex now run on your signed-in ChatGPT subscription when an API key or MoPilot credits is active; turn it off in Settings → General.\n- Chats on Auto (all harnesses) now continue on another harness when the current one runs out of usage.\n- Harness usage now names the limit it is for, such as 5-hour or weekly.\n- Recalling an earlier message with ↑ now brings back the pictures and files it carried.\n- The sidebar's top is shorter: Bots is one row, Search sits in the header, and All projects, Code Review and Activity view moved to the MoPilot menu.\n- The bell button is gone. The count of chats that need you now shows on the menu's Activity view item and on the Dock icon.\n- A chat's plan now updates during long turns instead of staying on the plan from before your message.\n- Other fixes and improvements.",
       "pub_date": "2026-12-05T18:00:45.502Z",
@@ -16,7 +16,7 @@
       "version": "0.4.127",
       "platform": "darwin",
       "arch": "x64",
-      "rolloutPct": 10,
+      "rolloutPct": 50,
       "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.127/MoPilot-0.4.127-x64.zip",
       "notes": "- Each Auto-routed message now shows the harness, model and effort it ran on, or why Auto used the chat's own selection.\n- Auto chats on Codex now run on your signed-in ChatGPT subscription when an API key or MoPilot credits is active; turn it off in Settings → General.\n- Chats on Auto (all harnesses) now continue on another harness when the current one runs out of usage.\n- Harness usage now names the limit it is for, such as 5-hour or weekly.\n- Recalling an earlier message with ↑ now brings back the pictures and files it carried.\n- The sidebar's top is shorter: Bots is one row, Search sits in the header, and All projects, Code Review and Activity view moved to the MoPilot menu.\n- The bell button is gone. The count of chats that need you now shows on the menu's Activity view item and on the Dock icon.\n- A chat's plan now updates during long turns instead of staying on the plan from before your message.\n- Other fixes and improvements.",
       "pub_date": "2026-12-05T18:00:45.502Z",
@@ -27,7 +27,7 @@
       "version": "0.4.127",
       "platform": "win32",
       "arch": "x64",
-      "rolloutPct": 10,
+      "rolloutPct": 50,
       "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.127/MoPilot-Setup-0.4.127-x64.exe",
       "notes": "- Each Auto-routed message now shows the harness, model and effort it ran on, or why Auto used the chat's own selection.\n- Auto chats on Codex now run on your signed-in ChatGPT subscription when an API key or MoPilot credits is active; turn it off in Settings → General.\n- Chats on Auto (all harnesses) now continue on another harness when the current one runs out of usage.\n- Harness usage now names the limit it is for, such as 5-hour or weekly.\n- Recalling an earlier message with ↑ now brings back the pictures and files it carried.\n- The sidebar's top is shorter: Bots is one row, Search sits in the header, and All projects, Code Review and Activity view moved to the MoPilot menu.\n- The bell button is gone. The count of chats that need you now shows on the menu's Activity view item and on the Dock icon.\n- A chat's plan now updates during long turns instead of staying on the plan from before your message.\n- Other fixes and improvements.",
       "pub_date": "2026-12-05T18:00:45.502Z",
@@ -2561,7 +2561,7 @@
       "version": "0.4.127",
       "platform": "linux",
       "arch": "arm64",
-      "rolloutPct": 10,
+      "rolloutPct": 50,
       "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.127/MoPilot-0.4.127-arm64.deb",
       "notes": "- Each Auto-routed message now shows the harness, model and effort it ran on, or why Auto used the chat's own selection.\n- Auto chats on Codex now run on your signed-in ChatGPT subscription when an API key or MoPilot credits is active; turn it off in Settings → General.\n- Chats on Auto (all harnesses) now continue on another harness when the current one runs out of usage.\n- Harness usage now names the limit it is for, such as 5-hour or weekly.\n- Recalling an earlier message with ↑ now brings back the pictures and files it carried.\n- The sidebar's top is shorter: Bots is one row, Search sits in the header, and All projects, Code Review and Activity view moved to the MoPilot menu.\n- The bell button is gone. The count of chats that need you now shows on the menu's Activity view item and on the Dock icon.\n- A chat's plan now updates during long turns instead of staying on the plan from before your message.\n- Other fixes and improvements.",
       "pub_date": "2026-12-05T18:00:45.502Z",
@@ -2572,7 +2572,7 @@
       "version": "0.4.127",
       "platform": "linux",
       "arch": "x64",
-      "rolloutPct": 10,
+      "rolloutPct": 50,
       "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.127/MoPilot-0.4.127-x64.deb",
       "notes": "- Each Auto-routed message now shows the harness, model and effort it ran on, or why Auto used the chat's own selection.\n- Auto chats on Codex now run on your signed-in ChatGPT subscription when an API key or MoPilot credits is active; turn it off in Settings → General.\n- Chats on Auto (all harnesses) now continue on another harness when the current one runs out of usage.\n- Harness usage now names the limit it is for, such as 5-hour or weekly.\n- Recalling an earlier message with ↑ now brings back the pictures and files it carried.\n- The sidebar's top is shorter: Bots is one row, Search sits in the header, and All projects, Code Review and Activity view moved to the MoPilot menu.\n- The bell button is gone. The count of chats that need you now shows on the menu's Activity view item and on the Dock icon.\n- A chat's plan now updates during long turns instead of staying on the plan from before your message.\n- Other fixes and improvements.",
       "pub_date": "2026-12-05T18:00:45.502Z",
@@ -3174,5 +3174,5 @@
       "size": 151257320
     }
   ],
-  "revision": "bce85b28-1a93-454e-b533-1fc151c450ce"
+  "revision": "03806b2d-b403-4ba3-9bfc-79a58c10b02a"
 }

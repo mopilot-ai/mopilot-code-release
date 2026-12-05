@@ -31,6 +31,7 @@ jobs:
     outputs:
       linux: ${{ steps.plan.outputs.linux }}
       mac: ${{ steps.plan.outputs.mac }}
+      mini_mac: ${{ steps.plan.outputs.mini_mac }}
     steps:
       - uses: actions/checkout@v4
         with: { repository: '${{ vars.SOURCE_REPO }}', ref: main, token: '${{ secrets.SOURCE_TOKEN }}', persist-credentials: false }
@@ -45,7 +46,7 @@ jobs:
   # of main (never the pull request's code, which holds no token here); any failure here is GitHub's runner.
   route:
     needs: plan
-    if: needs.plan.outputs.mac != '[]'
+    if: needs.plan.outputs.mini_mac != '[]'
     runs-on: ubuntu-latest
     # the wait for an offline mini (MINI_WAIT_SECONDS) is at most a few minutes
     timeout-minutes: 10
@@ -96,7 +97,7 @@ jobs:
           MINI_WAIT_SECONDS: ${{ vars.MINI_WAIT_SECONDS }}
           # the launcher's slots and this run's macOS shards: a run whose shards do not all fit idle runners goes to GitHub
           MINI_SLOTS: ${{ vars.MINI_SLOTS }}
-          MAC_JOBS: ${{ needs.plan.outputs.mac }}
+          MAC_JOBS: ${{ needs.plan.outputs.mini_mac }}
           RUNNERS_TOKEN: ${{ secrets.MINI_RUNNERS_TOKEN }}
           # whoever started this run (scripts/ci-cuj.mjs, with their own gh login)
           REQUESTER: ${{ github.actor }}
@@ -108,10 +109,10 @@ jobs:
     if: ${{ !cancelled() && needs.plan.result == 'success' && needs.plan.outputs.mac != '[]' }}
     # scripts/ci-cuj.mjs finds each shard's job and artifact by this index
     name: shard ${{ matrix.index }}
-    # the owner's Mac mini or GitHub's macOS runner, as job route decides (docs/mini-runner.md)
-    runs-on: ${{ fromJSON(needs.route.outputs.runs_on || '"macos-15"') }}
+    # Native phone specs require hosted macOS 26. Other shards can use the mini selected by route.
+    runs-on: ${{ matrix.runner == 'macos-26' && 'macos-26' || fromJSON(needs.route.outputs.runs_on || '"macos-15"') }}
     concurrency:
-      group: ${{ contains(needs.route.outputs.runs_on, 'self-hosted') && format('ci-mini-{0}-{1}', github.run_id, matrix.index) || matrix.mac_lane || 'mopilot-hosted-mac-0' }}
+      group: ${{ matrix.runner != 'macos-26' && contains(needs.route.outputs.runs_on, 'self-hosted') && format('ci-mini-{0}-{1}', github.run_id, matrix.index) || matrix.mac_lane || 'mopilot-hosted-mac-0' }}
       cancel-in-progress: false
       queue: max
     timeout-minutes: 90

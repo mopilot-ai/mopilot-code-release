@@ -5,7 +5,7 @@
       "version": "0.4.124",
       "platform": "darwin",
       "arch": "arm64",
-      "rolloutPct": 10,
+      "rolloutPct": 50,
       "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.124/MoPilot-0.4.124-arm64.zip",
       "notes": "- Clicking a project's dev-server index.html in a reply now shows its source with a short note, instead of a blank page stuck loading.\n- A bot's own chats no longer show up in the sidebar's project list.\n- The profile menu shows what each agent has left in the same place on every row, including credits balances and other agents' plan limits.\n- The usage circle under the composer now shows plan limits for chats running on your other machines, not only the context window.\n- Work an opencode chat does on its own after replying (when a background command finishes) now shows as its own step with its own reply, instead of being hidden under the previous one.\n- Edited-file counts for opencode edits show the lines that changed, not the whole file.\n- Chats running on another machine no longer ask on this Mac for every action when you put them in Full access, and other modes can allow the whole chat at once.\n- When a machine is offline, its project now says Offline once instead of on every chat.\n- Other fixes and improvements.",
       "pub_date": "2026-12-05T07:37:58.472Z",
@@ -16,7 +16,7 @@
       "version": "0.4.124",
       "platform": "darwin",
       "arch": "x64",
-      "rolloutPct": 10,
+      "rolloutPct": 50,
       "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.124/MoPilot-0.4.124-x64.zip",
       "notes": "- Clicking a project's dev-server index.html in a reply now shows its source with a short note, instead of a blank page stuck loading.\n- A bot's own chats no longer show up in the sidebar's project list.\n- The profile menu shows what each agent has left in the same place on every row, including credits balances and other agents' plan limits.\n- The usage circle under the composer now shows plan limits for chats running on your other machines, not only the context window.\n- Work an opencode chat does on its own after replying (when a background command finishes) now shows as its own step with its own reply, instead of being hidden under the previous one.\n- Edited-file counts for opencode edits show the lines that changed, not the whole file.\n- Chats running on another machine no longer ask on this Mac for every action when you put them in Full access, and other modes can allow the whole chat at once.\n- When a machine is offline, its project now says Offline once instead of on every chat.\n- Other fixes and improvements.",
       "pub_date": "2026-12-05T07:37:58.472Z",
@@ -27,7 +27,7 @@
       "version": "0.4.124",
       "platform": "win32",
       "arch": "x64",
-      "rolloutPct": 10,
+      "rolloutPct": 50,
       "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.124/MoPilot-Setup-0.4.124-x64.exe",
       "notes": "- Clicking a project's dev-server index.html in a reply now shows its source with a short note, instead of a blank page stuck loading.\n- A bot's own chats no longer show up in the sidebar's project list.\n- The profile menu shows what each agent has left in the same place on every row, including credits balances and other agents' plan limits.\n- The usage circle under the composer now shows plan limits for chats running on your other machines, not only the context window.\n- Work an opencode chat does on its own after replying (when a background command finishes) now shows as its own step with its own reply, instead of being hidden under the previous one.\n- Edited-file counts for opencode edits show the lines that changed, not the whole file.\n- Chats running on another machine no longer ask on this Mac for every action when you put them in Full access, and other modes can allow the whole chat at once.\n- When a machine is offline, its project now says Offline once instead of on every chat.\n- Other fixes and improvements.",
       "pub_date": "2026-12-05T07:37:58.472Z",
@@ -2528,7 +2528,7 @@
       "version": "0.4.124",
       "platform": "linux",
       "arch": "arm64",
-      "rolloutPct": 10,
+      "rolloutPct": 50,
       "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.124/MoPilot-0.4.124-arm64.deb",
       "notes": "- Clicking a project's dev-server index.html in a reply now shows its source with a short note, instead of a blank page stuck loading.\n- A bot's own chats no longer show up in the sidebar's project list.\n- The profile menu shows what each agent has left in the same place on every row, including credits balances and other agents' plan limits.\n- The usage circle under the composer now shows plan limits for chats running on your other machines, not only the context window.\n- Work an opencode chat does on its own after replying (when a background command finishes) now shows as its own step with its own reply, instead of being hidden under the previous one.\n- Edited-file counts for opencode edits show the lines that changed, not the whole file.\n- Chats running on another machine no longer ask on this Mac for every action when you put them in Full access, and other modes can allow the whole chat at once.\n- When a machine is offline, its project now says Offline once instead of on every chat.\n- Other fixes and improvements.",
       "pub_date": "2026-12-05T07:37:58.472Z",
@@ -2539,7 +2539,7 @@
       "version": "0.4.124",
       "platform": "linux",
       "arch": "x64",
-      "rolloutPct": 10,
+      "rolloutPct": 50,
       "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.124/MoPilot-0.4.124-x64.deb",
       "notes": "- Clicking a project's dev-server index.html in a reply now shows its source with a short note, instead of a blank page stuck loading.\n- A bot's own chats no longer show up in the sidebar's project list.\n- The profile menu shows what each agent has left in the same place on every row, including credits balances and other agents' plan limits.\n- The usage circle under the composer now shows plan limits for chats running on your other machines, not only the context window.\n- Work an opencode chat does on its own after replying (when a background command finishes) now shows as its own step with its own reply, instead of being hidden under the previous one.\n- Edited-file counts for opencode edits show the lines that changed, not the whole file.\n- Chats running on another machine no longer ask on this Mac for every action when you put them in Full access, and other modes can allow the whole chat at once.\n- When a machine is offline, its project now says Offline once instead of on every chat.\n- Other fixes and improvements.",
       "pub_date": "2026-12-05T07:37:58.472Z",
@@ -3119,5 +3119,5 @@
       "size": 151257320
     }
   ],
-  "revision": "04c9c80b-90da-4e08-acc4-904be1867c13"
+  "revision": "c9c3a036-fea0-4b49-b4d3-56f54a7f1011"
 }

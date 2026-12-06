@@ -2,6 +2,39 @@
   "schema": 1,
   "releases": [
     {
+      "version": "0.4.130",
+      "platform": "darwin",
+      "arch": "arm64",
+      "rolloutPct": 10,
+      "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.130/MoPilot-0.4.130-arm64.zip",
+      "notes": "- Auto now picks a model per message again, instead of always falling back to the chat's own model.\n- Auto no longer moves a chat to Codex when Codex has no working sign-in.\n- A chat on another machine no longer lists agents that machine doesn't have unless the chat uses them; install more from Settings > My machines.\n- A bot chat that switched to Claude Code no longer fails every message with \"No conversation found\" after the app restarts.\n- Use your existing MoMo home from your phone without keeping another Mac online.\n- Choose Codex permissions during a turn without sending another message to update the picker.\n- The model picker offers each harness's Auto model in any chat; picking one on another harness switches the chat there with Auto on.\n- The Auto row in the harness list now says it picks the harness, model and effort.\n- Other fixes and improvements.",
+      "pub_date": "2026-12-06T04:23:33.443Z",
+      "sha256": "ba2cd79f87c3e2946a3321a2935ce10552267d4dbbc2a4ff18af33115177e7c7",
+      "size": 253725492
+    },
+    {
+      "version": "0.4.130",
+      "platform": "darwin",
+      "arch": "x64",
+      "rolloutPct": 10,
+      "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.130/MoPilot-0.4.130-x64.zip",
+      "notes": "- Auto now picks a model per message again, instead of always falling back to the chat's own model.\n- Auto no longer moves a chat to Codex when Codex has no working sign-in.\n- A chat on another machine no longer lists agents that machine doesn't have unless the chat uses them; install more from Settings > My machines.\n- A bot chat that switched to Claude Code no longer fails every message with \"No conversation found\" after the app restarts.\n- Use your existing MoMo home from your phone without keeping another Mac online.\n- Choose Codex permissions during a turn without sending another message to update the picker.\n- The model picker offers each harness's Auto model in any chat; picking one on another harness switches the chat there with Auto on.\n- The Auto row in the harness list now says it picks the harness, model and effort.\n- Other fixes and improvements.",
+      "pub_date": "2026-12-06T04:23:33.443Z",
+      "sha256": "51d3bf6dc34e85553753dd214dcabb5c9daf7cf44a729ace3ab2703014dbc97c",
+      "size": 249937034
+    },
+    {
+      "version": "0.4.130",
+      "platform": "win32",
+      "arch": "x64",
+      "rolloutPct": 10,
+      "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.130/MoPilot-Setup-0.4.130-x64.exe",
+      "notes": "- Auto now picks a model per message again, instead of always falling back to the chat's own model.\n- Auto no longer moves a chat to Codex when Codex has no working sign-in.\n- A chat on another machine no longer lists agents that machine doesn't have unless the chat uses them; install more from Settings > My machines.\n- A bot chat that switched to Claude Code no longer fails every message with \"No conversation found\" after the app restarts.\n- Use your existing MoMo home from your phone without keeping another Mac online.\n- Choose Codex permissions during a turn without sending another message to update the picker.\n- The model picker offers each harness's Auto model in any chat; picking one on another harness switches the chat there with Auto on.\n- The Auto row in the harness list now says it picks the harness, model and effort.\n- Other fixes and improvements.",
+      "pub_date": "2026-12-06T04:23:33.443Z",
+      "sha256": "aea42294b60d5e0c4f43a269ef4471f11c52f30ac46478ec608030f6c4eec554",
+      "size": 275758984
+    },
+    {
       "version": "0.4.127",
       "platform": "darwin",
       "arch": "arm64",
@@ -2558,6 +2591,28 @@
   ],
   "linuxReleases": [
     {
+      "version": "0.4.130",
+      "platform": "linux",
+      "arch": "arm64",
+      "rolloutPct": 10,
+      "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.130/MoPilot-0.4.130-arm64.deb",
+      "notes": "- Auto now picks a model per message again, instead of always falling back to the chat's own model.\n- Auto no longer moves a chat to Codex when Codex has no working sign-in.\n- A chat on another machine no longer lists agents that machine doesn't have unless the chat uses them; install more from Settings > My machines.\n- A bot chat that switched to Claude Code no longer fails every message with \"No conversation found\" after the app restarts.\n- Use your existing MoMo home from your phone without keeping another Mac online.\n- Choose Codex permissions during a turn without sending another message to update the picker.\n- The model picker offers each harness's Auto model in any chat; picking one on another harness switches the chat there with Auto on.\n- The Auto row in the harness list now says it picks the harness, model and effort.\n- Other fixes and improvements.",
+      "pub_date": "2026-12-06T04:23:33.443Z",
+      "sha256": "1ee00b2e1913d76cdd772c5a9fe1ea370d7881eda906f68701dff54c607d386f",
+      "size": 210499368
+    },
+    {
+      "version": "0.4.130",
+      "platform": "linux",
+      "arch": "x64",
+      "rolloutPct": 10,
+      "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.130/MoPilot-0.4.130-x64.deb",
+      "notes": "- Auto now picks a model per message again, instead of always falling back to the chat's own model.\n- Auto no longer moves a chat to Codex when Codex has no working sign-in.\n- A chat on another machine no longer lists agents that machine doesn't have unless the chat uses them; install more from Settings > My machines.\n- A bot chat that switched to Claude Code no longer fails every message with \"No conversation found\" after the app restarts.\n- Use your existing MoMo home from your phone without keeping another Mac online.\n- Choose Codex permissions during a turn without sending another message to update the picker.\n- The model picker offers each harness's Auto model in any chat; picking one on another harness switches the chat there with Auto on.\n- The Auto row in the harness list now says it picks the harness, model and effort.\n- Other fixes and improvements.",
+      "pub_date": "2026-12-06T04:23:33.443Z",
+      "sha256": "b058c0fa72a0afb1ac49368761e3d24c5d9b2bdff78438d97af95eb023bda7a4",
+      "size": 345268528
+    },
+    {
       "version": "0.4.127",
       "platform": "linux",
       "arch": "arm64",
@@ -3174,5 +3229,5 @@
       "size": 151257320
     }
   ],
-  "revision": "2b81ecd3-0037-4d48-b121-e9f8dac9b957"
+  "revision": "a882ae53-6d59-4884-997d-7762a26088cb"
 }

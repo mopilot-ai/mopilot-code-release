@@ -5,7 +5,7 @@
       "version": "0.4.134",
       "platform": "darwin",
       "arch": "arm64",
-      "rolloutPct": 50,
+      "rolloutPct": 100,
       "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.134/MoPilot-0.4.134-arm64.zip",
       "notes": "- In Auto, the model button again names the model your last message ran on after you reopen MoPilot.\n- Reloading MoPilot no longer repeats a subscription-limit notice you already saw.\n- Hide single-harness usage limit alerts and limit panels while Auto is selected across all harnesses.\n- Stop showing per-harness subscription-limit prompts and expired sign-in notices while Auto is selected across all harnesses or while you are using a different agent.\n- Codex chats prefer Codex's own suggested next prompt when the installed Codex provides one, and keep the current suggestion otherwise.\n- A new Claude Code chat no longer fails with \"No conversation found\" when the app restarts before its first message.\n- After switching a chat to Claude Code, the earlier conversation still reaches Claude Code if the app restarts before the first message.\n- Codex says your ChatGPT sign-in expired instead of \"Missing bearer or basic authentication\".\n- Other fixes and improvements.",
       "pub_date": "2026-12-06T14:50:59.372Z",
@@ -16,7 +16,7 @@
       "version": "0.4.134",
       "platform": "darwin",
       "arch": "x64",
-      "rolloutPct": 50,
+      "rolloutPct": 100,
       "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.134/MoPilot-0.4.134-x64.zip",
       "notes": "- In Auto, the model button again names the model your last message ran on after you reopen MoPilot.\n- Reloading MoPilot no longer repeats a subscription-limit notice you already saw.\n- Hide single-harness usage limit alerts and limit panels while Auto is selected across all harnesses.\n- Stop showing per-harness subscription-limit prompts and expired sign-in notices while Auto is selected across all harnesses or while you are using a different agent.\n- Codex chats prefer Codex's own suggested next prompt when the installed Codex provides one, and keep the current suggestion otherwise.\n- A new Claude Code chat no longer fails with \"No conversation found\" when the app restarts before its first message.\n- After switching a chat to Claude Code, the earlier conversation still reaches Claude Code if the app restarts before the first message.\n- Codex says your ChatGPT sign-in expired instead of \"Missing bearer or basic authentication\".\n- Other fixes and improvements.",
       "pub_date": "2026-12-06T14:50:59.372Z",
@@ -27,7 +27,7 @@
       "version": "0.4.134",
       "platform": "win32",
       "arch": "x64",
-      "rolloutPct": 50,
+      "rolloutPct": 100,
       "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.134/MoPilot-Setup-0.4.134-x64.exe",
       "notes": "- In Auto, the model button again names the model your last message ran on after you reopen MoPilot.\n- Reloading MoPilot no longer repeats a subscription-limit notice you already saw.\n- Hide single-harness usage limit alerts and limit panels while Auto is selected across all harnesses.\n- Stop showing per-harness subscription-limit prompts and expired sign-in notices while Auto is selected across all harnesses or while you are using a different agent.\n- Codex chats prefer Codex's own suggested next prompt when the installed Codex provides one, and keep the current suggestion otherwise.\n- A new Claude Code chat no longer fails with \"No conversation found\" when the app restarts before its first message.\n- After switching a chat to Claude Code, the earlier conversation still reaches Claude Code if the app restarts before the first message.\n- Codex says your ChatGPT sign-in expired instead of \"Missing bearer or basic authentication\".\n- Other fixes and improvements.",
       "pub_date": "2026-12-06T14:50:59.372Z",
@@ -2627,7 +2627,7 @@
       "version": "0.4.134",
       "platform": "linux",
       "arch": "arm64",
-      "rolloutPct": 50,
+      "rolloutPct": 100,
       "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.134/MoPilot-0.4.134-arm64.deb",
       "notes": "- In Auto, the model button again names the model your last message ran on after you reopen MoPilot.\n- Reloading MoPilot no longer repeats a subscription-limit notice you already saw.\n- Hide single-harness usage limit alerts and limit panels while Auto is selected across all harnesses.\n- Stop showing per-harness subscription-limit prompts and expired sign-in notices while Auto is selected across all harnesses or while you are using a different agent.\n- Codex chats prefer Codex's own suggested next prompt when the installed Codex provides one, and keep the current suggestion otherwise.\n- A new Claude Code chat no longer fails with \"No conversation found\" when the app restarts before its first message.\n- After switching a chat to Claude Code, the earlier conversation still reaches Claude Code if the app restarts before the first message.\n- Codex says your ChatGPT sign-in expired instead of \"Missing bearer or basic authentication\".\n- Other fixes and improvements.",
       "pub_date": "2026-12-06T14:50:59.372Z",
@@ -2638,7 +2638,7 @@
       "version": "0.4.134",
       "platform": "linux",
       "arch": "x64",
-      "rolloutPct": 50,
+      "rolloutPct": 100,
       "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.134/MoPilot-0.4.134-x64.deb",
       "notes": "- In Auto, the model button again names the model your last message ran on after you reopen MoPilot.\n- Reloading MoPilot no longer repeats a subscription-limit notice you already saw.\n- Hide single-harness usage limit alerts and limit panels while Auto is selected across all harnesses.\n- Stop showing per-harness subscription-limit prompts and expired sign-in notices while Auto is selected across all harnesses or while you are using a different agent.\n- Codex chats prefer Codex's own suggested next prompt when the installed Codex provides one, and keep the current suggestion otherwise.\n- A new Claude Code chat no longer fails with \"No conversation found\" when the app restarts before its first message.\n- After switching a chat to Claude Code, the earlier conversation still reaches Claude Code if the app restarts before the first message.\n- Codex says your ChatGPT sign-in expired instead of \"Missing bearer or basic authentication\".\n- Other fixes and improvements.",
       "pub_date": "2026-12-06T14:50:59.372Z",
@@ -3284,5 +3284,5 @@
       "size": 151257320
     }
   ],
-  "revision": "d9ff7a72-2228-435a-af77-e7ffc6ece15b"
+  "revision": "5c36cf65-2bbc-4989-8ecc-52823e601ece"
 }

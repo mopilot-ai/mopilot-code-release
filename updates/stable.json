@@ -5,7 +5,7 @@
       "version": "0.4.140",
       "platform": "darwin",
       "arch": "arm64",
-      "rolloutPct": 10,
+      "rolloutPct": 50,
       "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.140/MoPilot-0.4.140-arm64.zip",
       "notes": "- The profile menu now shows when each agent's usage limit resets, with a small usage bar beside the date.\n- Other fixes and improvements.",
       "pub_date": "2026-12-07T11:39:59.981Z",
@@ -16,7 +16,7 @@
       "version": "0.4.140",
       "platform": "darwin",
       "arch": "x64",
-      "rolloutPct": 10,
+      "rolloutPct": 50,
       "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.140/MoPilot-0.4.140-x64.zip",
       "notes": "- The profile menu now shows when each agent's usage limit resets, with a small usage bar beside the date.\n- Other fixes and improvements.",
       "pub_date": "2026-12-07T11:39:59.981Z",
@@ -27,7 +27,7 @@
       "version": "0.4.140",
       "platform": "win32",
       "arch": "x64",
-      "rolloutPct": 10,
+      "rolloutPct": 50,
       "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.140/MoPilot-Setup-0.4.140-x64.exe",
       "notes": "- The profile menu now shows when each agent's usage limit resets, with a small usage bar beside the date.\n- Other fixes and improvements.",
       "pub_date": "2026-12-07T11:39:59.981Z",
@@ -2693,7 +2693,7 @@
       "version": "0.4.140",
       "platform": "linux",
       "arch": "arm64",
-      "rolloutPct": 10,
+      "rolloutPct": 50,
       "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.140/MoPilot-0.4.140-arm64.deb",
       "notes": "- The profile menu now shows when each agent's usage limit resets, with a small usage bar beside the date.\n- Other fixes and improvements.",
       "pub_date": "2026-12-07T11:39:59.981Z",
@@ -2704,7 +2704,7 @@
       "version": "0.4.140",
       "platform": "linux",
       "arch": "x64",
-      "rolloutPct": 10,
+      "rolloutPct": 50,
       "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.140/MoPilot-0.4.140-x64.deb",
       "notes": "- The profile menu now shows when each agent's usage limit resets, with a small usage bar beside the date.\n- Other fixes and improvements.",
       "pub_date": "2026-12-07T11:39:59.981Z",
@@ -3394,5 +3394,5 @@
       "size": 151257320
     }
   ],
-  "revision": "a215d10c-5929-45f5-8209-3e9003412a27"
+  "revision": "60f611f6-5cd8-4a89-889f-52b0495d42c1"
 }

@@ -5,7 +5,7 @@
       "version": "0.4.137",
       "platform": "darwin",
       "arch": "arm64",
-      "rolloutPct": 10,
+      "rolloutPct": 50,
       "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.137/MoPilot-0.4.137-arm64.zip",
       "notes": "- The usage ring, context panel and Usage pane now show how many tokens opencode used on this computer in the last 30 days.\n- Other fixes and improvements.",
       "pub_date": "2026-12-07T01:19:44.965Z",
@@ -16,7 +16,7 @@
       "version": "0.4.137",
       "platform": "darwin",
       "arch": "x64",
-      "rolloutPct": 10,
+      "rolloutPct": 50,
       "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.137/MoPilot-0.4.137-x64.zip",
       "notes": "- The usage ring, context panel and Usage pane now show how many tokens opencode used on this computer in the last 30 days.\n- Other fixes and improvements.",
       "pub_date": "2026-12-07T01:19:44.965Z",
@@ -27,7 +27,7 @@
       "version": "0.4.137",
       "platform": "win32",
       "arch": "x64",
-      "rolloutPct": 10,
+      "rolloutPct": 50,
       "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.137/MoPilot-Setup-0.4.137-x64.exe",
       "notes": "- The usage ring, context panel and Usage pane now show how many tokens opencode used on this computer in the last 30 days.\n- Other fixes and improvements.",
       "pub_date": "2026-12-07T01:19:44.965Z",
@@ -2660,7 +2660,7 @@
       "version": "0.4.137",
       "platform": "linux",
       "arch": "arm64",
-      "rolloutPct": 10,
+      "rolloutPct": 50,
       "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.137/MoPilot-0.4.137-arm64.deb",
       "notes": "- The usage ring, context panel and Usage pane now show how many tokens opencode used on this computer in the last 30 days.\n- Other fixes and improvements.",
       "pub_date": "2026-12-07T01:19:44.965Z",
@@ -2671,7 +2671,7 @@
       "version": "0.4.137",
       "platform": "linux",
       "arch": "x64",
-      "rolloutPct": 10,
+      "rolloutPct": 50,
       "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.137/MoPilot-0.4.137-x64.deb",
       "notes": "- The usage ring, context panel and Usage pane now show how many tokens opencode used on this computer in the last 30 days.\n- Other fixes and improvements.",
       "pub_date": "2026-12-07T01:19:44.965Z",
@@ -3339,5 +3339,5 @@
       "size": 151257320
     }
   ],
-  "revision": "98925077-14bc-430e-b14a-d42800b4b659"
+  "revision": "6e88c4bf-2b0b-4271-9786-3525a0c37fb6"
 }

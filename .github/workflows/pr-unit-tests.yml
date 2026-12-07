@@ -77,6 +77,7 @@ jobs:
       web: ${{ steps.split.outputs.web }}
       static: ${{ steps.split.outputs.static }}
       windows_helper: ${{ steps.windows-helper.outputs.windows_helper }}
+      projected: ${{ steps.projected.outputs.projected }}
     steps:
       - name: Find the pull request's head and mark it pending
         id: pr
@@ -158,6 +159,9 @@ jobs:
       # the fake-based E2E specs the change can break (docs/unit-coverage.md#e2e-specs), for job `e2e-start`
       - id: e2e
         run: node scripts/e2e-select.mjs --changed=${{ steps.pr.outputs.base_sha }}
+      # job projected runs when a unit test reaches the change or a public overlay file changed (docs/unit-coverage.md#the-open-source-tree)
+      - id: projected
+        run: node scripts/oss-projected.mjs wanted --changed=${{ steps.pr.outputs.base_sha }}
       # job windows-helper runs for a change to the Windows computer-use helper or to the app table it embeds
       # (docs/computer-use-platforms.md#the-windows-lane)
       - id: windows-helper
@@ -364,6 +368,64 @@ jobs:
           if-no-files-found: error
           overwrite: true
           retention-days: 1
+
+  # the related tests again in the open-source tree (scripts/oss-projected.mjs): the export of the merged tree, with its
+  # public replacements (oss/public/), the Source edition's names and without the private files, run with the public
+  # package's own test command. A test that passes here but only against private files fails the public repository's
+  # unit-tests check after the next export; this catches it before the merge (docs/unit-coverage.md#the-open-source-tree).
+  # Coverage is job unit's: this job only runs the tests. It splits as job unit does, or runs on one shard.
+  projected:
+    needs: plan
+    if: needs.plan.outputs.projected == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJSON(needs.plan.outputs.shards != '[]' && needs.plan.outputs.shards || '[1]') }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ vars.SOURCE_REPO }}
+          ref: ${{ needs.plan.outputs.sha }}
+          token: ${{ secrets.SOURCE_TOKEN }}
+          # the whole history, so the change is measured from its merge base with the target branch
+          fetch-depth: 0
+          persist-credentials: false
+      - id: node
+        uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - name: Merge main into the pull request
+        env:
+          BASE_SHA: '${{ needs.plan.outputs.base_sha }}'
+          GIT_AUTHOR_NAME: pr-unit-tests
+          GIT_AUTHOR_EMAIL: pr-unit-tests@invalid
+          GIT_COMMITTER_NAME: pr-unit-tests
+          GIT_COMMITTER_EMAIL: pr-unit-tests@invalid
+        run: |
+          set -euo pipefail
+          git show "$BASE_SHA:scripts/merge-generated.mjs" > "$RUNNER_TEMP/merge-generated.mjs"
+          node "$RUNNER_TEMP/merge-generated.mjs" "$BASE_SHA"
+      # read from what main's runs saved and never saved from here, as job unit does (docs/unit-coverage.md#cache-writes)
+      - uses: actions/cache/restore@v4
+        with:
+          path: |
+            ~/Library/Caches/electron
+            ~/.cache/electron
+          key: electron-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+      - id: keys
+        run: node scripts/ci-install.mjs keys >> "$GITHUB_OUTPUT"
+      - id: deps
+        uses: actions/cache/restore@v4
+        with:
+          path: node_modules
+          key: node-modules-${{ runner.os }}-${{ runner.arch }}-node${{ steps.node.outputs.node-version }}-${{ steps.keys.outputs.root }}
+      - run: node scripts/ci-install.mjs --root=${{ steps.deps.outputs.cache-hit == 'true' && 'hit' || 'miss' }} --web=skip
+      # the export keeps the lockfiles, so the open-source tree links the packages installed here
+      - run: node scripts/oss-projected.mjs prepare "$RUNNER_TEMP/oss" --link
+      - name: Run the related tests in the open-source tree
+        env: { UNIT_TEST_SHARD: '${{ matrix.shard }}/${{ strategy.job-total }}' }
+        run: node scripts/oss-projected.mjs related "$RUNNER_TEMP/oss" --changed=${{ needs.plan.outputs.base_sha }}
 
   # only the related tests that need a real Mac; the rest ran on Linux
   # where job mac runs: its author's sealed local runner or GitHub's (scripts/local-lane.mjs, docs/local-runner.md), decided
@@ -793,7 +855,7 @@ jobs:
         run: node scripts/local-lane.mjs check
 
   report:
-    needs: [plan, static, unit, mac, rust, windows-helper, coverage, route-mac, local-check, e2e-start]
+    needs: [plan, static, unit, projected, mac, rust, windows-helper, coverage, route-mac, local-check, e2e-start]
     # an audit (docs/local-runner.md) posts no status: job audit compares it with the local run
     if: ${{ !cancelled() && needs.plan.outputs.sha != '' && inputs.audit_of == '' }}
     runs-on: ubuntu-latest
@@ -820,6 +882,8 @@ jobs:
           PLAN_RESULT: ${{ needs.plan.result }}
           SHARDS: ${{ needs.plan.outputs.shards }}
           UNIT_RESULT: ${{ needs.unit.result }}
+          PROJECTED: ${{ needs.plan.outputs.projected }}
+          PROJECTED_RESULT: ${{ needs.projected.result }}
           MAC: ${{ needs.plan.outputs.mac }}
           MAC_RESULT: ${{ needs.mac.result }}
           RUST: ${{ needs.plan.outputs.rust }}
@@ -837,6 +901,7 @@ jobs:
           need() { if [ "$1" = true ] && [ "$2" != success ]; then RESULT=$2; fi; }
           need true "$PLAN_RESULT"
           need "$([ "$SHARDS" = '[]' ] && echo false || echo true)" "$UNIT_RESULT"
+          need "${PROJECTED:-false}" "${PROJECTED_RESULT:-}"
           need "$MAC" "$MAC_RESULT"
           need "$RUST" "$RUST_RESULT"
           need "${WINDOWS_HELPER:-false}" "${WINDOWS_HELPER_RESULT:-}"
@@ -848,6 +913,7 @@ jobs:
           if [ "$RESULT" = success ]; then state=success; description="Passed merged with main $BASE_SHA: static checks, ratchet, related unit tests, coverage"
           elif [ "$PLAN_RESULT" != success ]; then state=failure; description="Failed merged with main $BASE_SHA: merge, static checks, ratchet, unit tests or coverage"
           elif [ "$STATIC_RESULT" != success ]; then state=failure; description="Failed merged with main $BASE_SHA: merge, static checks or ratchet"
+          elif [ "${PROJECTED:-false}" = true ] && [ "${PROJECTED_RESULT:-}" != success ]; then state=failure; description="Failed merged with main $BASE_SHA: unit tests or coverage (open-source tree)"
           else state=failure; description="Failed merged with main $BASE_SHA: unit tests or coverage"; fi
           # Retry only transient HTTP errors/timeouts, never permission failures; no test rerun.
           payload=$(jq -cn --arg state "$state" --arg context "$STATUS_CONTEXT" --arg description "$description" \

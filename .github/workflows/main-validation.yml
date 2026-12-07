@@ -59,6 +59,22 @@ jobs:
     with: { sha: '${{ needs.pick.outputs.sha }}', scope: 'unit', reuse_success: true, retry_follows: "${{ needs.pick.outputs.retryUnit == 'true' }}" }
     secrets: inherit
 
+  # main's open-source tree as the public repository's unit-tests check will test it, in a workflow of its own: its
+  # macOS run takes about as long as the public check, and the cycle never waits for it. Its newest waiting run replaces
+  # an older one, so a busy main tests its newest commit next (docs/unit-coverage.md#the-open-source-tree).
+  oss:
+    needs: pick
+    if: needs.pick.outputs.sha != ''
+    # a failed dispatch (the workflow not yet copied here, a GitHub blip) never fails main's validation; the schedule
+    # in main-oss-unit-tests.yml still tests main
+    continue-on-error: true
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: { contents: read, actions: write }
+    steps:
+      - env: { GH_TOKEN: '${{ github.token }}', SHA: '${{ needs.pick.outputs.sha }}' }
+        run: gh workflow run main-oss-unit-tests.yml -R "$GITHUB_REPOSITORY" -f sha="$SHA"
+
   # A small probe can establish that main is still red without occupying every full-suite shard.
   # Its success never posts main-e2e success; the complete selected suite below still has to pass.
   e2e-preflight:

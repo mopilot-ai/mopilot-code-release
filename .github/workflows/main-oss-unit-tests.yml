@@ -1,0 +1,114 @@
+name: Main OSS unit tests
+# Runs in the public release repository (mopilot-ai/mopilot-code-release), like main-unit-tests.yml beside it;
+# scripts/sync-release-repo.sh copies this file there as .github/workflows/main-oss-unit-tests.yml.
+# Tests main's open-source tree as the public repository's own unit-tests check will: the export of the commit
+# (scripts/export-oss.mjs) on macOS, with that check's static checks and the whole unit suite (PUBLIC_STEPS in
+# scripts/oss-projected.mjs, held to oss/public/.github/workflows/unit-tests.yml by tests/ossProjected.test.ts).
+# The private checks run most tests on Linux and only the Mac-only ones on macOS, against the private files; the public
+# check runs every test on macOS against the export. The result is the commit status `oss-unit-tests`, and
+# `node scripts/oss-sync.mjs export` refuses a commit without a passing one (docs/unit-coverage.md#the-open-source-tree).
+# It is not part of main-validation's pair: a failure here blocks the next export, not merges.
+# Started by every main-validation cycle (job oss there), on a schedule, or by hand for one commit:
+#   gh workflow run main-oss-unit-tests.yml -R mopilot-ai/mopilot-code-release -f sha=<sha>
+# One run at a time; GitHub keeps only the newest waiting run, so a busy main tests its newest commit next. A commit whose
+# export has the tree of one that already passed reuses that result without a macOS runner.
+#
+# Secret SOURCE_TOKEN: the token pr-unit-tests.yml uses (Contents read, Commit statuses read and write).
+run-name: ${{ inputs.sha && format('Open-source unit tests for main at {0}', inputs.sha) || 'Open-source unit tests for main' }}
+on:
+  workflow_dispatch:
+    inputs:
+      sha: { description: 'Commit of main to test (default: the newest)', required: false, type: string }
+  schedule:
+    - cron: '41 * * * *'
+permissions: { contents: read }
+concurrency:
+  group: main-oss-unit-tests
+  cancel-in-progress: false
+env:
+  SOURCE_REPO: ${{ vars.SOURCE_REPO }}
+
+jobs:
+  pick:
+    if: vars.SOURCE_REPO != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      # empty when the commit already passed, or passed now by reusing an earlier result for the same tree
+      sha: ${{ steps.mark.outputs.run == 'true' && steps.pick.outputs.sha || '' }}
+      tree: ${{ steps.mark.outputs.tree }}
+    steps:
+      # all of main's history, so a requested older commit can be checked out below
+      - uses: actions/checkout@v4
+        with: { repository: '${{ vars.SOURCE_REPO }}', ref: main, token: '${{ secrets.SOURCE_TOKEN }}', fetch-depth: 0, persist-credentials: false }
+      - id: node
+        uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      # the CI App's token: a result counts only when the App posts it (docs/unit-coverage.md#who-posts-a-result). Until
+      # variable CI_APP_ID is set the step is skipped, and if it fails the post still runs: either way with SOURCE_TOKEN,
+      # whose result counts only while the owner's login is trusted.
+      - id: ci-app
+        if: vars.CI_APP_ID != ''
+        continue-on-error: true
+        uses: actions/create-github-app-token@v2
+        with: { app-id: '${{ vars.CI_APP_ID }}', private-key: '${{ secrets.CI_APP_PRIVATE_KEY }}', owner: '${{ github.repository_owner }}', permission-statuses: write }
+      - id: pick
+        env: { GH_TOKEN: '${{ secrets.SOURCE_TOKEN }}', SHA: '${{ inputs.sha }}' }
+        run: node scripts/oss-projected.mjs pick
+      # the commit's own export rules decide its tree, as in job test (and in `oss-sync export`, which refuses other copies)
+      - if: steps.pick.outputs.sha != ''
+        env: { SHA: '${{ steps.pick.outputs.sha }}' }
+        run: git checkout --quiet --detach "$SHA"
+      # the export reads references with the installed parser; no install scripts run
+      - if: steps.pick.outputs.sha != ''
+        run: node scripts/ci-install.mjs --root=miss --web=skip --mobile=skip --ignore-scripts
+      - id: mark
+        if: steps.pick.outputs.sha != ''
+        env: { GH_TOKEN: '${{ secrets.SOURCE_TOKEN }}', STATUS_GH_TOKEN: '${{ steps.ci-app.outputs.token }}', SHA: '${{ steps.pick.outputs.sha }}' }
+        run: node scripts/oss-projected.mjs mark
+
+  # the public check's runner, deadline and memory (oss/public/.github/workflows/unit-tests.yml), on the advisory permit
+  # of the shared macOS budget (scripts/ci-mac-lanes.mjs), so required pull request checks never wait for it
+  test:
+    needs: pick
+    if: needs.pick.outputs.sha != ''
+    runs-on: macos-15
+    concurrency: { group: mopilot-hosted-mac-4, cancel-in-progress: false, queue: max }
+    timeout-minutes: 120
+    outputs:
+      # the tree this job exported, which job report requires to be the one job pick named
+      tree: ${{ steps.prepare.outputs.tree }}
+    env:
+      NODE_OPTIONS: --max-old-space-size=4096
+    steps:
+      - uses: actions/checkout@v4
+        with: { repository: '${{ vars.SOURCE_REPO }}', ref: '${{ needs.pick.outputs.sha }}', token: '${{ secrets.SOURCE_TOKEN }}', persist-credentials: false }
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm, cache-dependency-path: '**/package-lock.json' }
+      - run: node scripts/ci-install.mjs --root=miss --web=skip --mobile=skip --ignore-scripts
+      - id: prepare
+        run: node scripts/oss-projected.mjs prepare "$RUNNER_TEMP/oss"
+      # the open-source tree installs its own packages, as the public check does
+      - name: Run the public unit-tests checks in the open-source tree
+        run: node scripts/oss-projected.mjs suite "$RUNNER_TEMP/oss"
+
+  report:
+    needs: [pick, test]
+    if: ${{ !cancelled() && needs.pick.outputs.sha != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with: { repository: '${{ vars.SOURCE_REPO }}', ref: main, token: '${{ secrets.SOURCE_TOKEN }}', persist-credentials: false }
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      # the CI App's token: a result counts only when the App posts it (docs/unit-coverage.md#who-posts-a-result). Until
+      # variable CI_APP_ID is set the step is skipped, and if it fails the post still runs: either way with SOURCE_TOKEN,
+      # whose result counts only while the owner's login is trusted.
+      - id: ci-app
+        if: vars.CI_APP_ID != ''
+        continue-on-error: true
+        uses: actions/create-github-app-token@v2
+        with: { app-id: '${{ vars.CI_APP_ID }}', private-key: '${{ secrets.CI_APP_PRIVATE_KEY }}', owner: '${{ github.repository_owner }}', permission-statuses: write }
+      - env: { GH_TOKEN: '${{ secrets.SOURCE_TOKEN }}', STATUS_GH_TOKEN: '${{ steps.ci-app.outputs.token }}', SHA: '${{ needs.pick.outputs.sha }}', TREE: '${{ needs.pick.outputs.tree }}', TESTED: '${{ needs.test.outputs.tree }}', RESULT: '${{ needs.test.result }}' }
+        run: node scripts/oss-projected.mjs report

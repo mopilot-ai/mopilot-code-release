@@ -5,7 +5,7 @@
       "version": "0.4.147",
       "platform": "darwin",
       "arch": "arm64",
-      "rolloutPct": 10,
+      "rolloutPct": 50,
       "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.147/MoPilot-0.4.147-arm64.zip",
       "notes": "- Accounts & billing lists the accounts you are signed in to first, and now includes other agents such as OpenCode and Antigravity.\n- A bot's row in the Bots sidebar now opens its conversation, and its workers are listed under it by task name.\n- Switching a chat's agent from your phone is faster, and no longer fails while another setting is still saving.\n- Your phone and Mac now show \"Moving…\" while your message takes a chat to another agent, then show the new agent's settings.\n- Other fixes and improvements.",
       "pub_date": "2026-12-08T12:32:33.423Z",
@@ -16,7 +16,7 @@
       "version": "0.4.147",
       "platform": "darwin",
       "arch": "x64",
-      "rolloutPct": 10,
+      "rolloutPct": 50,
       "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.147/MoPilot-0.4.147-x64.zip",
       "notes": "- Accounts & billing lists the accounts you are signed in to first, and now includes other agents such as OpenCode and Antigravity.\n- A bot's row in the Bots sidebar now opens its conversation, and its workers are listed under it by task name.\n- Switching a chat's agent from your phone is faster, and no longer fails while another setting is still saving.\n- Your phone and Mac now show \"Moving…\" while your message takes a chat to another agent, then show the new agent's settings.\n- Other fixes and improvements.",
       "pub_date": "2026-12-08T12:32:33.423Z",
@@ -27,7 +27,7 @@
       "version": "0.4.147",
       "platform": "win32",
       "arch": "x64",
-      "rolloutPct": 10,
+      "rolloutPct": 50,
       "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.147/MoPilot-Setup-0.4.147-x64.exe",
       "notes": "- Accounts & billing lists the accounts you are signed in to first, and now includes other agents such as OpenCode and Antigravity.\n- A bot's row in the Bots sidebar now opens its conversation, and its workers are listed under it by task name.\n- Switching a chat's agent from your phone is faster, and no longer fails while another setting is still saving.\n- Your phone and Mac now show \"Moving…\" while your message takes a chat to another agent, then show the new agent's settings.\n- Other fixes and improvements.",
       "pub_date": "2026-12-08T12:32:33.423Z",
@@ -2759,7 +2759,7 @@
       "version": "0.4.147",
       "platform": "linux",
       "arch": "arm64",
-      "rolloutPct": 10,
+      "rolloutPct": 50,
       "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.147/MoPilot-0.4.147-arm64.deb",
       "notes": "- Accounts & billing lists the accounts you are signed in to first, and now includes other agents such as OpenCode and Antigravity.\n- A bot's row in the Bots sidebar now opens its conversation, and its workers are listed under it by task name.\n- Switching a chat's agent from your phone is faster, and no longer fails while another setting is still saving.\n- Your phone and Mac now show \"Moving…\" while your message takes a chat to another agent, then show the new agent's settings.\n- Other fixes and improvements.",
       "pub_date": "2026-12-08T12:32:33.423Z",
@@ -2770,7 +2770,7 @@
       "version": "0.4.147",
       "platform": "linux",
       "arch": "x64",
-      "rolloutPct": 10,
+      "rolloutPct": 50,
       "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.147/MoPilot-0.4.147-x64.deb",
       "notes": "- Accounts & billing lists the accounts you are signed in to first, and now includes other agents such as OpenCode and Antigravity.\n- A bot's row in the Bots sidebar now opens its conversation, and its workers are listed under it by task name.\n- Switching a chat's agent from your phone is faster, and no longer fails while another setting is still saving.\n- Your phone and Mac now show \"Moving…\" while your message takes a chat to another agent, then show the new agent's settings.\n- Other fixes and improvements.",
       "pub_date": "2026-12-08T12:32:33.423Z",
@@ -3504,5 +3504,5 @@
       "size": 151257320
     }
   ],
-  "revision": "98e426d5-f48d-413f-83e8-7aaeecfe0191"
+  "revision": "46d4d21d-0dc4-45e3-8326-55462765ec13"
 }

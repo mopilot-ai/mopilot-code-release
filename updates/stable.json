@@ -2,6 +2,39 @@
   "schema": 1,
   "releases": [
     {
+      "version": "0.4.143",
+      "platform": "darwin",
+      "arch": "arm64",
+      "rolloutPct": 10,
+      "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.143/MoPilot-0.4.143-arm64.zip",
+      "notes": "- A design's preview stays beside the chat through its pull request instead of disappearing before the merge.\n- Plan mode now steers a follow-up only when it matches the running turn, and queued messages no longer put you back in Plan after you approve a plan.\n- Queued messages stay visible while an approval is open, with a button that sends them back into planning.\n- Copilot CLI and other http-tool-only agents are admitted on Linux hosts.\n- Other fixes and improvements.",
+      "pub_date": "2026-12-08T01:59:28.042Z",
+      "sha256": "b49966376d7803e449f09f20efa6907ead16011b2ca9ba7f85d37f1906352aea",
+      "size": 253812278
+    },
+    {
+      "version": "0.4.143",
+      "platform": "darwin",
+      "arch": "x64",
+      "rolloutPct": 10,
+      "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.143/MoPilot-0.4.143-x64.zip",
+      "notes": "- A design's preview stays beside the chat through its pull request instead of disappearing before the merge.\n- Plan mode now steers a follow-up only when it matches the running turn, and queued messages no longer put you back in Plan after you approve a plan.\n- Queued messages stay visible while an approval is open, with a button that sends them back into planning.\n- Copilot CLI and other http-tool-only agents are admitted on Linux hosts.\n- Other fixes and improvements.",
+      "pub_date": "2026-12-08T01:59:28.042Z",
+      "sha256": "3b56c3e3dc81fa30ead3829c0a6cff5a06a292001ae9153808c90f4851951004",
+      "size": 250027680
+    },
+    {
+      "version": "0.4.143",
+      "platform": "win32",
+      "arch": "x64",
+      "rolloutPct": 10,
+      "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.143/MoPilot-Setup-0.4.143-x64.exe",
+      "notes": "- A design's preview stays beside the chat through its pull request instead of disappearing before the merge.\n- Plan mode now steers a follow-up only when it matches the running turn, and queued messages no longer put you back in Plan after you approve a plan.\n- Queued messages stay visible while an approval is open, with a button that sends them back into planning.\n- Copilot CLI and other http-tool-only agents are admitted on Linux hosts.\n- Other fixes and improvements.",
+      "pub_date": "2026-12-08T01:59:28.042Z",
+      "sha256": "e3b3e653ed3028855ed293175969503e815a2268f65a167bb50d88e27f36cf67",
+      "size": 275758824
+    },
+    {
       "version": "0.4.140",
       "platform": "darwin",
       "arch": "arm64",
@@ -2690,6 +2723,28 @@
   ],
   "linuxReleases": [
     {
+      "version": "0.4.143",
+      "platform": "linux",
+      "arch": "arm64",
+      "rolloutPct": 10,
+      "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.143/MoPilot-0.4.143-arm64.deb",
+      "notes": "- A design's preview stays beside the chat through its pull request instead of disappearing before the merge.\n- Plan mode now steers a follow-up only when it matches the running turn, and queued messages no longer put you back in Plan after you approve a plan.\n- Queued messages stay visible while an approval is open, with a button that sends them back into planning.\n- Copilot CLI and other http-tool-only agents are admitted on Linux hosts.\n- Other fixes and improvements.",
+      "pub_date": "2026-12-08T01:59:28.042Z",
+      "sha256": "4e46114d13b9237959cd58827ced96261dc619a7d868469769ac2608bc421216",
+      "size": 210566772
+    },
+    {
+      "version": "0.4.143",
+      "platform": "linux",
+      "arch": "x64",
+      "rolloutPct": 10,
+      "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.143/MoPilot-0.4.143-x64.deb",
+      "notes": "- A design's preview stays beside the chat through its pull request instead of disappearing before the merge.\n- Plan mode now steers a follow-up only when it matches the running turn, and queued messages no longer put you back in Plan after you approve a plan.\n- Queued messages stay visible while an approval is open, with a button that sends them back into planning.\n- Copilot CLI and other http-tool-only agents are admitted on Linux hosts.\n- Other fixes and improvements.",
+      "pub_date": "2026-12-08T01:59:28.042Z",
+      "sha256": "69640c2581ddeb4a70035e03016e4f47a766ab5e002fb49ce9f12f97cd6c71ca",
+      "size": 345096788
+    },
+    {
       "version": "0.4.140",
       "platform": "linux",
       "arch": "arm64",
@@ -3394,5 +3449,5 @@
       "size": 151257320
     }
   ],
-  "revision": "631db0c2-513e-4c35-911c-a2c56342540d"
+  "revision": "d614ed67-1168-461c-ad14-28ed52fa8d8d"
 }

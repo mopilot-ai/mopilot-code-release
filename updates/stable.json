@@ -5,7 +5,7 @@
       "version": "0.4.143",
       "platform": "darwin",
       "arch": "arm64",
-      "rolloutPct": 10,
+      "rolloutPct": 50,
       "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.143/MoPilot-0.4.143-arm64.zip",
       "notes": "- A design's preview stays beside the chat through its pull request instead of disappearing before the merge.\n- Plan mode now steers a follow-up only when it matches the running turn, and queued messages no longer put you back in Plan after you approve a plan.\n- Queued messages stay visible while an approval is open, with a button that sends them back into planning.\n- Copilot CLI and other http-tool-only agents are admitted on Linux hosts.\n- Other fixes and improvements.",
       "pub_date": "2026-12-08T01:59:28.042Z",
@@ -16,7 +16,7 @@
       "version": "0.4.143",
       "platform": "darwin",
       "arch": "x64",
-      "rolloutPct": 10,
+      "rolloutPct": 50,
       "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.143/MoPilot-0.4.143-x64.zip",
       "notes": "- A design's preview stays beside the chat through its pull request instead of disappearing before the merge.\n- Plan mode now steers a follow-up only when it matches the running turn, and queued messages no longer put you back in Plan after you approve a plan.\n- Queued messages stay visible while an approval is open, with a button that sends them back into planning.\n- Copilot CLI and other http-tool-only agents are admitted on Linux hosts.\n- Other fixes and improvements.",
       "pub_date": "2026-12-08T01:59:28.042Z",
@@ -27,7 +27,7 @@
       "version": "0.4.143",
       "platform": "win32",
       "arch": "x64",
-      "rolloutPct": 10,
+      "rolloutPct": 50,
       "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.143/MoPilot-Setup-0.4.143-x64.exe",
       "notes": "- A design's preview stays beside the chat through its pull request instead of disappearing before the merge.\n- Plan mode now steers a follow-up only when it matches the running turn, and queued messages no longer put you back in Plan after you approve a plan.\n- Queued messages stay visible while an approval is open, with a button that sends them back into planning.\n- Copilot CLI and other http-tool-only agents are admitted on Linux hosts.\n- Other fixes and improvements.",
       "pub_date": "2026-12-08T01:59:28.042Z",
@@ -2726,7 +2726,7 @@
       "version": "0.4.143",
       "platform": "linux",
       "arch": "arm64",
-      "rolloutPct": 10,
+      "rolloutPct": 50,
       "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.143/MoPilot-0.4.143-arm64.deb",
       "notes": "- A design's preview stays beside the chat through its pull request instead of disappearing before the merge.\n- Plan mode now steers a follow-up only when it matches the running turn, and queued messages no longer put you back in Plan after you approve a plan.\n- Queued messages stay visible while an approval is open, with a button that sends them back into planning.\n- Copilot CLI and other http-tool-only agents are admitted on Linux hosts.\n- Other fixes and improvements.",
       "pub_date": "2026-12-08T01:59:28.042Z",
@@ -2737,7 +2737,7 @@
       "version": "0.4.143",
       "platform": "linux",
       "arch": "x64",
-      "rolloutPct": 10,
+      "rolloutPct": 50,
       "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.143/MoPilot-0.4.143-x64.deb",
       "notes": "- A design's preview stays beside the chat through its pull request instead of disappearing before the merge.\n- Plan mode now steers a follow-up only when it matches the running turn, and queued messages no longer put you back in Plan after you approve a plan.\n- Queued messages stay visible while an approval is open, with a button that sends them back into planning.\n- Copilot CLI and other http-tool-only agents are admitted on Linux hosts.\n- Other fixes and improvements.",
       "pub_date": "2026-12-08T01:59:28.042Z",
@@ -3449,5 +3449,5 @@
       "size": 151257320
     }
   ],
-  "revision": "d614ed67-1168-461c-ad14-28ed52fa8d8d"
+  "revision": "cef0c52d-bbb1-4c49-ad42-f03d425f6826"
 }

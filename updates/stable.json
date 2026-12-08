@@ -2,6 +2,39 @@
   "schema": 1,
   "releases": [
     {
+      "version": "0.4.147",
+      "platform": "darwin",
+      "arch": "arm64",
+      "rolloutPct": 10,
+      "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.147/MoPilot-0.4.147-arm64.zip",
+      "notes": "- Accounts & billing lists the accounts you are signed in to first, and now includes other agents such as OpenCode and Antigravity.\n- A bot's row in the Bots sidebar now opens its conversation, and its workers are listed under it by task name.\n- Switching a chat's agent from your phone is faster, and no longer fails while another setting is still saving.\n- Your phone and Mac now show \"Moving…\" while your message takes a chat to another agent, then show the new agent's settings.\n- Other fixes and improvements.",
+      "pub_date": "2026-12-08T12:32:33.423Z",
+      "sha256": "247e1ed70ac3f0a2cd3fc44fab0f107e0fe10b1b73150165e6f22a246ea1c241",
+      "size": 253813842
+    },
+    {
+      "version": "0.4.147",
+      "platform": "darwin",
+      "arch": "x64",
+      "rolloutPct": 10,
+      "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.147/MoPilot-0.4.147-x64.zip",
+      "notes": "- Accounts & billing lists the accounts you are signed in to first, and now includes other agents such as OpenCode and Antigravity.\n- A bot's row in the Bots sidebar now opens its conversation, and its workers are listed under it by task name.\n- Switching a chat's agent from your phone is faster, and no longer fails while another setting is still saving.\n- Your phone and Mac now show \"Moving…\" while your message takes a chat to another agent, then show the new agent's settings.\n- Other fixes and improvements.",
+      "pub_date": "2026-12-08T12:32:33.423Z",
+      "sha256": "a8ea53c43ca58a7f2c9a783dad1fbc953cc1bad293d5d452dc3ad23ed23deb1c",
+      "size": 250029947
+    },
+    {
+      "version": "0.4.147",
+      "platform": "win32",
+      "arch": "x64",
+      "rolloutPct": 10,
+      "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.147/MoPilot-Setup-0.4.147-x64.exe",
+      "notes": "- Accounts & billing lists the accounts you are signed in to first, and now includes other agents such as OpenCode and Antigravity.\n- A bot's row in the Bots sidebar now opens its conversation, and its workers are listed under it by task name.\n- Switching a chat's agent from your phone is faster, and no longer fails while another setting is still saving.\n- Your phone and Mac now show \"Moving…\" while your message takes a chat to another agent, then show the new agent's settings.\n- Other fixes and improvements.",
+      "pub_date": "2026-12-08T12:32:33.423Z",
+      "sha256": "5503d7e22e427a1bfeb1eda0c97f52b48c06cd8890fb561886d81680f0170abc",
+      "size": 275757824
+    },
+    {
       "version": "0.4.143",
       "platform": "darwin",
       "arch": "arm64",
@@ -2723,6 +2756,28 @@
   ],
   "linuxReleases": [
     {
+      "version": "0.4.147",
+      "platform": "linux",
+      "arch": "arm64",
+      "rolloutPct": 10,
+      "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.147/MoPilot-0.4.147-arm64.deb",
+      "notes": "- Accounts & billing lists the accounts you are signed in to first, and now includes other agents such as OpenCode and Antigravity.\n- A bot's row in the Bots sidebar now opens its conversation, and its workers are listed under it by task name.\n- Switching a chat's agent from your phone is faster, and no longer fails while another setting is still saving.\n- Your phone and Mac now show \"Moving…\" while your message takes a chat to another agent, then show the new agent's settings.\n- Other fixes and improvements.",
+      "pub_date": "2026-12-08T12:32:33.423Z",
+      "sha256": "bba2618f72685a5c364fc3441b86c7705153eb440d6025e60ad31e8c83a6fb6e",
+      "size": 210568128
+    },
+    {
+      "version": "0.4.147",
+      "platform": "linux",
+      "arch": "x64",
+      "rolloutPct": 10,
+      "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.147/MoPilot-0.4.147-x64.deb",
+      "notes": "- Accounts & billing lists the accounts you are signed in to first, and now includes other agents such as OpenCode and Antigravity.\n- A bot's row in the Bots sidebar now opens its conversation, and its workers are listed under it by task name.\n- Switching a chat's agent from your phone is faster, and no longer fails while another setting is still saving.\n- Your phone and Mac now show \"Moving…\" while your message takes a chat to another agent, then show the new agent's settings.\n- Other fixes and improvements.",
+      "pub_date": "2026-12-08T12:32:33.423Z",
+      "sha256": "2cd487cb9a9e2cd0bc01111b2b690fa1bb7005f3012dc2fb3994c28d52a1de88",
+      "size": 345336416
+    },
+    {
       "version": "0.4.143",
       "platform": "linux",
       "arch": "arm64",
@@ -3449,5 +3504,5 @@
       "size": 151257320
     }
   ],
-  "revision": "01bbd365-7f35-4636-995b-e50f233f76c6"
+  "revision": "98e426d5-f48d-413f-83e8-7aaeecfe0191"
 }

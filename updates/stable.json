@@ -2,6 +2,39 @@
   "schema": 1,
   "releases": [
     {
+      "version": "0.4.153",
+      "platform": "darwin",
+      "arch": "arm64",
+      "rolloutPct": 10,
+      "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.153/MoPilot-0.4.153-arm64.zip",
+      "notes": "- A bot's name in Bots now shows a status dot when it is working or needs you.\n- A Windows (WSL) machine's Host no longer stops starting when switching to its Windows task fails.\n- A new chat on a machine whose Host isn't running says so and offers Start Host, instead of only \"Starting chat\".\n- Other fixes and improvements.",
+      "pub_date": "2026-12-09T09:54:10.743Z",
+      "sha256": "466177a060415bfb17cf77cd0869c634db550f59cf8da88cc4cb727387c28ffd",
+      "size": 253821871
+    },
+    {
+      "version": "0.4.153",
+      "platform": "darwin",
+      "arch": "x64",
+      "rolloutPct": 10,
+      "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.153/MoPilot-0.4.153-x64.zip",
+      "notes": "- A bot's name in Bots now shows a status dot when it is working or needs you.\n- A Windows (WSL) machine's Host no longer stops starting when switching to its Windows task fails.\n- A new chat on a machine whose Host isn't running says so and offers Start Host, instead of only \"Starting chat\".\n- Other fixes and improvements.",
+      "pub_date": "2026-12-09T09:54:10.743Z",
+      "sha256": "b91a77109787ac90b031e85ec936f74bcb297869de684cd50b11797498d83e7a",
+      "size": 250035117
+    },
+    {
+      "version": "0.4.153",
+      "platform": "win32",
+      "arch": "x64",
+      "rolloutPct": 10,
+      "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.153/MoPilot-Setup-0.4.153-x64.exe",
+      "notes": "- A bot's name in Bots now shows a status dot when it is working or needs you.\n- A Windows (WSL) machine's Host no longer stops starting when switching to its Windows task fails.\n- A new chat on a machine whose Host isn't running says so and offers Start Host, instead of only \"Starting chat\".\n- Other fixes and improvements.",
+      "pub_date": "2026-12-09T09:54:10.743Z",
+      "sha256": "b93fa6b7dd991da559c06b21806a2bfe7a69ad47a294028f08279a1781fe4521",
+      "size": 275804904
+    },
+    {
       "version": "0.4.148",
       "platform": "darwin",
       "arch": "arm64",
@@ -2789,6 +2822,28 @@
   ],
   "linuxReleases": [
     {
+      "version": "0.4.153",
+      "platform": "linux",
+      "arch": "arm64",
+      "rolloutPct": 10,
+      "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.153/MoPilot-0.4.153-arm64.deb",
+      "notes": "- A bot's name in Bots now shows a status dot when it is working or needs you.\n- A Windows (WSL) machine's Host no longer stops starting when switching to its Windows task fails.\n- A new chat on a machine whose Host isn't running says so and offers Start Host, instead of only \"Starting chat\".\n- Other fixes and improvements.",
+      "pub_date": "2026-12-09T09:54:10.743Z",
+      "sha256": "334a38dbf479e4f02dfedae155f833ec775b77bb7db5a6c3ecd83135347e0a20",
+      "size": 210576976
+    },
+    {
+      "version": "0.4.153",
+      "platform": "linux",
+      "arch": "x64",
+      "rolloutPct": 10,
+      "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.153/MoPilot-0.4.153-x64.deb",
+      "notes": "- A bot's name in Bots now shows a status dot when it is working or needs you.\n- A Windows (WSL) machine's Host no longer stops starting when switching to its Windows task fails.\n- A new chat on a machine whose Host isn't running says so and offers Start Host, instead of only \"Starting chat\".\n- Other fixes and improvements.",
+      "pub_date": "2026-12-09T09:54:10.743Z",
+      "sha256": "2814d8ea4bcd758197c2c5f651209f39f497d5fa0e827234c6306b9eb19f5483",
+      "size": 345345240
+    },
+    {
       "version": "0.4.148",
       "platform": "linux",
       "arch": "arm64",
@@ -3559,5 +3614,5 @@
       "size": 151257320
     }
   ],
-  "revision": "08c09e17-654a-4c59-8d04-c6226e65ddd5"
+  "revision": "fe6a50c2-e23b-4f3a-bd2c-d5de9849d90d"
 }

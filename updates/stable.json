@@ -5,7 +5,7 @@
       "version": "0.4.153",
       "platform": "darwin",
       "arch": "arm64",
-      "rolloutPct": 10,
+      "rolloutPct": 50,
       "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.153/MoPilot-0.4.153-arm64.zip",
       "notes": "- A bot's name in Bots now shows a status dot when it is working or needs you.\n- A Windows (WSL) machine's Host no longer stops starting when switching to its Windows task fails.\n- A new chat on a machine whose Host isn't running says so and offers Start Host, instead of only \"Starting chat\".\n- Other fixes and improvements.",
       "pub_date": "2026-12-09T09:54:10.743Z",
@@ -16,7 +16,7 @@
       "version": "0.4.153",
       "platform": "darwin",
       "arch": "x64",
-      "rolloutPct": 10,
+      "rolloutPct": 50,
       "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.153/MoPilot-0.4.153-x64.zip",
       "notes": "- A bot's name in Bots now shows a status dot when it is working or needs you.\n- A Windows (WSL) machine's Host no longer stops starting when switching to its Windows task fails.\n- A new chat on a machine whose Host isn't running says so and offers Start Host, instead of only \"Starting chat\".\n- Other fixes and improvements.",
       "pub_date": "2026-12-09T09:54:10.743Z",
@@ -27,7 +27,7 @@
       "version": "0.4.153",
       "platform": "win32",
       "arch": "x64",
-      "rolloutPct": 10,
+      "rolloutPct": 50,
       "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.153/MoPilot-Setup-0.4.153-x64.exe",
       "notes": "- A bot's name in Bots now shows a status dot when it is working or needs you.\n- A Windows (WSL) machine's Host no longer stops starting when switching to its Windows task fails.\n- A new chat on a machine whose Host isn't running says so and offers Start Host, instead of only \"Starting chat\".\n- Other fixes and improvements.",
       "pub_date": "2026-12-09T09:54:10.743Z",
@@ -2825,7 +2825,7 @@
       "version": "0.4.153",
       "platform": "linux",
       "arch": "arm64",
-      "rolloutPct": 10,
+      "rolloutPct": 50,
       "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.153/MoPilot-0.4.153-arm64.deb",
       "notes": "- A bot's name in Bots now shows a status dot when it is working or needs you.\n- A Windows (WSL) machine's Host no longer stops starting when switching to its Windows task fails.\n- A new chat on a machine whose Host isn't running says so and offers Start Host, instead of only \"Starting chat\".\n- Other fixes and improvements.",
       "pub_date": "2026-12-09T09:54:10.743Z",
@@ -2836,7 +2836,7 @@
       "version": "0.4.153",
       "platform": "linux",
       "arch": "x64",
-      "rolloutPct": 10,
+      "rolloutPct": 50,
       "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.153/MoPilot-0.4.153-x64.deb",
       "notes": "- A bot's name in Bots now shows a status dot when it is working or needs you.\n- A Windows (WSL) machine's Host no longer stops starting when switching to its Windows task fails.\n- A new chat on a machine whose Host isn't running says so and offers Start Host, instead of only \"Starting chat\".\n- Other fixes and improvements.",
       "pub_date": "2026-12-09T09:54:10.743Z",
@@ -3614,5 +3614,5 @@
       "size": 151257320
     }
   ],
-  "revision": "fe6a50c2-e23b-4f3a-bd2c-d5de9849d90d"
+  "revision": "4f0c8aff-25d4-4238-95f9-94a569e6d314"
 }

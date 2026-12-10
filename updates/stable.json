@@ -5,7 +5,7 @@
       "version": "0.4.154",
       "platform": "darwin",
       "arch": "arm64",
-      "rolloutPct": 10,
+      "rolloutPct": 50,
       "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.154/MoPilot-0.4.154-arm64.zip",
       "notes": "- Fixes and improvements.",
       "pub_date": "2026-12-09T20:20:03.363Z",
@@ -16,7 +16,7 @@
       "version": "0.4.154",
       "platform": "darwin",
       "arch": "x64",
-      "rolloutPct": 10,
+      "rolloutPct": 50,
       "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.154/MoPilot-0.4.154-x64.zip",
       "notes": "- Fixes and improvements.",
       "pub_date": "2026-12-09T20:20:03.363Z",
@@ -27,7 +27,7 @@
       "version": "0.4.154",
       "platform": "win32",
       "arch": "x64",
-      "rolloutPct": 10,
+      "rolloutPct": 50,
       "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.154/MoPilot-Setup-0.4.154-x64.exe",
       "notes": "- Fixes and improvements.",
       "pub_date": "2026-12-09T20:20:03.363Z",
@@ -2858,7 +2858,7 @@
       "version": "0.4.154",
       "platform": "linux",
       "arch": "arm64",
-      "rolloutPct": 10,
+      "rolloutPct": 50,
       "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.154/MoPilot-0.4.154-arm64.deb",
       "notes": "- Fixes and improvements.",
       "pub_date": "2026-12-09T20:20:03.363Z",
@@ -2869,7 +2869,7 @@
       "version": "0.4.154",
       "platform": "linux",
       "arch": "x64",
-      "rolloutPct": 10,
+      "rolloutPct": 50,
       "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.154/MoPilot-0.4.154-x64.deb",
       "notes": "- Fixes and improvements.",
       "pub_date": "2026-12-09T20:20:03.363Z",
@@ -3669,5 +3669,5 @@
       "size": 151257320
     }
   ],
-  "revision": "4c7b3e27-c838-4750-a167-e79af38925e6"
+  "revision": "2d145498-52ad-4fe5-bbda-f512e2a6bff3"
 }

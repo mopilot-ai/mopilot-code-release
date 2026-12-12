@@ -2,6 +2,39 @@
   "schema": 1,
   "releases": [
     {
+      "version": "0.4.157",
+      "platform": "darwin",
+      "arch": "arm64",
+      "rolloutPct": 10,
+      "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.157/MoPilot-0.4.157-arm64.zip",
+      "notes": "- Fixes and improvements.",
+      "pub_date": "2026-12-12T23:55:10.701Z",
+      "sha256": "de846309e42372f704ec97a01d53e0cc4324d6bea73cb2395f338adbd12a6e39",
+      "size": 253852970
+    },
+    {
+      "version": "0.4.157",
+      "platform": "darwin",
+      "arch": "x64",
+      "rolloutPct": 10,
+      "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.157/MoPilot-0.4.157-x64.zip",
+      "notes": "- Fixes and improvements.",
+      "pub_date": "2026-12-12T23:55:10.701Z",
+      "sha256": "b7413be0abaa37c66ff96b7bb29b47c99370ee4117e1bcde8317f2e8ba299558",
+      "size": 250066596
+    },
+    {
+      "version": "0.4.157",
+      "platform": "win32",
+      "arch": "x64",
+      "rolloutPct": 10,
+      "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.157/MoPilot-Setup-0.4.157-x64.exe",
+      "notes": "- Fixes and improvements.",
+      "pub_date": "2026-12-12T23:55:10.701Z",
+      "sha256": "8b7a11623b5e8b3e94f0583545a988789e280757739993727e6fc57413836343",
+      "size": 275814168
+    },
+    {
       "version": "0.4.155",
       "platform": "darwin",
       "arch": "arm64",
@@ -2888,6 +2921,28 @@
   ],
   "linuxReleases": [
     {
+      "version": "0.4.157",
+      "platform": "linux",
+      "arch": "arm64",
+      "rolloutPct": 10,
+      "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.157/MoPilot-0.4.157-arm64.deb",
+      "notes": "- Fixes and improvements.",
+      "pub_date": "2026-12-12T23:55:10.701Z",
+      "sha256": "38b2b7ef0b59f835a1b042765aa416729e04860d17df24ab7ed19990e58a198e",
+      "size": 211780384
+    },
+    {
+      "version": "0.4.157",
+      "platform": "linux",
+      "arch": "x64",
+      "rolloutPct": 10,
+      "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.157/MoPilot-0.4.157-x64.deb",
+      "notes": "- Fixes and improvements.",
+      "pub_date": "2026-12-12T23:55:10.701Z",
+      "sha256": "29bd95bb40ccd7bbca1cb9add25c0426bbd13d5a04212eddb17d4d38d3c905bc",
+      "size": 345131640
+    },
+    {
       "version": "0.4.155",
       "platform": "linux",
       "arch": "arm64",
@@ -3724,5 +3779,5 @@
       "size": 151257320
     }
   ],
-  "revision": "6ab9c627-575c-4798-b41a-065ad2054a8b"
+  "revision": "f28c126d-1f2d-4741-9ebf-cc6acedbb8b8"
 }

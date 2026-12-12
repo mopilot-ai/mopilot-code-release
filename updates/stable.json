@@ -5,7 +5,7 @@
       "version": "0.4.155",
       "platform": "darwin",
       "arch": "arm64",
-      "rolloutPct": 50,
+      "rolloutPct": 100,
       "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.155/MoPilot-0.4.155-arm64.zip",
       "notes": "- After Tab fills in the suggested next step, the cursor now sits at the end of it, so you can keep typing.\n- Other fixes and improvements.",
       "pub_date": "2026-12-12T13:10:07.300Z",
@@ -16,7 +16,7 @@
       "version": "0.4.155",
       "platform": "darwin",
       "arch": "x64",
-      "rolloutPct": 50,
+      "rolloutPct": 100,
       "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.155/MoPilot-0.4.155-x64.zip",
       "notes": "- After Tab fills in the suggested next step, the cursor now sits at the end of it, so you can keep typing.\n- Other fixes and improvements.",
       "pub_date": "2026-12-12T13:10:07.300Z",
@@ -27,7 +27,7 @@
       "version": "0.4.155",
       "platform": "win32",
       "arch": "x64",
-      "rolloutPct": 50,
+      "rolloutPct": 100,
       "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.155/MoPilot-Setup-0.4.155-x64.exe",
       "notes": "- After Tab fills in the suggested next step, the cursor now sits at the end of it, so you can keep typing.\n- Other fixes and improvements.",
       "pub_date": "2026-12-12T13:10:07.300Z",
@@ -2891,7 +2891,7 @@
       "version": "0.4.155",
       "platform": "linux",
       "arch": "arm64",
-      "rolloutPct": 50,
+      "rolloutPct": 100,
       "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.155/MoPilot-0.4.155-arm64.deb",
       "notes": "- After Tab fills in the suggested next step, the cursor now sits at the end of it, so you can keep typing.\n- Other fixes and improvements.",
       "pub_date": "2026-12-12T13:10:07.300Z",
@@ -2902,7 +2902,7 @@
       "version": "0.4.155",
       "platform": "linux",
       "arch": "x64",
-      "rolloutPct": 50,
+      "rolloutPct": 100,
       "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.155/MoPilot-0.4.155-x64.deb",
       "notes": "- After Tab fills in the suggested next step, the cursor now sits at the end of it, so you can keep typing.\n- Other fixes and improvements.",
       "pub_date": "2026-12-12T13:10:07.300Z",
@@ -3724,5 +3724,5 @@
       "size": 151257320
     }
   ],
-  "revision": "124a5596-946c-4b76-af68-3201664e21b2"
+  "revision": "6ab9c627-575c-4798-b41a-065ad2054a8b"
 }

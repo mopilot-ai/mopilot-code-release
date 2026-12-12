@@ -2,6 +2,39 @@
   "schema": 1,
   "releases": [
     {
+      "version": "0.4.155",
+      "platform": "darwin",
+      "arch": "arm64",
+      "rolloutPct": 10,
+      "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.155/MoPilot-0.4.155-arm64.zip",
+      "notes": "- After Tab fills in the suggested next step, the cursor now sits at the end of it, so you can keep typing.\n- Other fixes and improvements.",
+      "pub_date": "2026-12-12T13:10:07.300Z",
+      "sha256": "ac6b5018c6d58ec0acd31d43d61770e03faa727dc7217949947467c85c62f8cc",
+      "size": 253845748
+    },
+    {
+      "version": "0.4.155",
+      "platform": "darwin",
+      "arch": "x64",
+      "rolloutPct": 10,
+      "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.155/MoPilot-0.4.155-x64.zip",
+      "notes": "- After Tab fills in the suggested next step, the cursor now sits at the end of it, so you can keep typing.\n- Other fixes and improvements.",
+      "pub_date": "2026-12-12T13:10:07.300Z",
+      "sha256": "640e063bd20bf5cfc9b089a98dbbd4779b3b99ee80ee20195dcc9bc24e4e3f5e",
+      "size": 250058144
+    },
+    {
+      "version": "0.4.155",
+      "platform": "win32",
+      "arch": "x64",
+      "rolloutPct": 10,
+      "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.155/MoPilot-Setup-0.4.155-x64.exe",
+      "notes": "- After Tab fills in the suggested next step, the cursor now sits at the end of it, so you can keep typing.\n- Other fixes and improvements.",
+      "pub_date": "2026-12-12T13:10:07.300Z",
+      "sha256": "9ca2903c5b48a64fb8946a3b9df7ec2cb2cca73acc010ac25367b8bf4633c13b",
+      "size": 275814160
+    },
+    {
       "version": "0.4.154",
       "platform": "darwin",
       "arch": "arm64",
@@ -2855,6 +2888,28 @@
   ],
   "linuxReleases": [
     {
+      "version": "0.4.155",
+      "platform": "linux",
+      "arch": "arm64",
+      "rolloutPct": 10,
+      "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.155/MoPilot-0.4.155-arm64.deb",
+      "notes": "- After Tab fills in the suggested next step, the cursor now sits at the end of it, so you can keep typing.\n- Other fixes and improvements.",
+      "pub_date": "2026-12-12T13:10:07.300Z",
+      "sha256": "5ad28eee05f5636f68be08b3de8828a91dd119cb5f8e9300483460de3fbf4857",
+      "size": 211776948
+    },
+    {
+      "version": "0.4.155",
+      "platform": "linux",
+      "arch": "x64",
+      "rolloutPct": 10,
+      "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.155/MoPilot-0.4.155-x64.deb",
+      "notes": "- After Tab fills in the suggested next step, the cursor now sits at the end of it, so you can keep typing.\n- Other fixes and improvements.",
+      "pub_date": "2026-12-12T13:10:07.300Z",
+      "sha256": "48708405a73c47f3c01cdb84265949bce42100772e949908a52ddb64344c27c5",
+      "size": 345128400
+    },
+    {
       "version": "0.4.154",
       "platform": "linux",
       "arch": "arm64",
@@ -3669,5 +3724,5 @@
       "size": 151257320
     }
   ],
-  "revision": "185b3ceb-d642-45a0-8bfb-48a276a657be"
+  "revision": "30d61615-10ff-43c8-812d-4633a063cbe0"
 }

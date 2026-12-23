@@ -119,7 +119,8 @@ jobs:
             ~/.cache/electron
             ~/.cache/electron-builder
           key: electron-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
-      - run: npm ci
+      # installed as main's unit run installs them (the phone app's packages too: the tests and the type check read mobile/node_modules)
+      - run: node scripts/ci-install.mjs --root=miss --web=skip
       # Electron downloads its binary on first use; resolve it here with retries, since a dropped download ("fetch failed") would fail the first test
       - run: node scripts/ensure-electron.cjs || { sleep 10; node scripts/ensure-electron.cjs; } || { sleep 30; node scripts/ensure-electron.cjs; }
       - if: matrix.shard == 1
@@ -157,7 +158,7 @@ jobs:
             ~/Library/Caches/electron
             ~/.cache/electron
           key: electron-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
-      - run: npm ci
+      - run: node scripts/ci-install.mjs --root=miss --web=skip
       - name: Run the Mac-only tests
         run: files=$(node scripts/mac-only-tests.mjs --all); [ -z "$files" ] || npm run test:coverage -- --report-only $files
 
@@ -530,7 +531,8 @@ jobs:
       darwin-x64: ${{ matrix.build == 'darwin-x64' && job.status || '' }}
     timeout-minutes: 30
     concurrency:
-      group: ${{ matrix.runner == 'macos-15' && 'mopilot-hosted-mac-0' || format('core-host-{0}-{1}', github.run_id, matrix.build) }}
+      # the two Mac cores on two permits, as the mac job's builds: on one they queued behind each other and every other release Mac job
+      group: ${{ matrix.build == 'darwin-x64' && 'mopilot-hosted-mac-1' || matrix.runner == 'macos-15' && 'mopilot-hosted-mac-0' || format('core-host-{0}-{1}', github.run_id, matrix.build) }}
       cancel-in-progress: false
       queue: max
     strategy:

@@ -13,8 +13,8 @@ name: PR unit tests
 # branch from before that still holds it, and the merge drops it (scripts/merge-generated.mjs), so a conflict only there
 # does not fail the check; any other conflict does. A change without source or test files passes without running tests. Merges go through the merge gate (scripts/merge-gate.mjs).
 # Job `plan` finds the related tests and splits them (scripts/test-shards.mjs): the free plan here runs five macOS jobs
-# at once and about twenty Linux ones, so job `static` runs the static checks, job `unit` runs the tests on up to three
-# Linux shards, job `mac` runs only the related tests that need a real Mac (scripts/mac-only-tests.mjs), and when more
+# at once and about twenty Linux ones, so job `static` runs the static checks, job `unit` runs the tests on Linux shards,
+# five for a large change, job `mac` runs only the related tests that need a real Mac (scripts/mac-only-tests.mjs), and when more
 # than one job tested, job `coverage` merges their raw coverage into one report and checks the changed lines
 # (docs/unit-coverage.md#runners). A change one Linux shard can test checks its coverage in that shard. Job
 # `windows-helper` builds and tests the Windows computer-use helper on a Windows runner for a change to it
@@ -285,8 +285,8 @@ jobs:
     needs: plan
     if: needs.plan.outputs.shards != '[]'
     runs-on: ubuntu-latest
-    # the largest planned shard takes up to twelve minutes (FILES_PER_SHARD in scripts/test-shards.mjs); a hung one ends
-    # here instead of holding a Linux runner for the default six hours
+    # the largest shard ever planned takes about fifteen minutes on a slow runner (MOST_FILES in scripts/test-shards.mjs);
+    # a hung one ends here instead of holding a Linux runner for the default six hours
     timeout-minutes: 20
     strategy:
       # a red shard does not cancel its siblings: one run reports every shard's failures (coverage is skipped then)

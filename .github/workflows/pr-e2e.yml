@@ -231,7 +231,8 @@ jobs:
     needs: [start, plan]
     if: needs.plan.outputs.e2e_run_linux != ''
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    # the whole suite puts about 48 specs in each of its nine jobs: 21 minutes for the slowest (tests/e2eShardBudget.invariant.test.ts)
+    timeout-minutes: 40
     strategy:
       fail-fast: false
       matrix:

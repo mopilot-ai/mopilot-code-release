@@ -247,7 +247,7 @@ jobs:
     needs: [pick, test, static, mac, rust]
     if: ${{ !cancelled() && needs.pick.outputs.sha != '' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     # actions: read for the failed jobs' logs, which name the failing tests
     permissions: { contents: read, actions: read }
     outputs:
@@ -260,6 +260,7 @@ jobs:
       - id: ci-app
         if: vars.CI_APP_ID != ''
         continue-on-error: true
+        timeout-minutes: 1
         uses: actions/create-github-app-token@v2
         with: { app-id: '${{ vars.CI_APP_ID }}', private-key: '${{ secrets.CI_APP_PRIVATE_KEY }}', owner: '${{ github.repository_owner }}', permission-statuses: write }
       - id: mac_result
@@ -302,14 +303,21 @@ jobs:
       # one open issue per red run on main (label main-red), closed when it passes (scripts/main-red-issue.mjs); needs
       # SOURCE_TOKEN to have Issues read and write. A failure here leaves the status above in place. It names the likely
       # cause from main's history and the import graph of this checkout (docs/unit-coverage.md#fix-forward); it pushes
-      # nothing and opens no pull request.
-      - uses: actions/checkout@v4
-        with:
+      # nothing and opens no pull request. The checkout is tried twice: one that hung took the rest of the job with it, and
+      # a release counts only a report that ended well (scripts/releasePlan.mjs, #6586).
+      - id: source
+        uses: actions/checkout@v4
+        continue-on-error: true
+        timeout-minutes: 2
+        with: &report-source
           repository: ${{ vars.SOURCE_REPO }}
           ref: ${{ needs.pick.outputs.sha }}
           token: ${{ secrets.SOURCE_TOKEN }}
           fetch-depth: 0
           persist-credentials: false
+      - if: steps.source.outcome == 'failure'
+        uses: actions/checkout@v4
+        with: *report-source
       # the Node the scripts are written for, not whichever the runner image ships
       - uses: actions/setup-node@v4
         with: { node-version: 24 }
@@ -318,6 +326,7 @@ jobs:
       - name: Read the failed jobs' logs
         if: needs.test.result != 'success' || needs.static.result != 'success' || steps.mac_result.outputs.result != 'success' || needs.rust.result != 'success'
         continue-on-error: true
+        timeout-minutes: 2
         env:
           GH_TOKEN: ${{ github.token }}
           SCOPE: ${{ inputs.scope }}

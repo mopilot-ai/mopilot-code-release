@@ -5,7 +5,7 @@
       "version": "0.4.165",
       "platform": "darwin",
       "arch": "arm64",
-      "rolloutPct": 10,
+      "rolloutPct": 50,
       "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.165/MoPilot-0.4.165-arm64.zip",
       "notes": "- Chrome extension: when Chrome fails to start the extension again after an update, its page says so and has a button to restart it. It used to stay blank. (With extension 0.3.8.)\n- None. This changes how releases are built, not the app.\n- None (CI only).\n- Bots: teammates with a name, a job and a memory that keep a list of work and hand it to other chats. Turn them on in Settings, under Labs.\n- Fixed: saving a routine right after MoPilot starts no longer fails with \"File or program not found.\"\n- None. Tests only.\n- The phone app finds a lost connection in about 2 seconds and picks up where it was, without closing what you have open.\n- Messages you send while your computer is away wait, with their pictures and files, and go by themselves, once. What you typed and did not send is still there after the app was closed.\n- Other fixes and improvements.",
       "pub_date": "2026-12-25T06:48:27.594Z",
@@ -16,7 +16,7 @@
       "version": "0.4.165",
       "platform": "darwin",
       "arch": "x64",
-      "rolloutPct": 10,
+      "rolloutPct": 50,
       "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.165/MoPilot-0.4.165-x64.zip",
       "notes": "- Chrome extension: when Chrome fails to start the extension again after an update, its page says so and has a button to restart it. It used to stay blank. (With extension 0.3.8.)\n- None. This changes how releases are built, not the app.\n- None (CI only).\n- Bots: teammates with a name, a job and a memory that keep a list of work and hand it to other chats. Turn them on in Settings, under Labs.\n- Fixed: saving a routine right after MoPilot starts no longer fails with \"File or program not found.\"\n- None. Tests only.\n- The phone app finds a lost connection in about 2 seconds and picks up where it was, without closing what you have open.\n- Messages you send while your computer is away wait, with their pictures and files, and go by themselves, once. What you typed and did not send is still there after the app was closed.\n- Other fixes and improvements.",
       "pub_date": "2026-12-25T06:48:27.594Z",
@@ -27,7 +27,7 @@
       "version": "0.4.165",
       "platform": "win32",
       "arch": "x64",
-      "rolloutPct": 10,
+      "rolloutPct": 50,
       "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.165/MoPilot-Setup-0.4.165-x64.exe",
       "notes": "- Chrome extension: when Chrome fails to start the extension again after an update, its page says so and has a button to restart it. It used to stay blank. (With extension 0.3.8.)\n- None. This changes how releases are built, not the app.\n- None (CI only).\n- Bots: teammates with a name, a job and a memory that keep a list of work and hand it to other chats. Turn them on in Settings, under Labs.\n- Fixed: saving a routine right after MoPilot starts no longer fails with \"File or program not found.\"\n- None. Tests only.\n- The phone app finds a lost connection in about 2 seconds and picks up where it was, without closing what you have open.\n- Messages you send while your computer is away wait, with their pictures and files, and go by themselves, once. What you typed and did not send is still there after the app was closed.\n- Other fixes and improvements.",
       "pub_date": "2026-12-25T06:48:27.594Z",
@@ -2957,7 +2957,7 @@
       "version": "0.4.165",
       "platform": "linux",
       "arch": "arm64",
-      "rolloutPct": 10,
+      "rolloutPct": 50,
       "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.165/MoPilot-0.4.165-arm64.deb",
       "notes": "- Chrome extension: when Chrome fails to start the extension again after an update, its page says so and has a button to restart it. It used to stay blank. (With extension 0.3.8.)\n- None. This changes how releases are built, not the app.\n- None (CI only).\n- Bots: teammates with a name, a job and a memory that keep a list of work and hand it to other chats. Turn them on in Settings, under Labs.\n- Fixed: saving a routine right after MoPilot starts no longer fails with \"File or program not found.\"\n- None. Tests only.\n- The phone app finds a lost connection in about 2 seconds and picks up where it was, without closing what you have open.\n- Messages you send while your computer is away wait, with their pictures and files, and go by themselves, once. What you typed and did not send is still there after the app was closed.\n- Other fixes and improvements.",
       "pub_date": "2026-12-25T06:48:27.594Z",
@@ -2968,7 +2968,7 @@
       "version": "0.4.165",
       "platform": "linux",
       "arch": "x64",
-      "rolloutPct": 10,
+      "rolloutPct": 50,
       "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.165/MoPilot-0.4.165-x64.deb",
       "notes": "- Chrome extension: when Chrome fails to start the extension again after an update, its page says so and has a button to restart it. It used to stay blank. (With extension 0.3.8.)\n- None. This changes how releases are built, not the app.\n- None (CI only).\n- Bots: teammates with a name, a job and a memory that keep a list of work and hand it to other chats. Turn them on in Settings, under Labs.\n- Fixed: saving a routine right after MoPilot starts no longer fails with \"File or program not found.\"\n- None. Tests only.\n- The phone app finds a lost connection in about 2 seconds and picks up where it was, without closing what you have open.\n- Messages you send while your computer is away wait, with their pictures and files, and go by themselves, once. What you typed and did not send is still there after the app was closed.\n- Other fixes and improvements.",
       "pub_date": "2026-12-25T06:48:27.594Z",
@@ -3834,5 +3834,5 @@
       "size": 151257320
     }
   ],
-  "revision": "46e3e1cc-2a91-4b5b-92d0-6fc13a079f63"
+  "revision": "dc4f0f83-257f-4a68-bf44-33488147d6ef"
 }

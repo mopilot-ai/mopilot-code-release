@@ -57,6 +57,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         continue-on-error: true
+        timeout-minutes: 2
         with:
           repository: ${{ vars.SOURCE_REPO }}
           ref: main

@@ -88,8 +88,9 @@ jobs:
           [ "$code" = 201 ] || { echo "::error::Commit status returned HTTP $code"; exit 1; }
           echo "sha=$sha" >> "$GITHUB_OUTPUT"
 
-  # npm test split over three Linux runners (node --test-shard through UNIT_TEST_SHARD), so the suite takes about a
-  # third of its ten minutes; the first shard also typechecks and runs the web app's tests
+  # npm test split over the matrix's Linux runners (node --test-shard through UNIT_TEST_SHARD); the first shard also
+  # typechecks and runs the web app's tests. tests/mainUnitShards.invariant.test.ts holds the number of shards to the
+  # size of the suite, so that none comes near the time limit; to add one, add its number here
   test:
     needs: pick
     if: needs.pick.outputs.sha != ''
@@ -98,7 +99,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2, 3]
+        shard: [1, 2, 3, 4, 5, 6]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -124,7 +125,7 @@ jobs:
       # no test file, so it can never read as main's known red (docs/unit-coverage.md#known-red-baseline)
       - name: Run the unit tests
         run: npm test
-        env: { UNIT_TEST_SHARD: '${{ matrix.shard }}/3' }
+        env: { UNIT_TEST_SHARD: '${{ matrix.shard }}/${{ strategy.job-total }}' }
       - if: matrix.shard == 1
         run: npm ci && npm run typecheck
         working-directory: web

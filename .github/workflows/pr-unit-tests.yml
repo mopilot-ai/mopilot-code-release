@@ -866,6 +866,7 @@ jobs:
       - id: ci-app
         if: vars.CI_APP_ID != ''
         continue-on-error: true
+        timeout-minutes: 1
         uses: actions/create-github-app-token@v2
         with: { app-id: '${{ vars.CI_APP_ID }}', private-key: '${{ secrets.CI_APP_PRIVATE_KEY }}', owner: '${{ github.repository_owner }}', permission-statuses: write }
       - name: Post the result on the pull request's head commit

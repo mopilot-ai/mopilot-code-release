@@ -2,6 +2,39 @@
   "schema": 1,
   "releases": [
     {
+      "version": "0.4.165",
+      "platform": "darwin",
+      "arch": "arm64",
+      "rolloutPct": 10,
+      "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.165/MoPilot-0.4.165-arm64.zip",
+      "notes": "- Chrome extension: when Chrome fails to start the extension again after an update, its page says so and has a button to restart it. It used to stay blank. (With extension 0.3.8.)\n- None. This changes how releases are built, not the app.\n- None (CI only).\n- Bots: teammates with a name, a job and a memory that keep a list of work and hand it to other chats. Turn them on in Settings, under Labs.\n- Fixed: saving a routine right after MoPilot starts no longer fails with \"File or program not found.\"\n- None. Tests only.\n- The phone app finds a lost connection in about 2 seconds and picks up where it was, without closing what you have open.\n- Messages you send while your computer is away wait, with their pictures and files, and go by themselves, once. What you typed and did not send is still there after the app was closed.\n- Other fixes and improvements.",
+      "pub_date": "2026-12-25T06:48:27.594Z",
+      "sha256": "f4a7887f4dd0334ab7d0d53c7a47fec57990129294298866f84b52ada4b8e19c",
+      "size": 254133730
+    },
+    {
+      "version": "0.4.165",
+      "platform": "darwin",
+      "arch": "x64",
+      "rolloutPct": 10,
+      "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.165/MoPilot-0.4.165-x64.zip",
+      "notes": "- Chrome extension: when Chrome fails to start the extension again after an update, its page says so and has a button to restart it. It used to stay blank. (With extension 0.3.8.)\n- None. This changes how releases are built, not the app.\n- None (CI only).\n- Bots: teammates with a name, a job and a memory that keep a list of work and hand it to other chats. Turn them on in Settings, under Labs.\n- Fixed: saving a routine right after MoPilot starts no longer fails with \"File or program not found.\"\n- None. Tests only.\n- The phone app finds a lost connection in about 2 seconds and picks up where it was, without closing what you have open.\n- Messages you send while your computer is away wait, with their pictures and files, and go by themselves, once. What you typed and did not send is still there after the app was closed.\n- Other fixes and improvements.",
+      "pub_date": "2026-12-25T06:48:27.594Z",
+      "sha256": "5ec0dfa0d9f47630663cbea2de767f935ab912afb33c174a42add1a168abd10f",
+      "size": 250347922
+    },
+    {
+      "version": "0.4.165",
+      "platform": "win32",
+      "arch": "x64",
+      "rolloutPct": 10,
+      "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.165/MoPilot-Setup-0.4.165-x64.exe",
+      "notes": "- Chrome extension: when Chrome fails to start the extension again after an update, its page says so and has a button to restart it. It used to stay blank. (With extension 0.3.8.)\n- None. This changes how releases are built, not the app.\n- None (CI only).\n- Bots: teammates with a name, a job and a memory that keep a list of work and hand it to other chats. Turn them on in Settings, under Labs.\n- Fixed: saving a routine right after MoPilot starts no longer fails with \"File or program not found.\"\n- None. Tests only.\n- The phone app finds a lost connection in about 2 seconds and picks up where it was, without closing what you have open.\n- Messages you send while your computer is away wait, with their pictures and files, and go by themselves, once. What you typed and did not send is still there after the app was closed.\n- Other fixes and improvements.",
+      "pub_date": "2026-12-25T06:48:27.594Z",
+      "sha256": "10dc3639cfcfe54dba1908a29327fa78434d92a1e890f69ee152b915bce6f787",
+      "size": 276017320
+    },
+    {
       "version": "0.4.157",
       "platform": "darwin",
       "arch": "arm64",
@@ -2921,6 +2954,28 @@
   ],
   "linuxReleases": [
     {
+      "version": "0.4.165",
+      "platform": "linux",
+      "arch": "arm64",
+      "rolloutPct": 10,
+      "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.165/MoPilot-0.4.165-arm64.deb",
+      "notes": "- Chrome extension: when Chrome fails to start the extension again after an update, its page says so and has a button to restart it. It used to stay blank. (With extension 0.3.8.)\n- None. This changes how releases are built, not the app.\n- None (CI only).\n- Bots: teammates with a name, a job and a memory that keep a list of work and hand it to other chats. Turn them on in Settings, under Labs.\n- Fixed: saving a routine right after MoPilot starts no longer fails with \"File or program not found.\"\n- None. Tests only.\n- The phone app finds a lost connection in about 2 seconds and picks up where it was, without closing what you have open.\n- Messages you send while your computer is away wait, with their pictures and files, and go by themselves, once. What you typed and did not send is still there after the app was closed.\n- Other fixes and improvements.",
+      "pub_date": "2026-12-25T06:48:27.594Z",
+      "sha256": "91b6edb929b4893b0df1a0fd95426eaff066ce2ee73ebdc6816ab25bf603254d",
+      "size": 211466964
+    },
+    {
+      "version": "0.4.165",
+      "platform": "linux",
+      "arch": "x64",
+      "rolloutPct": 10,
+      "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.165/MoPilot-0.4.165-x64.deb",
+      "notes": "- Chrome extension: when Chrome fails to start the extension again after an update, its page says so and has a button to restart it. It used to stay blank. (With extension 0.3.8.)\n- None. This changes how releases are built, not the app.\n- None (CI only).\n- Bots: teammates with a name, a job and a memory that keep a list of work and hand it to other chats. Turn them on in Settings, under Labs.\n- Fixed: saving a routine right after MoPilot starts no longer fails with \"File or program not found.\"\n- None. Tests only.\n- The phone app finds a lost connection in about 2 seconds and picks up where it was, without closing what you have open.\n- Messages you send while your computer is away wait, with their pictures and files, and go by themselves, once. What you typed and did not send is still there after the app was closed.\n- Other fixes and improvements.",
+      "pub_date": "2026-12-25T06:48:27.594Z",
+      "sha256": "60274776ee6d12b1a2191ade9a640fce96faae720020144e4bcd007125f2f2a6",
+      "size": 345616692
+    },
+    {
       "version": "0.4.157",
       "platform": "linux",
       "arch": "arm64",
@@ -3779,5 +3834,5 @@
       "size": 151257320
     }
   ],
-  "revision": "04d27469-1fc7-43d6-a4db-3282ac5df650"
+  "revision": "46e3e1cc-2a91-4b5b-92d0-6fc13a079f63"
 }

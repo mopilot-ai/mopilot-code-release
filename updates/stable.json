@@ -2,6 +2,39 @@
   "schema": 1,
   "releases": [
     {
+      "version": "0.4.169",
+      "platform": "darwin",
+      "arch": "arm64",
+      "rolloutPct": 10,
+      "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.169/MoPilot-0.4.169-arm64.zip",
+      "notes": "- If Chrome warns that MoPilot's extension isn't trusted, MoPilot now says which button goes on.\n- Mark up a picture or a paused video frame with numbered notes and add it to your message.\n- Give a project its own emoji or color, and drop files straight onto a chat in the sidebar.\n- Have a finished reply read aloud, and set the line height and width of chats.\n- Dictation learns your words and names, can stop by itself when you go quiet, and can tidy what you said.\n- Chats can open again where you left off reading.\n- Drag a terminal pane beside another one, into another tab, or into a tab of its own, without stopping what runs in it.\n- Pin tabs in the side pane, and drag them into the order you want.\n- Other fixes and improvements.",
+      "pub_date": "2026-12-25T17:10:21.194Z",
+      "sha256": "0176a1e4ccebf7c4cae68f08eb84027e694f0d281e1b21fda3daf9acdbb1ff04",
+      "size": 254224184
+    },
+    {
+      "version": "0.4.169",
+      "platform": "darwin",
+      "arch": "x64",
+      "rolloutPct": 10,
+      "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.169/MoPilot-0.4.169-x64.zip",
+      "notes": "- If Chrome warns that MoPilot's extension isn't trusted, MoPilot now says which button goes on.\n- Mark up a picture or a paused video frame with numbered notes and add it to your message.\n- Give a project its own emoji or color, and drop files straight onto a chat in the sidebar.\n- Have a finished reply read aloud, and set the line height and width of chats.\n- Dictation learns your words and names, can stop by itself when you go quiet, and can tidy what you said.\n- Chats can open again where you left off reading.\n- Drag a terminal pane beside another one, into another tab, or into a tab of its own, without stopping what runs in it.\n- Pin tabs in the side pane, and drag them into the order you want.\n- Other fixes and improvements.",
+      "pub_date": "2026-12-25T17:10:21.194Z",
+      "sha256": "a8e028f506fd185980503bb2d9fb9de5b0c5ad84f7eae8b8bfdf994f1cd74757",
+      "size": 250436185
+    },
+    {
+      "version": "0.4.169",
+      "platform": "win32",
+      "arch": "x64",
+      "rolloutPct": 10,
+      "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.169/MoPilot-Setup-0.4.169-x64.exe",
+      "notes": "- If Chrome warns that MoPilot's extension isn't trusted, MoPilot now says which button goes on.\n- Mark up a picture or a paused video frame with numbered notes and add it to your message.\n- Give a project its own emoji or color, and drop files straight onto a chat in the sidebar.\n- Have a finished reply read aloud, and set the line height and width of chats.\n- Dictation learns your words and names, can stop by itself when you go quiet, and can tidy what you said.\n- Chats can open again where you left off reading.\n- Drag a terminal pane beside another one, into another tab, or into a tab of its own, without stopping what runs in it.\n- Pin tabs in the side pane, and drag them into the order you want.\n- Other fixes and improvements.",
+      "pub_date": "2026-12-25T17:10:21.194Z",
+      "sha256": "66435cbb89b6ac825d9da7a0652b397e55595dc2eca13d6feb2bad8ba23801f2",
+      "size": 276048088
+    },
+    {
       "version": "0.4.165",
       "platform": "darwin",
       "arch": "arm64",
@@ -2954,6 +2987,28 @@
   ],
   "linuxReleases": [
     {
+      "version": "0.4.169",
+      "platform": "linux",
+      "arch": "arm64",
+      "rolloutPct": 10,
+      "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.169/MoPilot-0.4.169-arm64.deb",
+      "notes": "- If Chrome warns that MoPilot's extension isn't trusted, MoPilot now says which button goes on.\n- Mark up a picture or a paused video frame with numbered notes and add it to your message.\n- Give a project its own emoji or color, and drop files straight onto a chat in the sidebar.\n- Have a finished reply read aloud, and set the line height and width of chats.\n- Dictation learns your words and names, can stop by itself when you go quiet, and can tidy what you said.\n- Chats can open again where you left off reading.\n- Drag a terminal pane beside another one, into another tab, or into a tab of its own, without stopping what runs in it.\n- Pin tabs in the side pane, and drag them into the order you want.\n- Other fixes and improvements.",
+      "pub_date": "2026-12-25T17:10:21.194Z",
+      "sha256": "bf3ca11dfdd187da90dcd46d2cc84d710af9dca6c8b8a2a269e5d30ca1b8e841",
+      "size": 211540916
+    },
+    {
+      "version": "0.4.169",
+      "platform": "linux",
+      "arch": "x64",
+      "rolloutPct": 10,
+      "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.169/MoPilot-0.4.169-x64.deb",
+      "notes": "- If Chrome warns that MoPilot's extension isn't trusted, MoPilot now says which button goes on.\n- Mark up a picture or a paused video frame with numbered notes and add it to your message.\n- Give a project its own emoji or color, and drop files straight onto a chat in the sidebar.\n- Have a finished reply read aloud, and set the line height and width of chats.\n- Dictation learns your words and names, can stop by itself when you go quiet, and can tidy what you said.\n- Chats can open again where you left off reading.\n- Drag a terminal pane beside another one, into another tab, or into a tab of its own, without stopping what runs in it.\n- Pin tabs in the side pane, and drag them into the order you want.\n- Other fixes and improvements.",
+      "pub_date": "2026-12-25T17:10:21.194Z",
+      "sha256": "888b1a4f7fe11ec350a48cada88c6aa9ae9dc4188ddf5a33f71a454f72685fd2",
+      "size": 345690664
+    },
+    {
       "version": "0.4.165",
       "platform": "linux",
       "arch": "arm64",
@@ -3834,5 +3889,5 @@
       "size": 151257320
     }
   ],
-  "revision": "b5fa9487-cd48-48fc-b6ac-f9985439630f"
+  "revision": "36016c1f-70aa-4138-b527-0fd955f0ae4f"
 }

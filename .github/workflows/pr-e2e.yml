@@ -85,6 +85,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         continue-on-error: true
+        timeout-minutes: 2
         with:
           repository: ${{ vars.SOURCE_REPO }}
           ref: main
@@ -450,6 +451,7 @@ jobs:
       # step that fails leaves the job's own result to be posted, as before the split
       - uses: actions/checkout@v4
         continue-on-error: true
+        timeout-minutes: 2
         with:
           repository: ${{ vars.SOURCE_REPO }}
           ref: main
@@ -457,11 +459,13 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@v4
         continue-on-error: true
+        timeout-minutes: 1
         with: { node-version: 24 }
       - name: Split the result by runner kind
         id: kinds
         if: needs.e2e.result != 'skipped'
         continue-on-error: true
+        timeout-minutes: 2
         env: { GH_TOKEN: '${{ github.token }}', SOURCE_TOKEN: '${{ secrets.SOURCE_TOKEN }}' }
         run: node scripts/pr-e2e-result.mjs
       # the CI App's token: a result counts only when the App posts it (docs/unit-coverage.md#who-posts-a-result). Until
@@ -470,6 +474,7 @@ jobs:
       - id: ci-app
         if: vars.CI_APP_ID != ''
         continue-on-error: true
+        timeout-minutes: 1
         uses: actions/create-github-app-token@v2
         with: { app-id: '${{ vars.CI_APP_ID }}', private-key: '${{ secrets.CI_APP_PRIVATE_KEY }}', owner: '${{ github.repository_owner }}', permission-statuses: write }
       - name: Post the E2E specs' result on the pull request's head commit
@@ -533,6 +538,7 @@ jobs:
       # step that fails leaves the job's own result to be posted, as before the split
       - uses: actions/checkout@v4
         continue-on-error: true
+        timeout-minutes: 2
         with:
           repository: ${{ vars.SOURCE_REPO }}
           ref: main
@@ -540,11 +546,13 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@v4
         continue-on-error: true
+        timeout-minutes: 1
         with: { node-version: 24 }
       - name: Split the result by runner kind
         id: kinds
         if: needs.e2e-mac.result != 'skipped'
         continue-on-error: true
+        timeout-minutes: 2
         env: { GH_TOKEN: '${{ github.token }}', SOURCE_TOKEN: '${{ secrets.SOURCE_TOKEN }}' }
         run: node scripts/pr-e2e-result.mjs
       # the CI App's token: a result counts only when the App posts it (docs/unit-coverage.md#who-posts-a-result). Until
@@ -553,6 +561,7 @@ jobs:
       - id: ci-app
         if: vars.CI_APP_ID != ''
         continue-on-error: true
+        timeout-minutes: 1
         uses: actions/create-github-app-token@v2
         with: { app-id: '${{ vars.CI_APP_ID }}', private-key: '${{ secrets.CI_APP_PRIVATE_KEY }}', owner: '${{ github.repository_owner }}', permission-statuses: write }
       - name: Post the macOS E2E specs' result on the pull request's head commit

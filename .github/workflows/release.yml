@@ -204,6 +204,10 @@ jobs:
       # start without it
       - if: runner.os == 'Linux'
         run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      # The pinned Swift toolchain, so the E2E setup (tests/e2e/global-setup.ts) builds native/sage-mcp here as on macOS: Chrome
+      # starts it as MoPilot's native messaging host. docs/unit-coverage.md#swift-on-linux
+      - if: runner.os == 'Linux'
+        run: node scripts/ci-install-swift.mjs
       # Electron ships its own Chromium, so no Playwright browser download is needed. Traces of a failure stay
       # on the runner: artifacts of this public repository are open to anyone signed in to GitHub. The Linux shards run
       # the specs that need no Mac, the macOS ones the rest (E2E_RUNNER, read by tests/e2e/playwright.config.ts)

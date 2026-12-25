@@ -194,5 +194,5 @@ jobs:
         continue-on-error: true
         uses: actions/create-github-app-token@v2
         with: { app-id: '${{ vars.CI_APP_ID }}', private-key: '${{ secrets.CI_APP_PRIVATE_KEY }}', owner: '${{ github.repository_owner }}', permission-statuses: write }
-      - env: { GH_TOKEN: '${{ secrets.SOURCE_TOKEN }}', STATUS_GH_TOKEN: '${{ steps.ci-app.outputs.token }}', SHA: '${{ needs.pick.outputs.sha }}' }
+      - env: { GH_TOKEN: '${{ secrets.SOURCE_TOKEN }}', STATUS_GH_TOKEN: '${{ steps.ci-app.outputs.token }}', RELEASE_GH_TOKEN: '${{ github.token }}', SHA: '${{ needs.pick.outputs.sha }}' }
         run: node scripts/main-validation-cycle.mjs finish

@@ -4,11 +4,11 @@ title: MoPilot Chrome extension — Privacy policy
 
 # MoPilot Chrome extension: privacy policy
 
-Effective: December 24, 2026
+Effective: December 25, 2026
 
 **What the extension is.** The MoPilot extension lets agents running in the MoPilot desktop app use the Chrome tabs they open, at your request.
 
-**What it reads.** Only the tabs it opened for a MoPilot chat, and tabs you give that chat: tabs you drag into its tab group, the page you send a side-panel message from, tabs you mention in that message, and a tab you pick when an agent asks for one (the page that asks lists your open tabs to you alone; only the tab you pick is shared, and MoPilot is not told about the others). For those tabs it reads: their address, title, page content and screenshots, and screen recordings (saved as GIF files in the chat's folder on your computer), as the agent asks for them. When the agent downloads a file in one of those tabs, it reads that download's address, file name, saved location and whether it finished. It does not read your other tabs, your own downloads, your history, your bookmarks, your cookies outside those tabs, or your passwords.
+**What it reads.** Only the tabs it opened for a MoPilot chat, and tabs you give that chat: tabs you drag into its tab group, the page you send a side-panel message from, tabs you mention in that message, and a tab you pick, when an agent asks for one or when you add one to a message in the app (the page that asks lists your open tabs to you alone; only the tab you pick is shared, and MoPilot is not told about the others). For those tabs it reads: their address, title, page content and screenshots, and screen recordings (saved as GIF files in the chat's folder on your computer), as the agent asks for them. When the agent downloads a file in one of those tabs, it reads that download's address, file name, saved location and whether it finished. It does not read your other tabs, your own downloads, your history, your bookmarks, your cookies outside those tabs, or your passwords.
 
 **Where that goes.** The extension sends what it reads only to the MoPilot app on the same computer, over a local connection (`127.0.0.1`) that both sides authenticate with a pairing code. The extension itself sends nothing to any server. The MoPilot app passes what the agent reads to the AI model provider you chose for the chat (for example Anthropic or OpenAI), as part of that chat, under that provider's terms.
 

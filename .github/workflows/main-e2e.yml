@@ -418,7 +418,7 @@ jobs:
     needs: [pick, scope, e2e, isolate-plan, isolate]
     if: ${{ !cancelled() && needs.pick.outputs.sha != '' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 15
     # actions: read for the failed jobs' logs, which name the failing tests
     permissions: { contents: read, actions: read }
     outputs:
@@ -426,23 +426,35 @@ jobs:
       retry: ${{ steps.issue.outputs.retry }}
     steps:
       # main's history at the tested commit: the triage and the issue read the likely cause from it. A step here that
-      # fails leaves the shards' own result to be posted (continue-on-error), never a pending status.
-      - uses: actions/checkout@v4
+      # fails leaves the shards' own result to be posted (continue-on-error), never a pending status. One that hangs has
+      # to fail first, so each has a limit of its own, and together they end before the job does: a checkout that hung used
+      # up the job's time, and a suite that had passed ran again (#6586). It is tried twice, since the last step needs the
+      # scripts too and a release counts only a report that ended well (scripts/releasePlan.mjs).
+      - id: source
+        uses: actions/checkout@v4
         continue-on-error: true
-        with:
+        timeout-minutes: 2
+        with: &report-source
           repository: ${{ vars.SOURCE_REPO }}
           ref: ${{ needs.pick.outputs.sha }}
           token: ${{ secrets.SOURCE_TOKEN }}
           fetch-depth: 0
           persist-credentials: false
+      - if: steps.source.outcome == 'failure'
+        uses: actions/checkout@v4
+        continue-on-error: true
+        timeout-minutes: 2
+        with: *report-source
       # the Node the scripts are written for, not whichever the runner image ships
       - uses: actions/setup-node@v4
         continue-on-error: true
+        timeout-minutes: 1
         with: { node-version: 24 }
       # the failed jobs' logs, which name the failing tests; an empty file is a log that could not be read
       - name: Read the failed jobs' logs
         if: needs.e2e.result != 'success'
         continue-on-error: true
+        timeout-minutes: 2
         # the step that runs specs (TEST_STEPS): a failure in any other names no spec, so it never reads as main's known red
         env: { GH_TOKEN: '${{ github.token }}', SCOPE: '${{ inputs.scope }}', TEST_STEPS: 'Run the specs' }
         run: node scripts/e2e-quarantine.mjs logs "$RUNNER_TEMP/failed.log"
@@ -451,6 +463,7 @@ jobs:
         id: triage
         if: needs.e2e.result != 'success' && needs.e2e.result != 'skipped' && !inputs.preflight
         continue-on-error: true
+        timeout-minutes: 2
         env:
           GH_TOKEN: ${{ secrets.SOURCE_TOKEN }}
           SHA: ${{ needs.pick.outputs.sha }}
@@ -464,6 +477,7 @@ jobs:
       - id: ci-app
         if: vars.CI_APP_ID != ''
         continue-on-error: true
+        timeout-minutes: 1
         uses: actions/create-github-app-token@v2
         with: { app-id: '${{ vars.CI_APP_ID }}', private-key: '${{ secrets.CI_APP_PRIVATE_KEY }}', owner: '${{ github.repository_owner }}', permission-statuses: write }
       - name: Post the result on main's commit

@@ -5,7 +5,7 @@
       "version": "0.4.176",
       "platform": "darwin",
       "arch": "arm64",
-      "rolloutPct": 10,
+      "rolloutPct": 50,
       "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.176/MoPilot-0.4.176-arm64.zip",
       "notes": "- Give an agent an API key or password without it appearing in the chat: paste it, add it from the message box, or let the agent ask for it.\n- Saved secrets are listed in Settings, where you can delete them.\n- Move a chat to another project: Open in › Move to project in its menu, or the command palette. The agent keeps the conversation.\n- Other fixes and improvements.",
       "pub_date": "2026-12-26T14:03:52.500Z",
@@ -16,7 +16,7 @@
       "version": "0.4.176",
       "platform": "darwin",
       "arch": "x64",
-      "rolloutPct": 10,
+      "rolloutPct": 50,
       "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.176/MoPilot-0.4.176-x64.zip",
       "notes": "- Give an agent an API key or password without it appearing in the chat: paste it, add it from the message box, or let the agent ask for it.\n- Saved secrets are listed in Settings, where you can delete them.\n- Move a chat to another project: Open in › Move to project in its menu, or the command palette. The agent keeps the conversation.\n- Other fixes and improvements.",
       "pub_date": "2026-12-26T14:03:52.500Z",
@@ -27,7 +27,7 @@
       "version": "0.4.176",
       "platform": "win32",
       "arch": "x64",
-      "rolloutPct": 10,
+      "rolloutPct": 50,
       "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.176/MoPilot-Setup-0.4.176-x64.exe",
       "notes": "- Give an agent an API key or password without it appearing in the chat: paste it, add it from the message box, or let the agent ask for it.\n- Saved secrets are listed in Settings, where you can delete them.\n- Move a chat to another project: Open in › Move to project in its menu, or the command palette. The agent keeps the conversation.\n- Other fixes and improvements.",
       "pub_date": "2026-12-26T14:03:52.500Z",
@@ -3056,7 +3056,7 @@
       "version": "0.4.176",
       "platform": "linux",
       "arch": "arm64",
-      "rolloutPct": 10,
+      "rolloutPct": 50,
       "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.176/MoPilot-0.4.176-arm64.deb",
       "notes": "- Give an agent an API key or password without it appearing in the chat: paste it, add it from the message box, or let the agent ask for it.\n- Saved secrets are listed in Settings, where you can delete them.\n- Move a chat to another project: Open in › Move to project in its menu, or the command palette. The agent keeps the conversation.\n- Other fixes and improvements.",
       "pub_date": "2026-12-26T14:03:52.500Z",
@@ -3067,7 +3067,7 @@
       "version": "0.4.176",
       "platform": "linux",
       "arch": "x64",
-      "rolloutPct": 10,
+      "rolloutPct": 50,
       "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.176/MoPilot-0.4.176-x64.deb",
       "notes": "- Give an agent an API key or password without it appearing in the chat: paste it, add it from the message box, or let the agent ask for it.\n- Saved secrets are listed in Settings, where you can delete them.\n- Move a chat to another project: Open in › Move to project in its menu, or the command palette. The agent keeps the conversation.\n- Other fixes and improvements.",
       "pub_date": "2026-12-26T14:03:52.500Z",
@@ -3999,5 +3999,5 @@
       "size": 151257320
     }
   ],
-  "revision": "d6b2f884-d023-42e2-adb5-bf14979c1e89"
+  "revision": "40ffb6af-23e7-4127-bafe-2a5364e87c92"
 }

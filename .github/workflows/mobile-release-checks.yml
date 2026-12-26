@@ -23,6 +23,10 @@ on:
       sha: { description: 'Full commit id of the source repository to check', required: true, type: string }
 permissions: { contents: read }
 
+env:
+  # onnxruntime-node's install would fetch the providers for a graphics card on Linux x64, which nothing here uses (docs/unit-coverage.md#install-cache)
+  ONNXRUNTIME_NODE_INSTALL: skip
+
 jobs:
   specs:
     if: vars.SOURCE_REPO != ''

@@ -42,6 +42,8 @@ concurrency:
   group: main-unit-tests
   cancel-in-progress: false
 env:
+  # onnxruntime-node's install would fetch the providers for a graphics card on Linux x64, which nothing here uses (docs/unit-coverage.md#install-cache)
+  ONNXRUNTIME_NODE_INSTALL: skip
   SOURCE_REPO: ${{ vars.SOURCE_REPO }}
   STATUS_CONTEXT: main-unit-tests
 

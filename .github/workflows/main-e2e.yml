@@ -8,7 +8,7 @@ name: Main E2E
 # (docs/unit-coverage.md#scoped-e2e-and-the-nightly-full-run). A scoped result says so in its description.
 # The E2E shards split the specs by runner (scripts/e2e-own-runner.mjs): the ones that skip a test off macOS in numbered macOS
 # shards and shard `own` (the specs that take a runner to themselves), the rest in Linux shards (`linux-1`, …) under xvfb,
-# as the pull request check runs them (docs/unit-coverage.md#runner-kinds-on-main); one shard per 30 specs of each kind.
+# as the pull request check runs them (docs/unit-coverage.md#runner-kinds-on-main), each kind in shares of its own size.
 # The macOS shards share the account's five macOS slots with PR checks; a shard beyond them waits in the queue, which the
 # deadline does not count, while the account's twenty Linux runners have no queue. Jobs have 35-minute deadlines;
 # a failed suite can retry once without repeating a successful counterpart, and the retry runs only the shards that
@@ -61,6 +61,8 @@ concurrency:
   group: main-e2e
   cancel-in-progress: false
 env:
+  # onnxruntime-node's install would fetch the providers for a graphics card on Linux x64, which nothing here uses (docs/unit-coverage.md#install-cache)
+  ONNXRUNTIME_NODE_INSTALL: skip
   SOURCE_REPO: ${{ vars.SOURCE_REPO }}
   STATUS_CONTEXT: main-e2e
 

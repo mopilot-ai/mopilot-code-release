@@ -5,7 +5,7 @@
       "version": "0.4.173",
       "platform": "darwin",
       "arch": "arm64",
-      "rolloutPct": 50,
+      "rolloutPct": 100,
       "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.173/MoPilot-0.4.173-arm64.zip",
       "notes": "- On Linux, the built-in browser asks sites for your language the way Chrome does.\n- An idle MoPilot no longer uses the processor every minute when many chats have a pull request.\n- Hide private details covers emails, keys, phone numbers and names on screen while you share it.\n- MoPilot updates wait for Wi-Fi and power, and agents can update by themselves when none of their chats runs.\n- Suggested next messages work for every agent if you want them, and Tab takes one.\n- Other fixes and improvements.",
       "pub_date": "2026-12-26T03:30:13.625Z",
@@ -16,7 +16,7 @@
       "version": "0.4.173",
       "platform": "darwin",
       "arch": "x64",
-      "rolloutPct": 50,
+      "rolloutPct": 100,
       "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.173/MoPilot-0.4.173-x64.zip",
       "notes": "- On Linux, the built-in browser asks sites for your language the way Chrome does.\n- An idle MoPilot no longer uses the processor every minute when many chats have a pull request.\n- Hide private details covers emails, keys, phone numbers and names on screen while you share it.\n- MoPilot updates wait for Wi-Fi and power, and agents can update by themselves when none of their chats runs.\n- Suggested next messages work for every agent if you want them, and Tab takes one.\n- Other fixes and improvements.",
       "pub_date": "2026-12-26T03:30:13.625Z",
@@ -27,7 +27,7 @@
       "version": "0.4.173",
       "platform": "win32",
       "arch": "x64",
-      "rolloutPct": 50,
+      "rolloutPct": 100,
       "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.173/MoPilot-Setup-0.4.173-x64.exe",
       "notes": "- On Linux, the built-in browser asks sites for your language the way Chrome does.\n- An idle MoPilot no longer uses the processor every minute when many chats have a pull request.\n- Hide private details covers emails, keys, phone numbers and names on screen while you share it.\n- MoPilot updates wait for Wi-Fi and power, and agents can update by themselves when none of their chats runs.\n- Suggested next messages work for every agent if you want them, and Tab takes one.\n- Other fixes and improvements.",
       "pub_date": "2026-12-26T03:30:13.625Z",
@@ -3023,7 +3023,7 @@
       "version": "0.4.173",
       "platform": "linux",
       "arch": "arm64",
-      "rolloutPct": 50,
+      "rolloutPct": 100,
       "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.173/MoPilot-0.4.173-arm64.deb",
       "notes": "- On Linux, the built-in browser asks sites for your language the way Chrome does.\n- An idle MoPilot no longer uses the processor every minute when many chats have a pull request.\n- Hide private details covers emails, keys, phone numbers and names on screen while you share it.\n- MoPilot updates wait for Wi-Fi and power, and agents can update by themselves when none of their chats runs.\n- Suggested next messages work for every agent if you want them, and Tab takes one.\n- Other fixes and improvements.",
       "pub_date": "2026-12-26T03:30:13.625Z",
@@ -3034,7 +3034,7 @@
       "version": "0.4.173",
       "platform": "linux",
       "arch": "x64",
-      "rolloutPct": 50,
+      "rolloutPct": 100,
       "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.173/MoPilot-0.4.173-x64.deb",
       "notes": "- On Linux, the built-in browser asks sites for your language the way Chrome does.\n- An idle MoPilot no longer uses the processor every minute when many chats have a pull request.\n- Hide private details covers emails, keys, phone numbers and names on screen while you share it.\n- MoPilot updates wait for Wi-Fi and power, and agents can update by themselves when none of their chats runs.\n- Suggested next messages work for every agent if you want them, and Tab takes one.\n- Other fixes and improvements.",
       "pub_date": "2026-12-26T03:30:13.625Z",
@@ -3944,5 +3944,5 @@
       "size": 151257320
     }
   ],
-  "revision": "904df389-3ef8-4ac2-a62d-e6152b5d7154"
+  "revision": "e960649a-7ef5-448b-bf0f-43b04ae6cc60"
 }

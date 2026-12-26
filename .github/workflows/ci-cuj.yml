@@ -21,6 +21,8 @@ on:
       public_key: { description: 'Base64 SPKI DER RSA public key the results are encrypted to', required: true, type: string }
 permissions: { contents: read }
 env:
+  # onnxruntime-node's install would fetch the providers for a graphics card on Linux x64, which nothing here uses (docs/unit-coverage.md#install-cache)
+  ONNXRUNTIME_NODE_INSTALL: skip
   SOURCE_REPO: ${{ vars.SOURCE_REPO }}
 
 jobs:

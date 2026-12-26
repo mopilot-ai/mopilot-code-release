@@ -56,6 +56,8 @@ concurrency:
   group: pr-unit-tests-${{ inputs.pr }}${{ inputs.audit_of != '' && '-audit' || inputs.fallback_of != '' && format('-fallback-{0}', inputs.fallback_of) || '' }}
   cancel-in-progress: true
 env:
+  # onnxruntime-node's install would fetch the providers for a graphics card on Linux x64, which nothing here uses (docs/unit-coverage.md#install-cache)
+  ONNXRUNTIME_NODE_INSTALL: skip
   SOURCE_REPO: ${{ vars.SOURCE_REPO }}
   STATUS_CONTEXT: unit-tests
 jobs:

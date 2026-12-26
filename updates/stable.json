@@ -2,6 +2,39 @@
   "schema": 1,
   "releases": [
     {
+      "version": "0.4.176",
+      "platform": "darwin",
+      "arch": "arm64",
+      "rolloutPct": 10,
+      "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.176/MoPilot-0.4.176-arm64.zip",
+      "notes": "- Give an agent an API key or password without it appearing in the chat: paste it, add it from the message box, or let the agent ask for it.\n- Saved secrets are listed in Settings, where you can delete them.\n- Move a chat to another project: Open in › Move to project in its menu, or the command palette. The agent keeps the conversation.\n- Other fixes and improvements.",
+      "pub_date": "2026-12-26T14:03:52.500Z",
+      "sha256": "506c3eb1e3d762335f3e33b4e563cc0a5281be3d74905d0fa73d5d5e889d5e22",
+      "size": 254288011
+    },
+    {
+      "version": "0.4.176",
+      "platform": "darwin",
+      "arch": "x64",
+      "rolloutPct": 10,
+      "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.176/MoPilot-0.4.176-x64.zip",
+      "notes": "- Give an agent an API key or password without it appearing in the chat: paste it, add it from the message box, or let the agent ask for it.\n- Saved secrets are listed in Settings, where you can delete them.\n- Move a chat to another project: Open in › Move to project in its menu, or the command palette. The agent keeps the conversation.\n- Other fixes and improvements.",
+      "pub_date": "2026-12-26T14:03:52.500Z",
+      "sha256": "b14f85ca11c9047ee49a84130c15a74e0efac55d90feef993a8074ea2326f093",
+      "size": 250501269
+    },
+    {
+      "version": "0.4.176",
+      "platform": "win32",
+      "arch": "x64",
+      "rolloutPct": 10,
+      "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.176/MoPilot-Setup-0.4.176-x64.exe",
+      "notes": "- Give an agent an API key or password without it appearing in the chat: paste it, add it from the message box, or let the agent ask for it.\n- Saved secrets are listed in Settings, where you can delete them.\n- Move a chat to another project: Open in › Move to project in its menu, or the command palette. The agent keeps the conversation.\n- Other fixes and improvements.",
+      "pub_date": "2026-12-26T14:03:52.500Z",
+      "sha256": "1640e8e01b529d30f17e335dfddb6955a1e9418c1c232d839e5a67c73d3dbf66",
+      "size": 276122160
+    },
+    {
       "version": "0.4.173",
       "platform": "darwin",
       "arch": "arm64",
@@ -3020,6 +3053,28 @@
   ],
   "linuxReleases": [
     {
+      "version": "0.4.176",
+      "platform": "linux",
+      "arch": "arm64",
+      "rolloutPct": 10,
+      "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.176/MoPilot-0.4.176-arm64.deb",
+      "notes": "- Give an agent an API key or password without it appearing in the chat: paste it, add it from the message box, or let the agent ask for it.\n- Saved secrets are listed in Settings, where you can delete them.\n- Move a chat to another project: Open in › Move to project in its menu, or the command palette. The agent keeps the conversation.\n- Other fixes and improvements.",
+      "pub_date": "2026-12-26T14:03:52.500Z",
+      "sha256": "3577a77daf734e8d98b7a3ea51b627cb7fbfc46ef46e6d2a623c2a1b26ea26d9",
+      "size": 211600116
+    },
+    {
+      "version": "0.4.176",
+      "platform": "linux",
+      "arch": "x64",
+      "rolloutPct": 10,
+      "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.176/MoPilot-0.4.176-x64.deb",
+      "notes": "- Give an agent an API key or password without it appearing in the chat: paste it, add it from the message box, or let the agent ask for it.\n- Saved secrets are listed in Settings, where you can delete them.\n- Move a chat to another project: Open in › Move to project in its menu, or the command palette. The agent keeps the conversation.\n- Other fixes and improvements.",
+      "pub_date": "2026-12-26T14:03:52.500Z",
+      "sha256": "c3e49979c14d66753cc2cb1db0bfaecfd098cf36b512343e5c7471557342736f",
+      "size": 345750432
+    },
+    {
       "version": "0.4.173",
       "platform": "linux",
       "arch": "arm64",
@@ -3944,5 +3999,5 @@
       "size": 151257320
     }
   ],
-  "revision": "e960649a-7ef5-448b-bf0f-43b04ae6cc60"
+  "revision": "d6b2f884-d023-42e2-adb5-bf14979c1e89"
 }

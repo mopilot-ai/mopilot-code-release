@@ -5,7 +5,7 @@
       "version": "0.4.169",
       "platform": "darwin",
       "arch": "arm64",
-      "rolloutPct": 50,
+      "rolloutPct": 100,
       "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.169/MoPilot-0.4.169-arm64.zip",
       "notes": "- If Chrome warns that MoPilot's extension isn't trusted, MoPilot now says which button goes on.\n- Mark up a picture or a paused video frame with numbered notes and add it to your message.\n- Give a project its own emoji or color, and drop files straight onto a chat in the sidebar.\n- Have a finished reply read aloud, and set the line height and width of chats.\n- Dictation learns your words and names, can stop by itself when you go quiet, and can tidy what you said.\n- Chats can open again where you left off reading.\n- Drag a terminal pane beside another one, into another tab, or into a tab of its own, without stopping what runs in it.\n- Pin tabs in the side pane, and drag them into the order you want.\n- Other fixes and improvements.",
       "pub_date": "2026-12-25T17:10:21.194Z",
@@ -16,7 +16,7 @@
       "version": "0.4.169",
       "platform": "darwin",
       "arch": "x64",
-      "rolloutPct": 50,
+      "rolloutPct": 100,
       "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.169/MoPilot-0.4.169-x64.zip",
       "notes": "- If Chrome warns that MoPilot's extension isn't trusted, MoPilot now says which button goes on.\n- Mark up a picture or a paused video frame with numbered notes and add it to your message.\n- Give a project its own emoji or color, and drop files straight onto a chat in the sidebar.\n- Have a finished reply read aloud, and set the line height and width of chats.\n- Dictation learns your words and names, can stop by itself when you go quiet, and can tidy what you said.\n- Chats can open again where you left off reading.\n- Drag a terminal pane beside another one, into another tab, or into a tab of its own, without stopping what runs in it.\n- Pin tabs in the side pane, and drag them into the order you want.\n- Other fixes and improvements.",
       "pub_date": "2026-12-25T17:10:21.194Z",
@@ -27,7 +27,7 @@
       "version": "0.4.169",
       "platform": "win32",
       "arch": "x64",
-      "rolloutPct": 50,
+      "rolloutPct": 100,
       "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.169/MoPilot-Setup-0.4.169-x64.exe",
       "notes": "- If Chrome warns that MoPilot's extension isn't trusted, MoPilot now says which button goes on.\n- Mark up a picture or a paused video frame with numbered notes and add it to your message.\n- Give a project its own emoji or color, and drop files straight onto a chat in the sidebar.\n- Have a finished reply read aloud, and set the line height and width of chats.\n- Dictation learns your words and names, can stop by itself when you go quiet, and can tidy what you said.\n- Chats can open again where you left off reading.\n- Drag a terminal pane beside another one, into another tab, or into a tab of its own, without stopping what runs in it.\n- Pin tabs in the side pane, and drag them into the order you want.\n- Other fixes and improvements.",
       "pub_date": "2026-12-25T17:10:21.194Z",
@@ -2990,7 +2990,7 @@
       "version": "0.4.169",
       "platform": "linux",
       "arch": "arm64",
-      "rolloutPct": 50,
+      "rolloutPct": 100,
       "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.169/MoPilot-0.4.169-arm64.deb",
       "notes": "- If Chrome warns that MoPilot's extension isn't trusted, MoPilot now says which button goes on.\n- Mark up a picture or a paused video frame with numbered notes and add it to your message.\n- Give a project its own emoji or color, and drop files straight onto a chat in the sidebar.\n- Have a finished reply read aloud, and set the line height and width of chats.\n- Dictation learns your words and names, can stop by itself when you go quiet, and can tidy what you said.\n- Chats can open again where you left off reading.\n- Drag a terminal pane beside another one, into another tab, or into a tab of its own, without stopping what runs in it.\n- Pin tabs in the side pane, and drag them into the order you want.\n- Other fixes and improvements.",
       "pub_date": "2026-12-25T17:10:21.194Z",
@@ -3001,7 +3001,7 @@
       "version": "0.4.169",
       "platform": "linux",
       "arch": "x64",
-      "rolloutPct": 50,
+      "rolloutPct": 100,
       "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.169/MoPilot-0.4.169-x64.deb",
       "notes": "- If Chrome warns that MoPilot's extension isn't trusted, MoPilot now says which button goes on.\n- Mark up a picture or a paused video frame with numbered notes and add it to your message.\n- Give a project its own emoji or color, and drop files straight onto a chat in the sidebar.\n- Have a finished reply read aloud, and set the line height and width of chats.\n- Dictation learns your words and names, can stop by itself when you go quiet, and can tidy what you said.\n- Chats can open again where you left off reading.\n- Drag a terminal pane beside another one, into another tab, or into a tab of its own, without stopping what runs in it.\n- Pin tabs in the side pane, and drag them into the order you want.\n- Other fixes and improvements.",
       "pub_date": "2026-12-25T17:10:21.194Z",
@@ -3889,5 +3889,5 @@
       "size": 151257320
     }
   ],
-  "revision": "782baa93-cc95-4bbb-8a15-b6601ac13ad2"
+  "revision": "80c50208-b136-4d69-b3ca-a28f14b1006a"
 }

@@ -50,6 +50,8 @@ on:
 concurrency: { group: release, cancel-in-progress: false }
 permissions: { contents: read }
 env:
+  # onnxruntime-node's install would fetch the providers for a graphics card on Linux x64, which nothing here uses (docs/unit-coverage.md#install-cache)
+  ONNXRUNTIME_NODE_INSTALL: skip
   RELEASE_VERSION: ${{ inputs.version }}
   RELEASE_CHANNEL: ${{ inputs.channel }}
   RELEASE_SHA: ${{ inputs.sha }}

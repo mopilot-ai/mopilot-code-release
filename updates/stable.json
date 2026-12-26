@@ -2,6 +2,39 @@
   "schema": 1,
   "releases": [
     {
+      "version": "0.4.173",
+      "platform": "darwin",
+      "arch": "arm64",
+      "rolloutPct": 10,
+      "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.173/MoPilot-0.4.173-arm64.zip",
+      "notes": "- On Linux, the built-in browser asks sites for your language the way Chrome does.\n- An idle MoPilot no longer uses the processor every minute when many chats have a pull request.\n- Hide private details covers emails, keys, phone numbers and names on screen while you share it.\n- MoPilot updates wait for Wi-Fi and power, and agents can update by themselves when none of their chats runs.\n- Suggested next messages work for every agent if you want them, and Tab takes one.\n- Other fixes and improvements.",
+      "pub_date": "2026-12-26T03:30:13.625Z",
+      "sha256": "9c3d486ddee3a7e593d21887778e1840f3c4b521145053102faa6b7ae2db1022",
+      "size": 254234658
+    },
+    {
+      "version": "0.4.173",
+      "platform": "darwin",
+      "arch": "x64",
+      "rolloutPct": 10,
+      "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.173/MoPilot-0.4.173-x64.zip",
+      "notes": "- On Linux, the built-in browser asks sites for your language the way Chrome does.\n- An idle MoPilot no longer uses the processor every minute when many chats have a pull request.\n- Hide private details covers emails, keys, phone numbers and names on screen while you share it.\n- MoPilot updates wait for Wi-Fi and power, and agents can update by themselves when none of their chats runs.\n- Suggested next messages work for every agent if you want them, and Tab takes one.\n- Other fixes and improvements.",
+      "pub_date": "2026-12-26T03:30:13.625Z",
+      "sha256": "ee3cc0d8ef8722a6488677e6c66779ab0c2a7dddeeeaf23fc6334c2f4d0ac21a",
+      "size": 250448070
+    },
+    {
+      "version": "0.4.173",
+      "platform": "win32",
+      "arch": "x64",
+      "rolloutPct": 10,
+      "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.173/MoPilot-Setup-0.4.173-x64.exe",
+      "notes": "- On Linux, the built-in browser asks sites for your language the way Chrome does.\n- An idle MoPilot no longer uses the processor every minute when many chats have a pull request.\n- Hide private details covers emails, keys, phone numbers and names on screen while you share it.\n- MoPilot updates wait for Wi-Fi and power, and agents can update by themselves when none of their chats runs.\n- Suggested next messages work for every agent if you want them, and Tab takes one.\n- Other fixes and improvements.",
+      "pub_date": "2026-12-26T03:30:13.625Z",
+      "sha256": "d50e5bc710c704e40540a09c96f02f7bf1a8d3cf1f0f13d17d760ef6e0c1d6f8",
+      "size": 276090144
+    },
+    {
       "version": "0.4.169",
       "platform": "darwin",
       "arch": "arm64",
@@ -2987,6 +3020,28 @@
   ],
   "linuxReleases": [
     {
+      "version": "0.4.173",
+      "platform": "linux",
+      "arch": "arm64",
+      "rolloutPct": 10,
+      "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.173/MoPilot-0.4.173-arm64.deb",
+      "notes": "- On Linux, the built-in browser asks sites for your language the way Chrome does.\n- An idle MoPilot no longer uses the processor every minute when many chats have a pull request.\n- Hide private details covers emails, keys, phone numbers and names on screen while you share it.\n- MoPilot updates wait for Wi-Fi and power, and agents can update by themselves when none of their chats runs.\n- Suggested next messages work for every agent if you want them, and Tab takes one.\n- Other fixes and improvements.",
+      "pub_date": "2026-12-26T03:30:13.625Z",
+      "sha256": "a6a6a7989309d5275da71adbfa4114ed3db48229e7a869858a7d07642a7eb33d",
+      "size": 211557076
+    },
+    {
+      "version": "0.4.173",
+      "platform": "linux",
+      "arch": "x64",
+      "rolloutPct": 10,
+      "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.173/MoPilot-0.4.173-x64.deb",
+      "notes": "- On Linux, the built-in browser asks sites for your language the way Chrome does.\n- An idle MoPilot no longer uses the processor every minute when many chats have a pull request.\n- Hide private details covers emails, keys, phone numbers and names on screen while you share it.\n- MoPilot updates wait for Wi-Fi and power, and agents can update by themselves when none of their chats runs.\n- Suggested next messages work for every agent if you want them, and Tab takes one.\n- Other fixes and improvements.",
+      "pub_date": "2026-12-26T03:30:13.625Z",
+      "sha256": "52e41f02bea3bd27ec741df1d4af5fe55e6380a278c0024574c8d17580b940f7",
+      "size": 345707724
+    },
+    {
       "version": "0.4.169",
       "platform": "linux",
       "arch": "arm64",
@@ -3889,5 +3944,5 @@
       "size": 151257320
     }
   ],
-  "revision": "80c50208-b136-4d69-b3ca-a28f14b1006a"
+  "revision": "e084a5dc-8ea9-48e9-a8c9-5c52e78d5475"
 }

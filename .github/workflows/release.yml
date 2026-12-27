@@ -320,7 +320,8 @@ jobs:
         needs.core-host.outputs.darwin-arm64 == 'success' &&
         needs.core-host.outputs.darwin-x64 == 'success'
       }}
-    runs-on: macos-15
+    # each package on its own processor, so the x64 one waits for no arm64 machine: those are the ones that run out
+    runs-on: ${{ matrix.arch == 'x64' && 'macos-15-intel' || 'macos-15' }}
     outputs:
       arm64: ${{ matrix.arch == 'arm64' && job.status || '' }}
       x64: ${{ matrix.arch == 'x64' && job.status || '' }}
@@ -434,8 +435,7 @@ jobs:
           codesign --verify -R="$REQ" "$APP"
           find "$UNPACKED" -type f -print0 | xargs -0 -n1 sh -c 'codesign --verify --strict -vv "$0" && codesign -dv "$0" 2>&1 | grep -q "flags=.*runtime" || { echo "not signed with hardened runtime: $0"; exit 255; }'
       # Start the packaged app once (scripts/smoke-launch.mjs): the tests run the source tree, so only this sees what
-      # the shipped app lacks, such as a package the prune dropped. The x64 app is started on an Intel Mac instead
-      # (mac-x64-verify): under Rosetta on these arm64 runners it never finished starting (0.3.33).
+      # the shipped app lacks, such as a package the prune dropped. The x64 app is started from its zip in mac-x64-verify.
       - if: matrix.arch == 'arm64'
         run: node scripts/smoke-launch.mjs "out/MoPilot-darwin-arm64/MoPilot.app"
       # zip and DMG; the DMG is signed, notarized, stapled and assessed. Uploading waits for the tests (mac-release).
@@ -457,7 +457,8 @@ jobs:
     if: needs.mac.outputs.x64 == 'success'
     runs-on: macos-15-intel
     concurrency:
-      group: mopilot-hosted-mac-1
+      # the arm64 app's permit, free again by now: on the other one a Mac version would wait for the Windows installer
+      group: mopilot-hosted-mac-0
       cancel-in-progress: false
       queue: max
     timeout-minutes: 90
@@ -616,9 +617,10 @@ jobs:
   windows:
     needs: [plan, core-win, core-host]
     if: *host-cores-complete
-    runs-on: macos-15
+    runs-on: macos-15-intel
     concurrency:
-      group: mopilot-hosted-mac-0
+      # after the x64 app, on the permit of the Intel builds: the other one is held by the arm64 app while it waits for a machine
+      group: mopilot-hosted-mac-1
       cancel-in-progress: false
       queue: max
     timeout-minutes: 90

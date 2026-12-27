@@ -109,6 +109,8 @@ jobs:
     timeout-minutes: 30
     strategy:
       fail-fast: false
+      # no merge waits for this result, and the account runs 20 jobs at once: six of these held back pull requests' checks
+      max-parallel: 3
       matrix:
         shard: [1, 2, 3, 4, 5, 6]
     env: *check-env

@@ -643,7 +643,7 @@ jobs:
         with: { distribution: temurin, java-version: 21 }
       - name: Install jsign
         run: |
-          curl -fsSL -o "$RUNNER_TEMP/jsign.jar" https://github.com/ebourg/jsign/releases/download/7.5/jsign-7.5.jar
+          curl -fsSL --retry 5 --retry-all-errors -o "$RUNNER_TEMP/jsign.jar" https://github.com/ebourg/jsign/releases/download/7.5/jsign-7.5.jar
           echo "602a51c3545a6dc4fb99bd2ea7152b26d1345916d0c93ddfbd5936cb735af91c  $RUNNER_TEMP/jsign.jar" | shasum -a 256 -c -
           mkdir -p "$RUNNER_TEMP/bin"
           printf '#!/bin/sh\nexec java -jar "%s" "$@"\n' "$RUNNER_TEMP/jsign.jar" > "$RUNNER_TEMP/bin/jsign"

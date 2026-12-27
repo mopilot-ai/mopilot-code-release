@@ -539,7 +539,7 @@ jobs:
     timeout-minutes: 30
     concurrency:
       # the two Mac cores on two permits, as the mac job's builds: on one they queued behind each other and every other release Mac job
-      group: ${{ matrix.build == 'darwin-x64' && 'mopilot-hosted-mac-1' || matrix.runner == 'macos-15' && 'mopilot-hosted-mac-0' || format('core-host-{0}-{1}', github.run_id, matrix.build) }}
+      group: ${{ matrix.build == 'darwin-x64' && 'mopilot-hosted-mac-1' || matrix.build == 'darwin-arm64' && 'mopilot-hosted-mac-0' || format('core-host-{0}-{1}', github.run_id, matrix.build) }}
       cancel-in-progress: false
       queue: max
     strategy:
@@ -549,8 +549,8 @@ jobs:
           - { build: linux-x64-musl, runner: ubuntu-latest }
           - { build: linux-arm64-gnu, runner: ubuntu-24.04-arm }
           - { build: linux-arm64-musl, runner: ubuntu-24.04-arm }
-          - { build: darwin-arm64, runner: macos-15 }
-          # on its own processor: the build needs no arm64 machine, and those are the ones a release waits for
+          # both on Intel machines: a build needs none of its own kind, every package waits for these, and an arm64 machine may not come
+          - { build: darwin-arm64, runner: macos-15-intel }
           - { build: darwin-x64, runner: macos-15-intel }
     steps:
       - uses: actions/checkout@v4

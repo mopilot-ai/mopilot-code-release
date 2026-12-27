@@ -2,16 +2,17 @@ name: Main OSS unit tests
 # Runs in the public release repository (mopilot-ai/mopilot-code-release), like main-unit-tests.yml beside it;
 # scripts/sync-release-repo.sh copies this file there as .github/workflows/main-oss-unit-tests.yml.
 # Tests main's open-source tree as the public repository's own unit-tests check will: the export of the commit
-# (scripts/export-oss.mjs) on macOS, with that check's static checks and the whole unit suite (PUBLIC_STEPS in
-# scripts/oss-projected.mjs, held to oss/public/.github/workflows/unit-tests.yml by tests/ossProjected.test.ts).
-# The private checks run most tests on Linux and only the Mac-only ones on macOS, against the private files; the public
-# check runs every test on macOS against the export. The result is the commit status `oss-unit-tests`, and
+# (scripts/export-oss.mjs), and in it that check's jobs `static`, `suite` (the whole unit suite, split over Linux
+# machines) and `mac` (the tests that need a real Mac), which are PUBLIC_CHECKS in scripts/oss-projected.mjs, held to
+# oss/public/.github/workflows/unit-tests.yml by tests/ossProjected.test.ts. main-unit-tests.yml splits the suite the
+# same way, but against the private files. The result is the commit status `oss-unit-tests`, and
 # `node scripts/oss-sync.mjs export` refuses a commit without a passing one (docs/unit-coverage.md#the-open-source-tree).
 # It is not part of main-validation's pair: a failure here blocks the next export, not merges.
 # Started by every main-validation cycle (job oss there), on a schedule, or by hand for one commit:
 #   gh workflow run main-oss-unit-tests.yml -R mopilot-ai/mopilot-code-release -f sha=<sha>
+# (a commit from before #6696 lacks the command these jobs run and fails here: take a newer one)
 # One run at a time; GitHub keeps only the newest waiting run, so a busy main tests its newest commit next. A commit whose
-# export has the tree of one that already passed reuses that result without a macOS runner.
+# export has the tree of one that already passed reuses that result without a test machine.
 #
 # Secret SOURCE_TOKEN: the token pr-unit-tests.yml uses (Contents read, Commit statuses read and write).
 run-name: ${{ inputs.sha && format('Open-source unit tests for main at {0}', inputs.sha) || 'Open-source unit tests for main' }}
@@ -67,33 +68,65 @@ jobs:
         env: { GH_TOKEN: '${{ secrets.SOURCE_TOKEN }}', STATUS_GH_TOKEN: '${{ steps.ci-app.outputs.token }}', SHA: '${{ steps.pick.outputs.sha }}' }
         run: node scripts/oss-projected.mjs mark
 
-  # the public check's runner, deadline and memory (oss/public/.github/workflows/unit-tests.yml), on the advisory permit
-  # of the shared macOS budget (scripts/ci-mac-lanes.mjs), so required pull request checks never wait for it
-  test:
+  # One job of the public check each, by its name there: the same machine, memory and split. Each machine exports the
+  # commit for itself, and one whose export is not the tree job pick named fails.
+  static:
     needs: pick
     if: needs.pick.outputs.sha != ''
-    runs-on: macos-15
-    concurrency: { group: mopilot-hosted-mac-4, cancel-in-progress: false, queue: max }
-    timeout-minutes: 120
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
     outputs:
       # the tree this job exported, which job report requires to be the one job pick named
       tree: ${{ steps.prepare.outputs.tree }}
-    env:
+    env: &check-env
       NODE_OPTIONS: --max-old-space-size=4096
-    steps:
+      # onnxruntime-node's install would fetch the providers for a graphics card on Linux x64, which nothing here uses (docs/unit-coverage.md#install-cache)
+      ONNXRUNTIME_NODE_INSTALL: skip
+    steps: &check
       - uses: actions/checkout@v4
         with: { repository: '${{ vars.SOURCE_REPO }}', ref: '${{ needs.pick.outputs.sha }}', token: '${{ secrets.SOURCE_TOKEN }}', persist-credentials: false }
       - uses: actions/setup-node@v4
         with: { node-version: 24, cache: npm, cache-dependency-path: '**/package-lock.json' }
+      # Electron's download, kept between runs
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/Library/Caches/electron
+            ~/.cache/electron
+          key: electron-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
       - run: node scripts/ci-install.mjs --root=miss --web=skip --mobile=skip --ignore-scripts
       - id: prepare
-        run: node scripts/oss-projected.mjs prepare "$RUNNER_TEMP/oss"
+        run: node scripts/oss-projected.mjs prepare "$RUNNER_TEMP/oss" --tree=${{ needs.pick.outputs.tree }}
       # the open-source tree installs its own packages, as the public check does
-      - name: Run the public unit-tests checks in the open-source tree
-        run: node scripts/oss-projected.mjs suite "$RUNNER_TEMP/oss"
+      - name: Run the public check's job in the open-source tree
+        env: { UNIT_TEST_SHARD: "${{ matrix.shard && format('{0}/{1}', matrix.shard, strategy.job-total) || '' }}" }
+        run: node scripts/oss-projected.mjs check "$RUNNER_TEMP/oss" ${{ github.job }}
+
+  suite:
+    needs: pick
+    if: needs.pick.outputs.sha != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4, 5, 6]
+    env: *check-env
+    steps: *check
+
+  # on the advisory permit of the shared macOS budget (scripts/ci-mac-lanes.mjs), so required pull request checks never
+  # wait for it
+  mac:
+    needs: pick
+    if: needs.pick.outputs.sha != ''
+    runs-on: macos-15-intel
+    concurrency: { group: mopilot-hosted-mac-4, cancel-in-progress: false, queue: max }
+    timeout-minutes: 30
+    env: *check-env
+    steps: *check
 
   report:
-    needs: [pick, test]
+    needs: [pick, static, suite, mac]
     if: ${{ !cancelled() && needs.pick.outputs.sha != '' }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -110,5 +143,12 @@ jobs:
         continue-on-error: true
         uses: actions/create-github-app-token@v2
         with: { app-id: '${{ vars.CI_APP_ID }}', private-key: '${{ secrets.CI_APP_PRIVATE_KEY }}', owner: '${{ github.repository_owner }}', permission-statuses: write }
-      - env: { GH_TOKEN: '${{ secrets.SOURCE_TOKEN }}', STATUS_GH_TOKEN: '${{ steps.ci-app.outputs.token }}', SHA: '${{ needs.pick.outputs.sha }}', TREE: '${{ needs.pick.outputs.tree }}', TESTED: '${{ needs.test.outputs.tree }}', RESULT: '${{ needs.test.result }}' }
+      - env:
+          GH_TOKEN: ${{ secrets.SOURCE_TOKEN }}
+          STATUS_GH_TOKEN: ${{ steps.ci-app.outputs.token }}
+          SHA: ${{ needs.pick.outputs.sha }}
+          TREE: ${{ needs.pick.outputs.tree }}
+          TESTED: ${{ needs.static.outputs.tree }}
+          # a job that was skipped, cancelled or never started is no pass
+          RESULT: ${{ needs.static.result == 'success' && needs.suite.result == 'success' && needs.mac.result == 'success' && 'success' || 'failure' }}
         run: node scripts/oss-projected.mjs report

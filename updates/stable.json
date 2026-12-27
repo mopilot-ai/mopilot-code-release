@@ -2,6 +2,39 @@
   "schema": 1,
   "releases": [
     {
+      "version": "0.4.178",
+      "platform": "darwin",
+      "arch": "arm64",
+      "rolloutPct": 10,
+      "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.178/MoPilot-0.4.178-arm64.zip",
+      "notes": "- An agent can use your Chrome again after you closed the windows of the profile with MoPilot's extension, also while you use another profile.\n- In a long chat, going to a message or back to where you left off no longer ends somewhere else when there is a long prompt above it.\n- The Linux download for x64 is about 130 MB smaller.\n- The × on \"Setup script skipped\" closes the card for good.\n- The Claude Code chat list and chat search only read what changed, also after a restart.\n- Windows are usable sooner after a launch, and chats that changed agents often load far less.\n- A closed side pane, finished pull requests and quiet chats no longer cost anything in the background.\n- Quitting with a running goal hides the window as soon as you confirm.\n- Other fixes and improvements.",
+      "pub_date": "2026-12-27T00:48:06.608Z",
+      "sha256": "b75697653b8e86832f6c231beae93097cfc132bcdc24aeff96bf967de623dddf",
+      "size": 254376390
+    },
+    {
+      "version": "0.4.178",
+      "platform": "darwin",
+      "arch": "x64",
+      "rolloutPct": 10,
+      "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.178/MoPilot-0.4.178-x64.zip",
+      "notes": "- An agent can use your Chrome again after you closed the windows of the profile with MoPilot's extension, also while you use another profile.\n- In a long chat, going to a message or back to where you left off no longer ends somewhere else when there is a long prompt above it.\n- The Linux download for x64 is about 130 MB smaller.\n- The × on \"Setup script skipped\" closes the card for good.\n- The Claude Code chat list and chat search only read what changed, also after a restart.\n- Windows are usable sooner after a launch, and chats that changed agents often load far less.\n- A closed side pane, finished pull requests and quiet chats no longer cost anything in the background.\n- Quitting with a running goal hides the window as soon as you confirm.\n- Other fixes and improvements.",
+      "pub_date": "2026-12-27T00:48:06.608Z",
+      "sha256": "853bfbb7415cc99fdd56f242cc000aaa7ff3d7c45c881f7f076086441bc3c9bd",
+      "size": 250589112
+    },
+    {
+      "version": "0.4.178",
+      "platform": "win32",
+      "arch": "x64",
+      "rolloutPct": 10,
+      "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.178/MoPilot-Setup-0.4.178-x64.exe",
+      "notes": "- An agent can use your Chrome again after you closed the windows of the profile with MoPilot's extension, also while you use another profile.\n- In a long chat, going to a message or back to where you left off no longer ends somewhere else when there is a long prompt above it.\n- The Linux download for x64 is about 130 MB smaller.\n- The × on \"Setup script skipped\" closes the card for good.\n- The Claude Code chat list and chat search only read what changed, also after a restart.\n- Windows are usable sooner after a launch, and chats that changed agents often load far less.\n- A closed side pane, finished pull requests and quiet chats no longer cost anything in the background.\n- Quitting with a running goal hides the window as soon as you confirm.\n- Other fixes and improvements.",
+      "pub_date": "2026-12-27T00:48:06.608Z",
+      "sha256": "54f33daec29e6fe44ce67e27adf2632ac62ab658f13e35916938ed1a2cbee408",
+      "size": 276186912
+    },
+    {
       "version": "0.4.176",
       "platform": "darwin",
       "arch": "arm64",
@@ -3053,6 +3086,28 @@
   ],
   "linuxReleases": [
     {
+      "version": "0.4.178",
+      "platform": "linux",
+      "arch": "arm64",
+      "rolloutPct": 10,
+      "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.178/MoPilot-0.4.178-arm64.deb",
+      "notes": "- An agent can use your Chrome again after you closed the windows of the profile with MoPilot's extension, also while you use another profile.\n- In a long chat, going to a message or back to where you left off no longer ends somewhere else when there is a long prompt above it.\n- The Linux download for x64 is about 130 MB smaller.\n- The × on \"Setup script skipped\" closes the card for good.\n- The Claude Code chat list and chat search only read what changed, also after a restart.\n- Windows are usable sooner after a launch, and chats that changed agents often load far less.\n- A closed side pane, finished pull requests and quiet chats no longer cost anything in the background.\n- Quitting with a running goal hides the window as soon as you confirm.\n- Other fixes and improvements.",
+      "pub_date": "2026-12-27T00:48:06.608Z",
+      "sha256": "20c06cc69aa5d8d8bd4d6b5dc06826a076adb9611f816b37814894bd1862d37e",
+      "size": 211678788
+    },
+    {
+      "version": "0.4.178",
+      "platform": "linux",
+      "arch": "x64",
+      "rolloutPct": 10,
+      "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.178/MoPilot-0.4.178-x64.deb",
+      "notes": "- An agent can use your Chrome again after you closed the windows of the profile with MoPilot's extension, also while you use another profile.\n- In a long chat, going to a message or back to where you left off no longer ends somewhere else when there is a long prompt above it.\n- The Linux download for x64 is about 130 MB smaller.\n- The × on \"Setup script skipped\" closes the card for good.\n- The Claude Code chat list and chat search only read what changed, also after a restart.\n- Windows are usable sooner after a launch, and chats that changed agents often load far less.\n- A closed side pane, finished pull requests and quiet chats no longer cost anything in the background.\n- Quitting with a running goal hides the window as soon as you confirm.\n- Other fixes and improvements.",
+      "pub_date": "2026-12-27T00:48:06.608Z",
+      "sha256": "97a3b8c7afd09826b8bde81935d4cfa0389e4e8c1ac3f03f2e3de86285b0989f",
+      "size": 222799680
+    },
+    {
       "version": "0.4.176",
       "platform": "linux",
       "arch": "arm64",
@@ -3999,5 +4054,5 @@
       "size": 151257320
     }
   ],
-  "revision": "87ed1c1d-cbd3-431f-bd51-0f18b73d2928"
+  "revision": "d2f460e2-7de9-4eb7-bdb9-41445136a1a0"
 }

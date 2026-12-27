@@ -431,7 +431,7 @@ jobs:
 
   # only the related tests that need a real Mac; the rest ran on Linux
   # where job mac runs: its author's sealed local runner or GitHub's (scripts/local-lane.mjs, docs/local-runner.md), decided
-  # from main's code on a GitHub-hosted runner. If it fails or is skipped, job mac runs on macos-15.
+  # from main's code on a GitHub-hosted runner. If it fails or is skipped, job mac runs on macos-15-intel.
   route-mac:
     needs: plan
     if: needs.plan.outputs.mac == 'true'
@@ -470,7 +470,7 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
           RUNNERS_TOKEN: ${{ steps.runners-app.outputs.token }}
         run: node scripts/local-lane.mjs route
-      # macos-15 (arm64), or macos-15-intel when the previous attempt's mac job never got a runner; a routed local runner keeps priority
+      # macos-15-intel, or macos-15 (arm64) when no Intel machine came for the previous attempt's mac job; a routed local runner keeps priority
       - id: pool
         env:
           GH_TOKEN: ${{ github.token }}
@@ -508,7 +508,7 @@ jobs:
   mac:
     needs: [plan, route-mac]
     if: ${{ !cancelled() && needs.plan.outputs.mac == 'true' }}
-    runs-on: ${{ needs.route-mac.outputs.runner != '' && fromJSON(needs.route-mac.outputs.runs_on) || needs.route-mac.outputs.hosted_pool || 'macos-15' }}
+    runs-on: ${{ needs.route-mac.outputs.runner != '' && fromJSON(needs.route-mac.outputs.runs_on) || needs.route-mac.outputs.hosted_pool || 'macos-15-intel' }}
     concurrency:
       # required lane = run-id parity (lanes() in scripts/ci-mac-lanes.mjs): an odd last decimal digit is an odd id, exact for any length
       group: ${{ contains(needs.route-mac.outputs.runs_on, 'self-hosted') && format('ci-local-{0}', github.run_id) || (endsWith(format('{0}', github.run_id), '1') || endsWith(format('{0}', github.run_id), '3') || endsWith(format('{0}', github.run_id), '5') || endsWith(format('{0}', github.run_id), '7') || endsWith(format('{0}', github.run_id), '9')) && 'mopilot-hosted-mac-1' || 'mopilot-hosted-mac-0' }}

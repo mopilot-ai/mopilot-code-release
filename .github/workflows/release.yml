@@ -549,7 +549,8 @@ jobs:
           - { build: linux-arm64-gnu, runner: ubuntu-24.04-arm }
           - { build: linux-arm64-musl, runner: ubuntu-24.04-arm }
           - { build: darwin-arm64, runner: macos-15 }
-          - { build: darwin-x64, runner: macos-15 }
+          # on its own processor: the build needs no arm64 machine, and those are the ones a release waits for
+          - { build: darwin-x64, runner: macos-15-intel }
     steps:
       - uses: actions/checkout@v4
         with: { repository: '${{ vars.SOURCE_REPO || github.repository }}', ref: '${{ inputs.sha }}', token: '${{ secrets.SOURCE_TOKEN || github.token }}' }

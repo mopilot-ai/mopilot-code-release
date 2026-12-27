@@ -5,7 +5,7 @@
       "version": "0.4.183",
       "platform": "darwin",
       "arch": "arm64",
-      "rolloutPct": 50,
+      "rolloutPct": 100,
       "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.183/MoPilot-0.4.183-arm64.zip",
       "notes": "- On Windows and Linux, menus name Explorer or the file manager instead of Finder.\n- After computer use, the side pane comes back at its full width on a busy Mac too.\n- A side pane narrowed by a small window or an open sidebar gets its width back once there is room.\n- Clone a repository from its address and start working in it, without leaving the app.\n- Press Shift-Command-T to bring back the tab you closed last.\n- Right-click a file to copy the file itself and paste it into Finder, a mail or a chat.\n- Right-click a file or folder in the file tree for its menu.\n- An artifact opens again after you closed its tab.\n- Other fixes and improvements.",
       "pub_date": "2026-12-27T11:08:21.024Z",
@@ -16,7 +16,7 @@
       "version": "0.4.183",
       "platform": "darwin",
       "arch": "x64",
-      "rolloutPct": 50,
+      "rolloutPct": 100,
       "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.183/MoPilot-0.4.183-x64.zip",
       "notes": "- On Windows and Linux, menus name Explorer or the file manager instead of Finder.\n- After computer use, the side pane comes back at its full width on a busy Mac too.\n- A side pane narrowed by a small window or an open sidebar gets its width back once there is room.\n- Clone a repository from its address and start working in it, without leaving the app.\n- Press Shift-Command-T to bring back the tab you closed last.\n- Right-click a file to copy the file itself and paste it into Finder, a mail or a chat.\n- Right-click a file or folder in the file tree for its menu.\n- An artifact opens again after you closed its tab.\n- Other fixes and improvements.",
       "pub_date": "2026-12-27T11:08:21.024Z",
@@ -27,7 +27,7 @@
       "version": "0.4.183",
       "platform": "win32",
       "arch": "x64",
-      "rolloutPct": 50,
+      "rolloutPct": 100,
       "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.183/MoPilot-Setup-0.4.183-x64.exe",
       "notes": "- On Windows and Linux, menus name Explorer or the file manager instead of Finder.\n- After computer use, the side pane comes back at its full width on a busy Mac too.\n- A side pane narrowed by a small window or an open sidebar gets its width back once there is room.\n- Clone a repository from its address and start working in it, without leaving the app.\n- Press Shift-Command-T to bring back the tab you closed last.\n- Right-click a file to copy the file itself and paste it into Finder, a mail or a chat.\n- Right-click a file or folder in the file tree for its menu.\n- An artifact opens again after you closed its tab.\n- Other fixes and improvements.",
       "pub_date": "2026-12-27T11:08:21.024Z",
@@ -3122,7 +3122,7 @@
       "version": "0.4.183",
       "platform": "linux",
       "arch": "arm64",
-      "rolloutPct": 50,
+      "rolloutPct": 100,
       "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.183/MoPilot-0.4.183-arm64.deb",
       "notes": "- On Windows and Linux, menus name Explorer or the file manager instead of Finder.\n- After computer use, the side pane comes back at its full width on a busy Mac too.\n- A side pane narrowed by a small window or an open sidebar gets its width back once there is room.\n- Clone a repository from its address and start working in it, without leaving the app.\n- Press Shift-Command-T to bring back the tab you closed last.\n- Right-click a file to copy the file itself and paste it into Finder, a mail or a chat.\n- Right-click a file or folder in the file tree for its menu.\n- An artifact opens again after you closed its tab.\n- Other fixes and improvements.",
       "pub_date": "2026-12-27T11:08:21.024Z",
@@ -3133,7 +3133,7 @@
       "version": "0.4.183",
       "platform": "linux",
       "arch": "x64",
-      "rolloutPct": 50,
+      "rolloutPct": 100,
       "url": "https://github.com/mopilot-ai/mopilot-code-release/releases/download/v0.4.183/MoPilot-0.4.183-x64.deb",
       "notes": "- On Windows and Linux, menus name Explorer or the file manager instead of Finder.\n- After computer use, the side pane comes back at its full width on a busy Mac too.\n- A side pane narrowed by a small window or an open sidebar gets its width back once there is room.\n- Clone a repository from its address and start working in it, without leaving the app.\n- Press Shift-Command-T to bring back the tab you closed last.\n- Right-click a file to copy the file itself and paste it into Finder, a mail or a chat.\n- Right-click a file or folder in the file tree for its menu.\n- An artifact opens again after you closed its tab.\n- Other fixes and improvements.",
       "pub_date": "2026-12-27T11:08:21.024Z",
@@ -4109,5 +4109,5 @@
       "size": 151257320
     }
   ],
-  "revision": "3d8daf46-3358-4c4f-9586-f5aaf75c7bcc"
+  "revision": "7fc994d1-df23-44f7-a15e-542ecac6e879"
 }

@@ -425,7 +425,8 @@ jobs:
           AUTH_COMMAND="$APP/Contents/Helpers/auth-command"
           TEAM=$(codesign -dv "$APP" 2>&1 | sed -n 's/^TeamIdentifier=//p')
           DISCLAIM="$APP/Contents/Helpers/disclaim"
-          for CODE in "$HELPER" "$SAGE_MCP" "$AUTH_COMMAND" "$DISCLAIM"; do
+          SIM_VIEW="$APP/Contents/Helpers/sim-view"
+          for CODE in "$HELPER" "$SAGE_MCP" "$AUTH_COMMAND" "$DISCLAIM" "$SIM_VIEW"; do
             codesign --verify --strict -vv "$CODE"
             codesign -dv "$CODE" 2>&1 | grep -q "flags=.*runtime" || { echo "no hardened runtime: $CODE"; exit 1; }
             test "$(codesign -dv "$CODE" 2>&1 | sed -n 's/^TeamIdentifier=//p')" = "$TEAM" || { echo "not signed by $TEAM: $CODE"; exit 1; }

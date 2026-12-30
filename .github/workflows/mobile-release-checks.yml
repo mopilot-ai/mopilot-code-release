@@ -96,6 +96,7 @@ jobs:
           path: |
             core/target/release/libmopilot_core.dylib
             core/target/release/libmopilot_core.so
+            core/target/release/mopilot-pty
             core/target/release/core-sources.sha256
           key: core-addon-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('core/Cargo.lock', 'core/Cargo.toml', 'core/rust-toolchain.toml', 'core/crates/**') }}
       - run: npm ci
